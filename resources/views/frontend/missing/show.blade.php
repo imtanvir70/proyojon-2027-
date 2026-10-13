@@ -1,0 +1,250 @@
+@extends('frontend.master')
+
+@section('title', $alert->title . ' | Emergency Missing Alert')
+
+@section('header')
+<div class="d-flex align-items-center justify-content-between w-100">
+    <div class="d-flex align-items-center gap-2">
+        <a href="{{ route('missing.index') }}" class="top-back-btn" data-turbo="false">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <h6 class="mb-0 fw-bold text-truncate" style="max-width: 170px;">{{ $alert->title }}</h6>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <a href="tel:{{ $alert->contact_phone }}" class="btn btn-sm btn-danger rounded-pill px-3 shadow-none fw-semibold">
+            <i class="fa-solid fa-phone me-1"></i> <span class="lang" data-en="Call" data-bn="কল">কল</span>
+        </a>
+    </div>
+</div>
+@endsection
+
+@section('content')
+<div class="site-main-container inner-page-container py-3 py-lg-4">
+    <!-- Desktop Breadcrumbs (≥ 992px) -->
+    <div class="d-none d-lg-flex justify-content-between align-items-center mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1 small text-sub">
+                    <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none text-sub">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('missing.index') }}" class="text-decoration-none text-sub">Missing Radar</a></li>
+                    <li class="breadcrumb-item active text-danger fw-bold text-truncate" style="max-width: 320px;" aria-current="page">{{ $alert->title }}</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <a href="{{ route('missing.index') }}" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span class="lang" data-en="Back to Radar" data-bn="রাডারে ফিরে যান">রাডারে ফিরে যান</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Case Details Column -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-4" style="background: var(--nav-bg); border: 1px solid rgba(0,0,0,0.05) !important;">
+                <!-- Status Badges -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-danger rounded-pill px-3 py-1 fw-bold">
+                            <i class="fa-solid fa-bullhorn me-1"></i> <span class="lang" data-en="ACTIVE EMERGENCY" data-bn="জরুরি সন্ধান">জরুরি সন্ধান</span>
+                        </span>
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1 fw-bold">
+                            {{ ucfirst($alert->category) }}
+                        </span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        @if($alert->reward)
+                            <div class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold fs-6 shadow-sm">
+                                <i class="fa-solid fa-award me-1"></i> <span class="lang" data-en="Reward: " data-bn="পুরস্কার: ">পুরস্কার: </span> {{ $alert->reward }}
+                            </div>
+                        @endif
+
+                        @if(auth()->check() && (auth()->id() == $alert->user_id || auth()->id() == 1) && $alert->status === 'active')
+                            <form action="{{ route('missing.resolve', $alert->id) }}" method="POST" class="d-inline" onsubmit="return confirm('আপনি কি নিশ্চিত যে সন্ধান বা উদ্ধার সম্পন্ন হয়েছে?');">
+                                @csrf
+                                <button type="submit" class="btn btn-sm btn-outline-success rounded-pill fw-bold px-3">
+                                    <i class="fa-solid fa-circle-check me-1"></i> <span class="lang" data-en="Mark Resolved" data-bn="উদ্ধার সম্পন্ন">উদ্ধার সম্পন্ন</span>
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                </div>
+
+                <!-- Title & Meta -->
+                <h2 class="fw-bold mb-2">{{ $alert->title }}</h2>
+                <p class="text-sub small mb-4">
+                    <i class="fa-regular fa-calendar-check me-1"></i> <span class="lang" data-en="Reported on: " data-bn="প্রকাশের সময়: ">প্রকাশের সময়: </span> {{ $alert->created_at->format('M d, Y h:i A') }} ({{ $alert->created_at->diffForHumans() }})
+                </p>
+
+                <!-- Photo if exists -->
+                @if($alert->photo_path)
+                    <div class="text-center mb-4">
+                        <img src="{{ asset($alert->photo_path) }}" class="img-fluid rounded-4 shadow-sm" style="max-height: 400px; width: 100%; object-fit: cover;" alt="{{ $alert->title }}">
+                    </div>
+                @endif
+
+                <!-- Detailed Specifications Bento -->
+                <div class="p-4 rounded-4 mb-4" style="background: rgba(0,0,0,0.03);">
+                    <h5 class="fw-bold mb-3 lang" data-en="Identification Details" data-bn="শনাক্তকরণ তথ্য">শনাক্তকরণ তথ্য</h5>
+                    
+                    @if($alert->identifier)
+                        <div class="mb-3">
+                            <span class="text-sub small d-block fw-bold lang" data-en="Physical Marks / Reg / Specs:" data-bn="শারীরিক লক্ষণ / বিবরণ / রেজিস্ট্রেশন:">শারীরিক লক্ষণ / বিবরণ / রেজিস্ট্রেশন:</span>
+                            <div class="fw-medium mt-1">{{ $alert->identifier }}</div>
+                        </div>
+                    @endif
+
+                    <div class="mb-3">
+                        <span class="text-sub small d-block fw-bold lang" data-en="Last Known Location:" data-bn="সর্বশেষ দেখা গেছে:">সর্বশেষ দেখা গেছে:</span>
+                        <div class="fw-bold text-danger mt-1">
+                            <i class="fa-solid fa-location-dot me-1"></i> {{ $alert->last_seen_location }}
+                        </div>
+                    </div>
+
+                    @if($alert->lat && $alert->lng)
+                        <div>
+                            <a href="https://www.google.com/maps?q={{ $alert->lat }},{{ $alert->lng }}" target="_blank" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-semibold">
+                                <i class="fa-solid fa-map-location-dot me-1"></i> <span class="lang" data-en="View Last Seen Spot on Google Maps" data-bn="গুগল ম্যাপে সর্বশেষ অবস্থান দেখুন">গুগল ম্যাপে সর্বশেষ অবস্থান দেখুন</span>
+                            </a>
+                        </div>
+                    @endif
+                </div>
+
+                <!-- Contact Card -->
+                <div class="p-4 rounded-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3" style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.2);">
+                    <div>
+                        <h5 class="fw-bold mb-1 text-danger lang" data-en="Contact Family / Reporter" data-bn="স্বজন / আবেদনকারীর সাথে যোগাযোগ">স্বজন / আবেদনকারীর সাথে যোগাযোগ</h5>
+                        <p class="text-sub small mb-0 lang" data-en="If you have any credible information or spot this individual, call immediately." data-bn="কোনো বিশ্বস্ত তথ্য পেলে বা দেখতে পেলে অবিলম্বে সরাসরি কল দিন।">কোনো বিশ্বস্ত তথ্য পেলে বা দেখতে পেলে অবিলম্বে সরাসরি কল দিন।</p>
+                    </div>
+                    <div>
+                        <a href="tel:{{ $alert->contact_phone }}" class="btn btn-danger btn-lg rounded-pill px-4 fw-bold shadow-sm d-inline-flex align-items-center gap-2">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <span>{{ $alert->contact_phone }}</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Sightings Section -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5" style="background: var(--nav-bg); border: 1px solid rgba(0,0,0,0.05) !important;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1 lang" data-en="Community Sightings & Leads" data-bn="জনগণের প্রত্যক্ষদর্শীদের তথ্য (Sightings)">জনগণের প্রত্যক্ষদর্শীদের তথ্য (Sightings)</h4>
+                        <p class="text-sub small mb-0 lang" data-en="Verified sightings submitted by people in nearby areas." data-bn="নিকটবর্তী এলাকায় সাধারণ মানুষের চোখে পড়া প্রত্যক্ষ তথ্য।">নিকটবর্তী এলাকায় সাধারণ মানুষের চোখে পড়া প্রত্যক্ষ তথ্য।</p>
+                    </div>
+                    <span class="badge bg-primary rounded-pill px-3 py-2 fw-bold">
+                        {{ $recentSightings->count() }} <span class="lang" data-en="Sightings" data-bn="টি সন্ধান">টি সন্ধান</span>
+                    </span>
+                </div>
+
+                @if($recentSightings->count() > 0)
+                    <div class="timeline position-relative ps-4 mb-4" style="border-left: 2px dashed rgba(239, 68, 68, 0.3);">
+                        @foreach($recentSightings as $sighting)
+                            <div class="mb-4 position-relative">
+                                <span class="position-absolute rounded-circle bg-danger" style="width: 12px; height: 12px; left: -25px; top: 5px;"></span>
+                                <div class="p-3 rounded-3" style="background: rgba(0,0,0,0.03);">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="fw-bold mb-0 text-danger">
+                                            <i class="fa-solid fa-eye me-1"></i> {{ $sighting->location_name }}
+                                        </h6>
+                                        <span class="text-sub small">
+                                            {{ $sighting->created_at->diffForHumans() }}
+                                        </span>
+                                    </div>
+                                    <p class="small mb-1">{{ $sighting->note }}</p>
+                                    @if($sighting->reporter_phone)
+                                        <div class="text-sub small">
+                                            <i class="fa-solid fa-phone me-1"></i> <span class="lang" data-en="Reporter Contact: " data-bn="প্রত্যক্ষদর্শীর ফোন: ">প্রত্যক্ষদর্শীর ফোন: </span> {{ substr($sighting->reporter_phone, 0, 5) }}******
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="alert alert-light text-center py-4 rounded-3 text-sub mb-4">
+                        <i class="fa-regular fa-compass fs-3 mb-2 d-block"></i>
+                        <span class="lang" data-en="No sightings reported yet. Be the first to submit a location lead below!" data-bn="এখনও কোনো সন্ধান পাওয়া যায়নি। আপনি যদি দেখে থাকেন তবে নিচে তথ্য দিন!">এখনও কোনো সন্ধান পাওয়া যায়নি। আপনি যদি দেখে থাকেন তবে নিচে তথ্য দিন!</span>
+                    </div>
+                @endif
+
+                <!-- Report a Sighting Form -->
+                <div class="border-top pt-4">
+                    <h5 class="fw-bold mb-3 lang" data-en="Did You Spot Them? Submit a Sighting" data-bn="আপনি কি দেখতে পেয়েছেন? তথ্য জানান">আপনি কি দেখতে পেয়েছেন? তথ্য জানান</h5>
+                    
+                    @auth
+                    <form action="{{ route('missing.sighting', $alert->id) }}" method="POST">
+                        @csrf
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small lang" data-en="Where did you spot them?" data-bn="কোথায় দেখেছেন? (এলাকা / ল্যান্ডমার্ক)">কোথায় দেখেছেন? (এলাকা / ল্যান্ডমার্ক) <span class="text-danger">*</span></label>
+                                <input type="text" name="location_name" class="form-control rounded-3 py-2" placeholder="উদাঃ মিরপুর ২ স্টেডিয়াম গেট সংলগ্ন" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small lang" data-en="Your Phone Number (Optional)" data-bn="আপনার ফোন নম্বর (ঐচ্ছিক)">আপনার ফোন নম্বর (ঐচ্ছিক)</label>
+                                <input type="text" name="reporter_phone" class="form-control rounded-3 py-2" placeholder="017XXXXXXXX">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small lang" data-en="Notes (Time, clothing, condition)" data-bn="বিস্তারিত বিবরণ (কখন দেখেছেন, শারীরিক অবস্থা, পোশাক)">বিস্তারিত বিবরণ (কখন দেখেছেন, শারীরিক অবস্থা, পোশাক) <span class="text-danger">*</span></label>
+                            <textarea name="note" rows="3" class="form-control rounded-3" placeholder="কখন দেখেছেন, কোন দিকে যাচ্ছিলেন ইত্যাদি জানিয়ে সাহায্য করুন..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold">
+                            <i class="fa-solid fa-paper-plane me-1"></i>
+                            <span class="lang" data-en="Submit Sighting Report" data-bn="তথ্য জমা দিন">তথ্য জমা দিন</span>
+                        </button>
+                    </form>
+                    @else
+                    <div class="p-4 rounded-3 text-center border" style="background: rgba(0,0,0,0.02);">
+                        <i class="fa-solid fa-lock text-muted fs-3 mb-2 d-block"></i>
+                        <h6 class="fw-bold mb-1 lang" data-en="Login to Submit Sighting Information" data-bn="সন্ধান বা লোকেশনের তথ্য জানাতে লগইন করুন">সন্ধান বা লোকেশনের তথ্য জানাতে লগইন করুন</h6>
+                        <p class="text-sub small mb-3 lang" data-en="To prevent spam and false leads, only verified users can post sighting reports." data-bn="ভুল তথ্য ও স্প্যাম প্রতিরোধে সন্ধান তথ্য জমা দিতে অনুগ্রহ করে লগইন করুন।">ভুল তথ্য ও স্প্যাম প্রতিরোধে সন্ধান তথ্য জমা দিতে অনুগ্রহ করে লগইন করুন।</p>
+                        <a href="{{ route('login') }}" class="btn btn-primary rounded-pill px-4 fw-bold btn-sm">
+                            <i class="fa-solid fa-right-to-bracket me-1"></i>
+                            <span class="lang" data-en="Log In Now" data-bn="এখনই লগইন করুন">এখনই লগইন করুন</span>
+                        </a>
+                    </div>
+                    @endauth
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Column -->
+        <div class="col-lg-4">
+            <!-- Emergency Tips -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4" style="background: var(--nav-bg); border: 1px solid rgba(0,0,0,0.05) !important;">
+                <h5 class="fw-bold mb-3 lang" data-en="Police Emergency (999)" data-bn="পুলিশ জরুরি সেবা (৯৯৯)">পুলিশ জরুরি সেবা (৯৯৯)</h5>
+                <p class="text-sub small mb-3 lang" data-en="If you have verified information of a missing minor, elderly patient, or stolen vehicle, report to National Emergency Hotline 999 directly." data-bn="কোনো নিখোঁজ শিশু, অসুস্থ ব্যক্তি বা চুরি হওয়া গাড়ির নিশ্চিত সন্ধান পেলে সরাসরি জাতীয় জরুরি সেবা ৯৯৯ নম্বরে ফোন দিন।">কোনো নিখোঁজ শিশু, অসুস্থ ব্যক্তি বা চুরি হওয়া গাড়ির নিশ্চিত সন্ধান পেলে সরাসরি জাতীয় জরুরি সেবা ৯৯৯ নম্বরে ফোন দিন।</p>
+                <a href="tel:999" class="btn btn-outline-danger btn-sm rounded-pill fw-bold w-100 py-2">
+                    <i class="fa-solid fa-phone me-1"></i> 999 National Emergency
+                </a>
+            </div>
+
+            <!-- Related Alerts -->
+            @if(isset($relatedAlerts) && $relatedAlerts->count() > 0)
+                <div class="card border-0 shadow-sm rounded-4 p-4" style="background: var(--nav-bg); border: 1px solid rgba(0,0,0,0.05) !important;">
+                    <h5 class="fw-bold mb-3 lang" data-en="Other Missing Reports" data-bn="অন্যান্য সন্ধান রিপোর্ট">অন্যান্য সন্ধান রিপোর্ট</h5>
+                    <div class="d-flex flex-column gap-3">
+                        @foreach($relatedAlerts as $rel)
+                            <a href="{{ route('missing.show', $rel->id) }}" class="text-decoration-none text-reset p-3 rounded-3 d-flex gap-3 align-items-center" style="background: rgba(0,0,0,0.02); transition: 0.2s;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center bg-danger-subtle text-danger flex-shrink-0" style="width: 42px; height: 42px;">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                </div>
+                                <div class="text-truncate">
+                                    <h6 class="fw-bold mb-0 text-truncate" style="font-size: 0.92rem;">{{ $rel->title }}</h6>
+                                    <span class="text-sub small">{{ $rel->last_seen_location }}</span>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+    </div>
+</div>
+@endsection
+

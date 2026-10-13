@@ -1,0 +1,60 @@
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-badge me-2 text-white bg-primary shadow-sm">P</div>
+        <a href="{{ route('dashboard') }}" class="brand-text fw-bold text-decoration-none">Proyojon</a>
+    </div>
+
+    <div class="nav-section">
+
+        <div class="section-label">Overview</div>
+
+        <a class="nav-linkx {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
+            <b><i class="fa-duotone fa-solid fa-gauge-high fa-beat-low"></i></b>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <div class="section-label">Emergency Services</div>
+
+        <a class="nav-linkx {{ request()->is('admin/service/police*') ? 'active' : '' }}" href="{{ url('admin/service/police') }}">
+            <b><i class="fa-duotone fa-solid fa-building-shield fa-fade"></i></b>
+            <span class="nav-text">Police Stations</span>
+        </a>
+
+        <a class="nav-linkx {{ request()->is('admin/service/fire_service*') ? 'active' : '' }}" href="{{ url('admin/service/fire_service') }}">
+            <b><i class="fa-duotone fa-solid fa-fire-extinguisher fa-fade"></i></b>
+            <span class="nav-text">Fire Services</span>
+        </a>
+
+        <a class="nav-linkx {{ request()->is('admin/service/ambulance*') ? 'active' : '' }}" href="{{ url('admin/service/ambulance') }}">
+            <b><i class="fa-duotone fa-solid fa-truck-medical fa-beat-low"></i></b>
+            <span class="nav-text">Ambulances</span>
+        </a>
+
+        <div class="section-label">Community</div>
+
+        <a class="nav-linkx {{ request()->is('admin/service/blood_donor*') ? 'active' : '' }}" href="{{ url('admin/service/blood_donor') }}">
+            <b><i class="fa-duotone fa-solid fa-droplet fa-bounce text-danger" style="--fa-animation-duration: 2s;"></i></b>
+            <span class="nav-text">Blood Donors</span>
+        </a>
+
+        <div class="section-label">System Setup</div>
+
+        <a class="nav-linkx {{ request()->routeIs('roles.*') ? 'active' : '' }}" href="{{ route('roles.index') }}">
+            <b><i class="fa-duotone fa-solid fa-user-shield fa-beat-low"></i></b>
+            <span class="nav-text">Roles & Admins</span>
+        </a>
+
+        <a class="nav-linkx {{ request()->is('admin/settings*') ? 'active' : '' }}" href="#">
+            <b><i class="fa-duotone fa-solid fa-gear fa-spin" style="--fa-animation-duration: 3s;"></i></b>
+            <span class="nav-text">Settings</span>
+        </a>
+
+    </div>
+</aside>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => document.querySelector('.nav-linkx.active')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+});
+</script>
