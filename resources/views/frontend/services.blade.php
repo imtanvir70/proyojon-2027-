@@ -568,15 +568,15 @@
 
 @section('js')
 <script>
-    let mapModalInstance = null;
-    let leafletMap = null;
-    let leafletMarker = null;
-    let currentUserMarker = null;
-    let currentRouteLayer = null;
-    let currentRouteOutline = null;
-    let currentServiceCoords = null;
-    let isRouteActive = false;
-    let currentChipFilter = 'all';
+    var mapModalInstance = null;
+    var leafletMap = null;
+    var leafletMarker = null;
+    var currentUserMarker = null;
+    var currentRouteLayer = null;
+    var currentRouteOutline = null;
+    var currentServiceCoords = null;
+    var isRouteActive = false;
+    var currentChipFilter = 'all';
 
     function initOrUpdateServiceMap(lat, lng, title, address) {
         let mapContainer = document.getElementById('serviceLeafletMap');

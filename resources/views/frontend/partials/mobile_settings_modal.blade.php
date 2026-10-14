@@ -72,35 +72,35 @@
 </div>
 
 <script>
-    function selectAppLang(lang) {
+    window.selectAppLang = function(lang) {
         if (typeof window.changeLang === 'function') {
             window.changeLang(lang);
         } else {
             localStorage.setItem('app_lang', lang);
             document.documentElement.setAttribute('lang', lang);
         }
-        updateSettingsUI();
-    }
+        window.updateSettingsUI();
+    };
 
-    function selectAppTheme(theme) {
-        const root = document.documentElement;
+    window.selectAppTheme = function(theme) {
+        var root = document.documentElement;
         root.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
         if (typeof window.updateOffcanvasTextColor === 'function') {
             window.updateOffcanvasTextColor(theme);
         }
-        updateSettingsUI();
-    }
+        window.updateSettingsUI();
+    };
 
-    function updateSettingsUI() {
-        const curLang = localStorage.getItem('app_lang') || 'bn';
-        const curTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light';
+    window.updateSettingsUI = function() {
+        var curLang = localStorage.getItem('app_lang') || 'bn';
+        var curTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light';
         
-        const badgeLang = document.getElementById('activeLangBadge');
+        var badgeLang = document.getElementById('activeLangBadge');
         if (badgeLang) badgeLang.textContent = curLang === 'en' ? 'English' : 'বাংলা';
         
-        const btnBn = document.getElementById('btnLangBn');
-        const btnEn = document.getElementById('btnLangEn');
+        var btnBn = document.getElementById('btnLangBn');
+        var btnEn = document.getElementById('btnLangEn');
         if (btnBn && btnEn) {
             if (curLang === 'bn') {
                 btnBn.classList.add('active');
@@ -111,11 +111,11 @@
             }
         }
         
-        const badgeTheme = document.getElementById('activeThemeBadge');
+        var badgeTheme = document.getElementById('activeThemeBadge');
         if (badgeTheme) badgeTheme.textContent = curTheme === 'dark' ? 'ডার্ক' : 'লাইট';
         
-        const btnLight = document.getElementById('btnThemeLight');
-        const btnDark = document.getElementById('btnThemeDark');
+        var btnLight = document.getElementById('btnThemeLight');
+        var btnDark = document.getElementById('btnThemeDark');
         if (btnLight && btnDark) {
             if (curTheme === 'dark') {
                 btnDark.classList.add('active');
@@ -125,12 +125,16 @@
                 btnDark.classList.remove('active');
             }
         }
-    }
+    };
 
-    document.addEventListener('DOMContentLoaded', updateSettingsUI);
-    document.addEventListener('turbo:load', updateSettingsUI);
-    const settingsDrawerEl = document.getElementById('mobileSettingsModal');
-    if (settingsDrawerEl) {
-        settingsDrawerEl.addEventListener('show.bs.offcanvas', updateSettingsUI);
-    }
+    (function() {
+        var drawer = document.getElementById('mobileSettingsModal');
+        if (drawer && !drawer._turboBound) {
+            drawer._turboBound = true;
+            drawer.addEventListener('show.bs.offcanvas', window.updateSettingsUI);
+        }
+    })();
+
+    document.addEventListener('DOMContentLoaded', window.updateSettingsUI);
+    document.addEventListener('turbo:load', window.updateSettingsUI);
 </script>

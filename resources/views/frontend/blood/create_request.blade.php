@@ -197,8 +197,8 @@
 @section('js')
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-    let bloodMap = null;
-    let bloodMarker = null;
+    var bloodMap = null;
+    var bloodMarker = null;
 
     function initCreateRequest() {
         let savedLang = localStorage.getItem('app_lang') || 'bn';
