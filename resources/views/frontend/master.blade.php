@@ -19,6 +19,9 @@
     <script>
         let savedTheme = localStorage.getItem('theme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
+        if (window.Android && typeof window.Android.setSystemBarTheme === 'function') {
+            try { window.Android.setSystemBarTheme(savedTheme === 'dark'); } catch (e) {}
+        }
     </script>
 
     <!-- Vendor JavaScripts -->

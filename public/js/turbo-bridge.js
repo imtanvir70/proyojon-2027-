@@ -9,6 +9,17 @@
     // -------------------------------------------------------------
     // 1. GLOBAL HELPERS (THEME, LANGUAGE, SHELL)
     // -------------------------------------------------------------
+    window.syncSystemBars = function(theme) {
+        const activeTheme = theme || document.documentElement.getAttribute('data-theme') || 'light';
+        const isDark = activeTheme === 'dark';
+        const barColor = isDark ? '#171C26' : '#FFFFFF';
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', barColor);
+        if (window.Android && typeof window.Android.setSystemBarTheme === 'function') {
+            try { window.Android.setSystemBarTheme(isDark); } catch (e) {}
+        }
+    };
+
     window.toggleTheme = function() {
         const root = document.documentElement;
         const currentTheme = root.getAttribute('data-theme') || 'light';
@@ -17,6 +28,7 @@
         root.setAttribute('data-theme', newTheme);
         localStorage.setItem('theme', newTheme);
         window.updateOffcanvasTextColor(newTheme);
+        window.syncSystemBars(newTheme);
         
         const themeIcons = document.querySelectorAll('button[onclick*="toggleTheme"] i, .theme-toggle-btn i, .theme-toggle-icon');
         themeIcons.forEach(icon => {

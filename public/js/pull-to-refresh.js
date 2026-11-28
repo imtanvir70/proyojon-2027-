@@ -257,7 +257,6 @@
     function initPullToRefresh() {
         if (window.innerWidth >= 992) return;
 
-        const hasNativeAndroidPtr = Boolean(window.Android && typeof window.Android.divScrolledToTop === 'function');
         const candidates = document.querySelectorAll('.mobile-main-frame, .inner-page-container, .app-main-content > .site-main-container');
         candidates.forEach(container => {
             if (container.classList.contains('site-main-container') && container.querySelector('.mobile-main-frame')) {
@@ -265,13 +264,6 @@
             }
             if (container.dataset.ptrBound === 'true') return;
             container.dataset.ptrBound = 'true';
-
-            if (hasNativeAndroidPtr) {
-                const syncAndroidTop = () => window.Android.divScrolledToTop(container.scrollTop <= 2);
-                syncAndroidTop();
-                container.addEventListener('scroll', syncAndroidTop, { passive: true });
-                return;
-            }
 
             container.addEventListener('touchstart', function(e) { startGesture(e, 'touch'); }, { passive: true });
             container.addEventListener('touchmove', function(e) { moveGesture(e, 'touch'); }, { passive: false });

@@ -176,6 +176,9 @@
         if (typeof window.updateOffcanvasTextColor === 'function') {
             window.updateOffcanvasTextColor(theme);
         }
+        if (typeof window.syncSystemBars === 'function') {
+            window.syncSystemBars(theme);
+        }
         if (window.isHapticsEnabled && window.isHapticsEnabled()) {
             if ('vibrate' in navigator) navigator.vibrate(25);
         }
