@@ -132,4 +132,23 @@ class ProfileController extends Controller
 
         return redirect('/')->with('success', 'আপনার অ্যাকাউন্ট ও সকল তথ্য স্থায়ীভাবে মুছে ফেলা হয়েছে।');
     }
+
+    public function updateFcmToken(Request $request)
+    {
+        $request->validate([
+            'fcm_token' => 'required|string|max:512',
+        ]);
+
+        $userId = auth()->id() ?? session('user_id');
+        if (!$userId) {
+            return response()->json(['status' => 'error', 'message' => 'Unauthenticated'], 401);
+        }
+
+        DB::table('users')->where('id', $userId)->update([
+            'fcm_token' => $request->fcm_token,
+            'updated_at' => Carbon::now(),
+        ]);
+
+        return response()->json(['status' => 'success']);
+    }
 }

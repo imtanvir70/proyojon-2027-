@@ -8,6 +8,11 @@ use App\Models\SosAlert;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Kreait\Laravel\Firebase\Facades\Firebase;
+use Kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Messaging\Notification;
+use Kreait\Firebase\Messaging\AndroidConfig;
 
 class SosApiController extends Controller
 {
@@ -50,12 +55,40 @@ class SosApiController extends Controller
             ->pluck('fcm_token')
             ->toArray();
 
+        $dispatchedCount = 0;
+        if (count($fcmTokens) > 0) {
+            try {
+                $message = CloudMessage::new()
+                    ->withNotification(Notification::create(
+                        '🚨 জরুরি SOS অ্যালার্ট!',
+                        $user->name . ' বিপদে পড়েছেন এবং আপনার সাহায্য চাইছেন।'
+                    ))
+                    ->withData([
+                        'type' => 'EMERGENCY_FAMILY_SOS',
+                        'title' => '🚨 জরুরি SOS অ্যালার্ট!',
+                        'message' => $user->name . ' বিপদে পড়েছেন! লাইভ লোকেশন দেখতে ট্যাপ করুন।',
+                        'url' => url('/profile'),
+                        'sos_id' => (string) $alert->id,
+                        'latitude' => (string) $alert->latitude,
+                        'longitude' => (string) $alert->longitude,
+                    ])
+                    ->withAndroidConfig(AndroidConfig::fromArray([
+                        'priority' => 'high',
+                    ]));
+
+                $report = Firebase::messaging()->sendMulticast($message, $fcmTokens);
+                $dispatchedCount = $report->successes()->count();
+            } catch (\Throwable $e) {
+                Log::warning('SOS FCM dispatch failed: ' . $e->getMessage());
+            }
+        }
+
         return response()->json([
             'success' => true,
             'sos_id' => $alert->id,
             'status' => 'active',
             'notified_members_count' => count($connectedUserIds),
-            'fcm_dispatched_count' => count($fcmTokens),
+            'fcm_dispatched_count' => $dispatchedCount,
             'payload' => [
                 'type' => 'EMERGENCY_FAMILY_SOS',
                 'priority' => 'high',

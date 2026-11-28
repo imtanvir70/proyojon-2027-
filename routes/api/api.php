@@ -3,8 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\SosApiController;
 use App\Http\Controllers\Api\FamilyApiController;
+use App\Http\Controllers\Frontend\ProfileController;
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/fcm-token', [ProfileController::class, 'updateFcmToken']);
     Route::post('/sos/trigger', [SosApiController::class, 'trigger']);
     Route::post('/sos/{id}/location', [SosApiController::class, 'updateLocation']);
     Route::post('/sos/{id}/resolve', [SosApiController::class, 'resolve']);

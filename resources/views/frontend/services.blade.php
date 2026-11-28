@@ -2267,7 +2267,7 @@
         var isBn = localStorage.getItem('app_lang') === 'bn';
 
         if (isNaN(nLat) || isNaN(nLng)) {
-            alert(isBn ? 'এই সেবার কোনো লোকেশন স্থানাঙ্ক পাওয়া যায়নি।' : 'No GPS coordinates found for this service.');
+            Swal.fire({ icon: 'warning', text: isBn ? 'এই সেবার কোনো লোকেশন স্থানাঙ্ক পাওয়া যায়নি।' : 'No GPS coordinates found for this service.', confirmButtonColor: '#ef4444' });
             return;
         }
 
@@ -2460,6 +2460,11 @@
                         ? ('🚗 দূরত্ব: ' + distKm + ' কিমি • প্রায় ' + durationMin + ' মিনিট ড্রাইভ')
                         : ('🚗 Distance: ' + distKm + ' km • ~' + durationMin + ' mins drive');
                     if (badgeText) badgeText.textContent = infoText;
+                    var modalDistBadge = document.getElementById('mapModalDistanceBadge');
+                    if (modalDistBadge) {
+                        modalDistBadge.textContent = distKm + (isBn ? ' কিমি' : ' km');
+                        modalDistBadge.style.display = 'inline-block';
+                    }
                     if (toggleRouteText) toggleRouteText.textContent = isBn ? 'রুট লুকান' : 'Hide Route';
                     isRouteActive = true;
 
@@ -3180,7 +3185,9 @@
             window.currentUserCoords = { lat: userLat, lng: userLng };
 
             try {
-                sessionStorage.setItem('user_coords', JSON.stringify(window.currentUserCoords));
+                var coordStr = JSON.stringify(window.currentUserCoords);
+                sessionStorage.setItem('user_coords', coordStr);
+                localStorage.setItem('user_coords', coordStr);
             } catch(e) {}
 
             var detectedDiv = 'all';
@@ -3226,12 +3233,16 @@
             applyServiceFilters();
         }, function(error) {
             if (userTriggered) {
-                alert(isBn ? 'লোকেশন অ্যাক্সেস পাওয়া যায়নি। অনুগ্রহ করে ব্রাউজার সেটিংসে লোকেশন পারমিশন দিন।' : 'Location permission denied. Please allow location access in browser settings.');
+                Swal.fire({
+                    icon: 'warning',
+                    text: isBn ? 'লোকেশন অ্যাক্সেস পাওয়া যায়নি। অনুগ্রহ করে অ্যাপ সেটিংসে লোকেশন পারমিশন দিন।' : 'Location permission denied. Please allow location access in settings.',
+                    confirmButtonColor: '#ef4444'
+                });
             }
             if (btnText) btnText.textContent = isBn ? 'আমার এলাকা (নিকটস্থ)' : 'Auto Detect (Nearest)';
         }, {
             enableHighAccuracy: false,
-            timeout: 9000,
+            timeout: 20000,
             maximumAge: 60000
         });
     }
@@ -3679,7 +3690,7 @@
 
         var savedCoords = null;
         try {
-            var str = sessionStorage.getItem('user_coords');
+            var str = sessionStorage.getItem('user_coords') || localStorage.getItem('user_coords');
             if (str) savedCoords = JSON.parse(str);
         } catch(e) {}
 
@@ -3690,9 +3701,36 @@
             if (autoBtn) autoBtn.classList.add('active-gps');
             if (btnText) btnText.textContent = isBn ? 'কাছাকাছি সাজানো' : 'Nearest First';
             isDistanceSorted = true;
-            fetchServicesFromServer(1, false);
+            if (currentDivisionFilter === 'all' && currentDistrictFilter === 'all' && typeof axios !== 'undefined') {
+                axios.get('/services', {
+                    params: { detect_location: 1, lat: savedCoords.lat, lng: savedCoords.lng },
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+                }).then(function(locRes) {
+                    if (locRes.data && locRes.data.division && locRes.data.division !== 'all') {
+                        currentDivisionFilter = locRes.data.division;
+                        currentDistrictFilter = locRes.data.district || 'all';
+                        var divSelect = document.getElementById('divisionFilterSelect');
+                        if (divSelect) {
+                            divSelect.value = currentDivisionFilter;
+                            if (typeof divSelect._rawSelect2Sync === 'function') divSelect._rawSelect2Sync();
+                        }
+                        updateDistrictDropdown(currentDivisionFilter);
+                        var distSelect = document.getElementById('districtFilterSelect');
+                        if (distSelect && currentDistrictFilter !== 'all') {
+                            distSelect.value = currentDistrictFilter;
+                            if (typeof distSelect._rawSelect2Sync === 'function') distSelect._rawSelect2Sync();
+                        }
+                    }
+                    fetchServicesFromServer(1, false);
+                }).catch(function() {
+                    fetchServicesFromServer(1, false);
+                });
+            } else {
+                fetchServicesFromServer(1, false);
+            }
         } else {
             updateFilterUiState();
+            performAutoLocationSort(false);
         }
     }
 
@@ -3842,6 +3880,8 @@
     }
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
         initServicesView();
+    } else {
+        document.addEventListener('DOMContentLoaded', initServicesView);
     }
 </script>
 @endsection

@@ -65,6 +65,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile/delete', [ProfileController::class, 'destroy'])->name('profile.delete');
+    Route::post('/fcm-token', [ProfileController::class, 'updateFcmToken'])->name('fcm.token.update');
 
     Route::post('/services/store', [ServiceController::class, 'store'])->name('services.store');
 

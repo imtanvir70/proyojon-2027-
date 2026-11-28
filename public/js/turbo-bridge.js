@@ -465,6 +465,16 @@
         window.ProyojonLoader.done(true);
         lastKnownHref = window.location.href;
         window.initApp();
+        if (window.Android && typeof window.Android.getFcmToken === 'function' && typeof axios !== 'undefined') {
+            try {
+                const fcmToken = window.Android.getFcmToken();
+                if (fcmToken && !sessionStorage.getItem('fcm_synced_' + fcmToken)) {
+                    axios.post('/fcm-token', { fcm_token: fcmToken })
+                        .then(() => sessionStorage.setItem('fcm_synced_' + fcmToken, '1'))
+                        .catch(() => {});
+                }
+            } catch (e) {}
+        }
         window.scrollTo(0, 0);
         const mobileFrame = document.querySelector('.mobile-main-frame, .inner-page-container');
         if (mobileFrame) {
@@ -480,6 +490,47 @@
             window.initApp();
             document.dispatchEvent(new CustomEvent('turbo:load'));
         });
+    }
+
+    // Replace native browser alert() with in-app SweetAlert2 so domain URL never leaks in WebView
+    window.alert = function(message) {
+        const isEn = localStorage.getItem('app_lang') === 'en';
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                icon: 'info',
+                text: String(message || ''),
+                confirmButtonColor: '#ef4444',
+                confirmButtonText: isEn ? 'OK' : 'ঠিক আছে'
+            });
+        }
+    };
+
+    // Ensure external Maps / WhatsApp links with target="_blank" or window.open() route through WebView shouldOverrideUrlLoading
+    const isExternalAppUrl = (url) => {
+        if (!url) return false;
+        return /^(whatsapp:|tel:|mailto:|geo:|intent:)/i.test(url)
+            || /^https?:\/\/(wa\.me|api\.whatsapp\.com|maps\.google\.com|www\.google\.com\/maps|maps\.app\.goo\.gl)/i.test(url);
+    };
+
+    document.addEventListener('click', function(e) {
+        const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!anchor) return;
+        const href = anchor.getAttribute('href');
+        if (window.Android && isExternalAppUrl(href)) {
+            e.preventDefault();
+            window.location.href = href;
+        }
+    }, true);
+
+    if (window.Android) {
+        const origOpen = window.open;
+        window.open = function(url) {
+            if (isExternalAppUrl(url)) {
+                window.location.href = url;
+                return null;
+            }
+            return origOpen ? origOpen.apply(window, arguments) : null;
+        };
     }
 
 })(window, document);
