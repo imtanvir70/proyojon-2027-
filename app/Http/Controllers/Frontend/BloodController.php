@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
@@ -16,10 +17,29 @@ class BloodController extends Controller
 
     public function index()
     {
+        Carbon::setLocale('bn');
         $titleEn = 'Blood Bank';
         $titleBn = 'ব্লাড ব্যাংক';
 
-        $allDonors = DB::table('blood_donors')->where('is_active', 1)->get();
+        $cachedData = Cache::remember('blood:v1:index_data', now()->addMinutes(10), function() {
+            $donors = DB::table('blood_donors')->where('is_active', 1)->get()->map(function($r) {
+                return (array) $r;
+            })->all();
+            $requests = DB::table('blood_requests')
+                ->where('is_active', 1)
+                ->orderBy('id', 'desc')
+                ->get()->map(function($r) {
+                    return (array) $r;
+                })->all();
+            return [
+                'allDonors' => $donors,
+                'recentRequests' => $requests,
+            ];
+        });
+
+        $allDonors = collect($cachedData['allDonors'])->map(function($r) {
+            return (object) $r;
+        });
         
         $groupCounts = [
             'A+'  => $allDonors->where('blood_group', 'A+')->count(),
@@ -35,22 +55,35 @@ class BloodController extends Controller
         $eligibleDonors = $allDonors->filter(function($donor) {
             if (empty($donor->last_donation_date)) return true;
             return Carbon::parse($donor->last_donation_date)->diffInDays(now()) >= 90;
-        })->take(10);
+        });
 
-        $recentRequests = DB::table('blood_requests')
-            ->where('is_active', 1)
-            ->where('created_at', '>=', now()->subHours(24))
-            ->orderBy('id', 'desc')
-            ->take(10)
-            ->get();
+        $recentRequests = collect($cachedData['recentRequests'])->map(function($r) {
+            return (object) $r;
+        });
+
+        $totalDonorsCount = $allDonors->count();
+        $readyDonorsCount = $eligibleDonors->count();
+        $totalRequestsCount = $recentRequests->count();
+        $totalBagsNeeded = $recentRequests->sum('bags_needed');
 
         $districts = $this->districts;
 
-        return view('frontend.blood.index', compact('groupCounts', 'eligibleDonors', 'recentRequests', 'districts', 'titleEn', 'titleBn'));
+        $userId = auth()->id() ?? session('user_id');
+        $currentUser = null;
+        $isUserDonor = false;
+        if ($userId) {
+            $currentUser = DB::table('users')->where('id', $userId)->first();
+            if ($currentUser && !empty($currentUser->phone)) {
+                $isUserDonor = DB::table('blood_donors')->where('phone', $currentUser->phone)->exists();
+            }
+        }
+
+        return view('frontend.blood.index', compact('groupCounts', 'eligibleDonors', 'recentRequests', 'districts', 'titleEn', 'titleBn', 'totalDonorsCount', 'readyDonorsCount', 'totalRequestsCount', 'totalBagsNeeded', 'currentUser', 'isUserDonor'));
     }
 
     public function donors(Request $request)
     {
+        Carbon::setLocale('bn');
         $titleEn = 'All Donors';
         $titleBn = 'সকল রক্তদাতা';
         $districts = $this->districts;
@@ -66,7 +99,7 @@ class BloodController extends Controller
 
         $donors = $query->orderBy('id', 'desc')->get()->map(function($donor) {
             $donor->eligible = true;
-            $donor->last_donated_text = 'Never Donated';
+            $donor->last_donated_text = 'নতুন ডোনার';
             if (!empty($donor->last_donation_date)) {
                 $lastDate = Carbon::parse($donor->last_donation_date);
                 $donor->last_donated_text = $lastDate->diffForHumans();
@@ -82,21 +115,41 @@ class BloodController extends Controller
 
     public function storeDonor(Request $request)
     {
+        $userId = auth()->id() ?? session('user_id');
+        if (!$userId) {
+            return response()->json([
+                'status' => 'auth_required',
+                'message' => 'রক্তদাতা হিসেবে নিবন্ধন করতে অ্যাকাউন্টে লগইন থাকা বাধ্যতামূলক।',
+                'redirect' => route('login')
+            ], 401);
+        }
+
+        $user = DB::table('users')->where('id', $userId)->first();
+        if (!$user) {
+            return response()->json(['status' => 'error', 'message' => 'ইউজার অ্যাকাউন্ট পাওয়া যায়নি!'], 404);
+        }
+
+        $donorPhone = !empty($user->phone) ? $user->phone : $request->phone;
+
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'blood_group' => 'required|string',
-            'phone' => 'required|string|unique:blood_donors,phone',
             'address' => 'required|string',
         ]);
 
         if ($validator->fails()) {
-            return response()->json(['status' => 'error', 'message' => 'এই নাম্বার দিয়ে ইতিমধ্যে একজন ডোনার আছেন!']);
+            return response()->json(['status' => 'error', 'message' => 'সকল তথ্য সঠিকভাবে পূরণ করুন!']);
+        }
+
+        $existing = DB::table('blood_donors')->where('phone', $donorPhone)->first();
+        if ($existing) {
+            return response()->json(['status' => 'error', 'message' => 'আপনি ইতিমধ্যে রক্তদাতা হিসেবে নিবন্ধিত আছেন!']);
         }
 
         DB::table('blood_donors')->insert([
-            'name' => $request->name,
+            'name' => $request->name ?: $user->name,
             'blood_group' => $request->blood_group,
-            'phone' => $request->phone,
+            'phone' => $donorPhone,
             'address' => $request->address,
             'last_donation_date' => $request->last_donation_date,
             'is_active' => 1,
@@ -104,11 +157,21 @@ class BloodController extends Controller
             'updated_at' => now(),
         ]);
 
-        return response()->json(['status' => 'success', 'message' => 'রক্তদাতা হিসেবে সফলভাবে যুক্ত হয়েছেন!']);
+        if (empty($user->phone) && !empty($request->phone)) {
+            DB::table('users')->where('id', $userId)->update(['phone' => $request->phone]);
+        }
+        if (empty($user->blood_group) && !empty($request->blood_group)) {
+            DB::table('users')->where('id', $userId)->update(['blood_group' => $request->blood_group]);
+        }
+
+        Cache::forget('blood:v1:index_data');
+
+        return response()->json(['status' => 'success', 'message' => 'রক্তদাতা হিসেবে আপনি সফলভাবে নিবন্ধিত হয়েছেন!']);
     }
 
     public function requests()
     {
+        Carbon::setLocale('bn');
         $titleEn = 'Blood Requests';
         $titleBn = 'রক্তের রিকোয়েস্ট';
         $requests = DB::table('blood_requests')->where('is_active', 1)->orderBy('id', 'desc')->get();
@@ -124,10 +187,19 @@ class BloodController extends Controller
 
     public function storeRequest(Request $request)
     {
+        $request->validate([
+            'patient_name' => 'required|string|max:255',
+            'blood_group' => 'required|string|max:10',
+            'bags_needed' => 'required|integer|min:1',
+            'hospital_name' => 'required|string|max:255',
+            'phone' => 'required|string|max:30',
+        ]);
+
         DB::table('blood_requests')->insert([
             'patient_name' => $request->patient_name,
             'blood_group' => $request->blood_group,
-            'bags_needed' => $request->bags_needed,
+            'bags_needed' => (int) ($request->bags_needed ?: 1),
+            'urgency' => $request->urgency ?: 'জরুরি প্রয়োজন',
             'hospital_name' => $request->hospital_name,
             'lat' => $request->lat,
             'lng' => $request->lng,
@@ -138,6 +210,56 @@ class BloodController extends Controller
             'updated_at' => now(),
         ]);
 
+        Cache::forget('blood:v1:index_data');
+
         return response()->json(['status' => 'success', 'message' => 'রক্তের রিকোয়েস্ট সফলভাবে পোস্ট করা হয়েছে!']);
+    }
+
+    public function contactDonor(Request $request, $id)
+    {
+        $userId = auth()->id() ?? session('user_id');
+        if (!$userId) {
+            return response()->json([
+                'status' => 'auth_required',
+                'message' => 'রক্তদাতার সাথে যোগাযোগ করতে লগইন করা আবশ্যক।',
+                'redirect' => route('login')
+            ], 401);
+        }
+
+        $donor = DB::table('blood_donors')->where('id', $id)->first();
+        if (!$donor) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'রক্তদাতার তথ্য পাওয়া যায়নি।'
+            ], 404);
+        }
+
+        $actionType = in_array($request->action_type, ['call', 'whatsapp']) ? $request->action_type : 'call';
+        $donorUserId = DB::table('users')->where('phone', $donor->phone)->value('id');
+
+        DB::table('donor_contact_logs')->insert([
+            'donor_id' => $donor->id,
+            'donor_user_id' => $donorUserId,
+            'viewer_user_id' => $userId,
+            'action_type' => $actionType,
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $cleanPhone = preg_replace('/[^0-9+]/', '', $donor->phone);
+        $whatsappDigits = ltrim(preg_replace('/[^0-9]/', '', $donor->phone), '0');
+        if (substr($whatsappDigits, 0, 2) !== '88') {
+            $whatsappDigits = '880' . ltrim($whatsappDigits, '88');
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'phone' => $cleanPhone,
+            'whatsapp_url' => 'https://wa.me/' . $whatsappDigits,
+            'action_type' => $actionType,
+            'message' => 'যোগাযোগের তথ্য প্রস্তুত।'
+        ]);
     }
 }

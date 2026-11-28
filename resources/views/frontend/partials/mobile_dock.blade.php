@@ -9,104 +9,191 @@
 <nav class="bottom-nav mobile-app-dock">
     <!-- 1. [হোম] -->
     <a href="{{ url('/') }}" class="nav-item {{ request()->is('/') ? 'active' : '' }}" aria-label="Home">
-        <i class="fa-duotone fa-solid fa-house-chimney {{ request()->is('/') ? 'fa-bounce' : '' }}"></i>
+        <div class="nav-icon-wrap">
+            <i class="fa-duotone fa-solid fa-house-chimney"></i>
+        </div>
         <span class="nav-label lang" data-en="Home" data-bn="হোম">হোম</span>
     </a>
 
-    <!-- 2. [ট্রাফিক] -->
-    <a href="{{ url('/traffic') }}" class="nav-item {{ request()->is('traffic*') ? 'active' : '' }}" aria-label="Traffic">
-        <i class="fa-duotone fa-solid fa-traffic-light {{ request()->is('traffic*') ? 'fa-fade' : '' }}"></i>
-        <span class="nav-label lang" data-en="Traffic" data-bn="ট্রাফিক">ট্রাফিক</span>
+    <!-- 2. [জরুরি সন্ধান] -->
+    <a href="{{ url('/missing') }}" class="nav-item {{ request()->is('missing*') ? 'active' : '' }}" aria-label="Missing Trace">
+        <div class="nav-icon-wrap">
+            <i class="fa-duotone fa-solid fa-bullhorn"></i>
+        </div>
+        <span class="nav-label lang" data-en="Missing" data-bn="সন্ধান">সন্ধান</span>
     </a>
 
     <!-- 3. [সেবা] -->
     <button type="button" class="nav-item {{ request()->is('services*') ? 'active' : '' }}" data-bs-toggle="offcanvas" data-bs-target="#moreServicesMenu" aria-label="Services">
-        <i class="fa-duotone fa-solid fa-grid-2"></i>
+        <div class="nav-icon-wrap">
+            <i class="fa-duotone fa-solid fa-grid-2"></i>
+        </div>
         <span class="nav-label lang" data-en="Services" data-bn="সেবা">সেবা</span>
     </button>
 
     <!-- 4. [রক্তদান] -->
-    <a href="{{ url('/blood') }}" class="nav-item {{ request()->is('blood*') ? 'active' : '' }}" aria-label="Blood">
-        <i class="fa-duotone fa-solid fa-droplet text-danger {{ request()->is('blood*') ? 'fa-beat' : '' }}"></i>
+    <button type="button" class="nav-item {{ request()->is('blood*') ? 'active' : '' }}" data-dock-prefix="/blood" data-bs-toggle="offcanvas" data-bs-target="#bloodDockMenu" aria-label="Blood">
+        <div class="nav-icon-wrap">
+            <i class="fa-duotone fa-solid fa-droplet"></i>
+        </div>
         <span class="nav-label lang" data-en="Blood" data-bn="রক্তদান">রক্তদান</span>
-    </a>
+    </button>
 
     <!-- 5. [প্রোফাইল] -->
     <a href="{{ url('/profile') }}" class="nav-item {{ (request()->is('profile*') || request()->is('login*')) ? 'active' : '' }}" aria-label="Profile">
-        @if($loggedUser && !empty($loggedUser->avatar))
-            <img src="{{ $loggedUser->avatar }}" alt="Profile" class="nav-profile-img" referrerpolicy="no-referrer">
-        @else
-            <i class="fa-duotone fa-solid fa-circle-user {{ (request()->is('profile*') || request()->is('login*')) ? 'fa-beat-fade' : '' }}"></i>
-        @endif
+        <div class="nav-icon-wrap">
+            @if($loggedUser && !empty($loggedUser->avatar))
+                <img src="{{ $loggedUser->avatar }}" alt="Profile" class="nav-profile-img" referrerpolicy="no-referrer">
+            @else
+                <i class="fa-duotone fa-solid fa-circle-user"></i>
+            @endif
+        </div>
         <span class="nav-label lang" data-en="Profile" data-bn="প্রোফাইল">প্রোফাইল</span>
     </a>
 </nav>
 
 <!-- SERVICES OFFCANVAS BOTTOM SHEET -->
-<div class="offcanvas offcanvas-bottom bottom-sheet h-auto pb-4" tabindex="-1" id="moreServicesMenu">
+<div class="offcanvas offcanvas-bottom bottom-sheet h-auto pb-4" tabindex="-1" id="moreServicesMenu" aria-labelledby="moreServicesMenuLabel">
     <div class="sheet-indicator"></div>
-    <div class="offcanvas-body px-4 pt-0">
-        <h5 class="fw-bold mb-4 lang" data-en="All Services" data-bn="সকল সেবাসমূহ">All Services</h5>
+    <div class="offcanvas-header pt-1 px-4 pb-3 border-0 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <h5 class="offcanvas-title fw-bold mb-0 lang" id="moreServicesMenuLabel" data-en="All Services" data-bn="সকল সেবাসমূহ">সকল সেবাসমূহ</h5>
+            <span class="badge rounded-pill bg-primary-subtle text-primary fw-bold px-2 py-1" style="font-size: 0.72rem;">১০টি সেবা</span>
+        </div>
+        <button type="button" class="btn-close-sheet" data-bs-dismiss="offcanvas" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div class="offcanvas-body px-4 pt-0 pb-3">
         <div class="row g-3">
             <div class="col-4">
-                <a href="{{ url('/services/police') }}" class="service-grid-item text-warning {{ request()->is('services/police*') ? 'active' : '' }}">
-                    <i class="fa-duotone fa-light fa-building-shield fa-jello"></i>
-                    <span class="small fw-bold text-dark lang" data-en="Police" data-bn="পুলিশ">Police</span>
+                <a href="{{ url('/services/police') }}" class="service-sheet-card {{ request()->is('services/police*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-police">
+                        <i class="fa-duotone fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Police" data-bn="পুলিশ">পুলিশ</span>
                 </a>
             </div>
             <div class="col-4">
-                <a href="{{ url('/services/ambulance') }}" class="service-grid-item text-primary {{ request()->is('services/ambulance*') ? 'active' : '' }}">
-                    <i class="fa-duotone fa-light fa-truck-medical fa-buzz"></i>
-                    <span class="small fw-bold text-dark lang" data-en="Ambulance" data-bn="অ্যাম্বুলেন্স">Ambulance</span>
+                <a href="{{ url('/services/ambulance') }}" class="service-sheet-card {{ request()->is('services/ambulance*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-ambulance">
+                        <i class="fa-duotone fa-solid fa-truck-medical"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Ambulance" data-bn="অ্যাম্বুলেন্স">অ্যাম্বুলেন্স</span>
                 </a>
             </div>
             <div class="col-4">
-                <a href="{{ url('/services/fire_service') }}" class="service-grid-item text-danger {{ request()->is('services/fire_service*') ? 'active' : '' }}">
-                    <i class="fa-duotone fa-thin fa-fire-extinguisher fa-wag"></i>
-                    <span class="small fw-bold text-dark lang" data-en="Fire Service" data-bn="ফায়ার">Fire Service</span>
+                <a href="{{ url('/services/fire_service') }}" class="service-sheet-card {{ request()->is('services/fire_service*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-fire">
+                        <i class="fa-duotone fa-solid fa-fire-extinguisher"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Fire Service" data-bn="ফায়ার">ফায়ার</span>
                 </a>
             </div>
             <div class="col-4">
-                <a href="{{ url('/blood') }}" class="service-grid-item text-danger {{ request()->is('blood*') ? 'active' : '' }}">
-                    <i class="fa-duotone fa-thin fa-droplet fa-float"></i>
-                    <span class="small fw-bold text-dark lang" data-en="Blood" data-bn="রক্ত">Blood</span>
+                <a href="{{ url('/blood') }}" class="service-sheet-card {{ request()->is('blood*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-blood">
+                        <i class="fa-duotone fa-solid fa-droplet"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Blood" data-bn="রক্ত">রক্ত</span>
                 </a>
             </div>
             <div class="col-4">
-                <a href="{{ url('/services/hospital') }}" class="service-grid-item text-info {{ request()->is('services/hospital*') ? 'active' : '' }}">
-                    <i class="fa-duotone fa-solid fa-hospital fa-fade"></i>
-                    <span class="small fw-bold text-dark lang" data-en="Hospitals" data-bn="হাসপাতাল">Hospitals</span>
+                <a href="{{ url('/services/hospital') }}" class="service-sheet-card {{ request()->is('services/hospital*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-hospital">
+                        <i class="fa-duotone fa-solid fa-hospital"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Hospitals" data-bn="হাসপাতাল">হাসপাতাল</span>
                 </a>
             </div>
             <div class="col-4">
-                <a href="{{ url('/services/pharmacy') }}" class="service-grid-item text-success {{ request()->is('services/pharmacy*') ? 'active' : '' }}">
-                    <i class="fa-duotone fa-solid fa-prescription-bottle-medical fa-flip"></i>
-                    <span class="small fw-bold text-dark lang" data-en="Pharmacy" data-bn="ফার্মেসি">Pharmacy</span>
+                <a href="{{ url('/services/pharmacy') }}" class="service-sheet-card {{ request()->is('services/pharmacy*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-pharmacy">
+                        <i class="fa-duotone fa-solid fa-prescription-bottle-medical"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Pharmacy" data-bn="ফার্মেসি">ফার্মেসি</span>
                 </a>
             </div>
             <div class="col-4">
-                <a href="{{ url('/sos/feed') }}" class="service-grid-item text-danger {{ request()->is('sos/feed*') ? 'active' : '' }}">
-                    <i class="fa-duotone fa-solid fa-tower-broadcast fa-wag"></i>
-                    <span class="small fw-bold text-dark lang" data-en="SOS Feed" data-bn="এসওএস ফিড">SOS Feed</span>
+                <a href="{{ url('/traffic') }}" class="service-sheet-card {{ request()->is('traffic*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-traffic">
+                        <i class="fa-duotone fa-solid fa-traffic-light"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Traffic" data-bn="ট্রাফিক">ট্রাফিক</span>
                 </a>
             </div>
             <div class="col-4">
-                <a href="{{ url('/hotlines') }}" class="service-grid-item text-primary {{ request()->is('hotlines*') ? 'active' : '' }}">
-                    <i class="fa-duotone fa-solid fa-phone-volume fa-shake"></i>
-                    <span class="small fw-bold text-dark lang" data-en="Hotlines" data-bn="হটলাইন">Hotlines</span>
+                <a href="{{ url('/missing') }}" class="service-sheet-card {{ request()->is('missing*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-missing">
+                        <i class="fa-duotone fa-solid fa-bullhorn"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Missing" data-bn="সন্ধান">সন্ধান</span>
                 </a>
             </div>
+            <div class="col-4">
+                <a href="{{ url('/map') }}" class="service-sheet-card {{ request()->is('map*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-map">
+                        <i class="fa-duotone fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Live Map" data-bn="লাইভ ম্যাপ">লাইভ ম্যাপ</span>
+                </a>
+            </div>
+            <div class="col-4">
+                <a href="{{ url('/family/members') }}" class="service-sheet-card {{ request()->is('family*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-family">
+                        <i class="fa-duotone fa-solid fa-shield-heart"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Family Circle" data-bn="ফ্যামিলি">ফ্যামিলি</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
 
-            <div class="col-4">
-                <a href="{{ url('/traffic') }}" class="service-grid-item text-warning {{ request()->is('traffic*') ? 'active' : '' }}">
-                    <i class="fa-solid fa-traffic-light fa-fade"></i>
-                    <span class="small fw-bold text-dark lang" data-en="Traffic" data-bn="ট্রাফিক">Traffic</span>
+<!-- BLOOD BANK OFFCANVAS BOTTOM SHEET -->
+<div class="offcanvas offcanvas-bottom bottom-sheet h-auto pb-4" tabindex="-1" id="bloodDockMenu" aria-labelledby="bloodDockMenuLabel">
+    <div class="sheet-indicator"></div>
+    <div class="offcanvas-header pt-1 px-4 pb-3 border-0 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <h5 class="offcanvas-title fw-bold mb-0 lang" id="bloodDockMenuLabel" data-en="Blood Bank" data-bn="ব্লাড ব্যাংক">ব্লাড ব্যাংক</h5>
+            <span class="badge rounded-pill bg-danger-subtle text-danger fw-bold px-2 py-1" style="font-size: 0.72rem;">৪টি অপশন</span>
+        </div>
+        <button type="button" class="btn-close-sheet" data-bs-dismiss="offcanvas" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div class="offcanvas-body px-4 pt-0 pb-3">
+        <div class="row g-3">
+            <div class="col-6">
+                <a href="{{ url('/blood') }}" class="service-sheet-card {{ request()->is('blood') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-blood">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Blood Bank Hub" data-bn="ব্লাড ব্যাংক হাব">ব্লাড ব্যাংক হাব</span>
                 </a>
             </div>
-            <div class="col-4">
-                <a href="{{ url('/missing') }}" class="service-grid-item text-danger {{ request()->is('missing*') ? 'active' : '' }}">
-                    <i class="fa-solid fa-bullhorn fa-shake"></i>
-                    <span class="small fw-bold text-dark lang" data-en="Missing" data-bn="সন্ধান">Missing</span>
+            <div class="col-6">
+                <a href="{{ url('/blood/donors') }}" class="service-sheet-card {{ request()->is('blood/donors*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-ambulance">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Find Ready Donors" data-bn="রক্তদাতা খুঁজুন">রক্তদাতা খুঁজুন</span>
+                </a>
+            </div>
+            <div class="col-6">
+                <a href="{{ url('/blood/requests') }}" class="service-sheet-card {{ request()->is('blood/requests') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-fire">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Urgent Requests" data-bn="জরুরি রক্তের আবেদন">জরুরি রক্তের আবেদন</span>
+                </a>
+            </div>
+            <div class="col-6">
+                <a href="{{ route('blood.request.create') }}" class="service-sheet-card {{ request()->is('blood/request/create*') ? 'active' : '' }}">
+                    <div class="service-icon-box bg-pharmacy">
+                        <i class="fa-solid fa-plus-circle"></i>
+                    </div>
+                    <span class="service-card-title lang" data-en="Post Request" data-bn="আবেদন পোস্ট করুন">আবেদন পোস্ট করুন</span>
                 </a>
             </div>
         </div>

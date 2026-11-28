@@ -14,6 +14,6 @@ class AuthCheck
             return $next($request);
         }
         
-        return redirect('/login');
+        return redirect('/admin/login');
     }
 }

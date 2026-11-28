@@ -19,6 +19,7 @@ class User extends Authenticatable
         'blood_group',
         'firebase_uid',
         'avatar',
+        'fcm_token',
         'password',
     ];
 
@@ -36,5 +37,19 @@ class User extends Authenticatable
     {
         return $this->hasMany(MissingAlert::class);
     }
-}
 
+    public function sentFamilyConnections()
+    {
+        return $this->hasMany(FamilyConnection::class, 'requester_id');
+    }
+
+    public function receivedFamilyConnections()
+    {
+        return $this->hasMany(FamilyConnection::class, 'receiver_id');
+    }
+
+    public function sosAlerts()
+    {
+        return $this->hasMany(SosAlert::class);
+    }
+}

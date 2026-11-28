@@ -12,7 +12,6 @@ class ProfileController extends Controller
 {
     public function index()
     {
-        // যদি লগিন করা না থাকে, তবে লগিন পেজে পাঠাবে
         if (!session()->has('user_id')) {
             session(['url.intended' => url()->current()]);
             return redirect()->route('login');
@@ -20,13 +19,36 @@ class ProfileController extends Controller
 
         $user = DB::table('users')->where('id', session('user_id'))->first();
 
-        // যদি কোনো কারণে ইউজার ডাটাবেসে না থাকে, তবে সেশন ক্লিয়ার করে লগিনে পাঠাবে
         if (!$user) {
             session()->forget('user_id');
             return redirect()->route('login');
         }
 
-        return view('frontend.profile.index', compact('user'));
+        $userPhone = $user->phone ?? null;
+        $registeredDonor = null;
+        if (!empty($userPhone)) {
+            $registeredDonor = DB::table('blood_donors')->where('phone', $userPhone)->first();
+        }
+
+        $donorContactLogs = DB::table('donor_contact_logs')
+            ->join('users', 'donor_contact_logs.viewer_user_id', '=', 'users.id')
+            ->where(function($q) use ($user, $registeredDonor) {
+                $q->where('donor_contact_logs.donor_user_id', $user->id);
+                if ($registeredDonor) {
+                    $q->orWhere('donor_contact_logs.donor_id', $registeredDonor->id);
+                }
+            })
+            ->select(
+                'donor_contact_logs.*',
+                'users.name as viewer_name',
+                'users.phone as viewer_phone',
+                'users.avatar as viewer_avatar'
+            )
+            ->orderBy('donor_contact_logs.id', 'desc')
+            ->take(30)
+            ->get();
+
+        return view('frontend.profile.index', compact('user', 'donorContactLogs', 'registeredDonor'));
     }
 
     public function update(Request $request)
@@ -62,5 +84,52 @@ class ProfileController extends Controller
         DB::table('users')->where('id', $userId)->update($updateData);
 
         return response()->json(['status' => 'success', 'message' => 'প্রোফাইল সফলভাবে আপডেট হয়েছে!']);
+    }
+
+    public function destroy(Request $request)
+    {
+        $userId = auth()->id() ?? session('user_id');
+        if (!$userId) {
+            return response()->json(['status' => 'error', 'message' => 'Unauthenticated!'], 401);
+        }
+
+        $user = DB::table('users')->where('id', $userId)->first();
+        if (!$user) {
+            return response()->json(['status' => 'error', 'message' => 'User not found!'], 404);
+        }
+
+        DB::transaction(function () use ($user, $userId) {
+            if (!empty($user->phone)) {
+                DB::table('blood_donors')->where('phone', $user->phone)->delete();
+            }
+            DB::table('donor_contact_logs')
+                ->where('donor_user_id', $userId)
+                ->orWhere('viewer_user_id', $userId)
+                ->delete();
+            DB::table('family_connections')
+                ->where('user_id', $userId)
+                ->orWhere('member_id', $userId)
+                ->delete();
+            DB::table('sos_alerts')->where('user_id', $userId)->delete();
+            DB::table('personal_access_tokens')
+                ->where('tokenable_type', 'App\\Models\\User')
+                ->where('tokenable_id', $userId)
+                ->delete();
+            DB::table('users')->where('id', $userId)->delete();
+        });
+
+        auth()->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'আপনার অ্যাকাউন্ট ও সকল তথ্য স্থায়ীভাবে মুছে ফেলা হয়েছে।',
+                'redirect' => url('/'),
+            ]);
+        }
+
+        return redirect('/')->with('success', 'আপনার অ্যাকাউন্ট ও সকল তথ্য স্থায়ীভাবে মুছে ফেলা হয়েছে।');
     }
 }

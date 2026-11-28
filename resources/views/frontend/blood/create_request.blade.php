@@ -23,12 +23,12 @@
     .blood-btn.active::before { left: 100%; }
     [data-theme="dark"] .blood-btn { background: #1c1c1e; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.05); }
 
-    /* Custom Checkmark for active blood group */
+    
     .check-indicator { display: none; position: absolute; top: 5px; right: 5px; background: #ffffff; color: #e11d48; border-radius: 50%; font-size: 0.75rem; width: 16px; height: 16px; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
     .blood-btn.active .check-indicator { display: flex; justify-content: center; align-items: center; animation: popIn 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
 
-    /* Validation Error Animation & Highlight */
+    
     .grid-error-highlight { background: rgba(239, 68, 68, 0.05) !important; border: 1px dashed rgba(239, 68, 68, 0.5); }
     .grid-error-highlight .blood-btn { border-color: rgba(239, 68, 68, 0.6) !important; box-shadow: 0 0 10px rgba(239, 68, 68, 0.2) !important; }
     .label-error { color: #ef4444 !important; }
@@ -42,7 +42,7 @@
         100% { transform: translateX(0); }
     }
 
-    /* App Style Quantity Stepper */
+    
     .quantity-selector { display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,0.06); border-radius: 18px; padding: 10px 15px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.02); }
     [data-theme="dark"] .quantity-selector { background: rgba(28, 28, 30, 0.6); border-color: rgba(255,255,255,0.05); box-shadow: inset 0 2px 5px rgba(0,0,0,0.2); }
     
@@ -90,7 +90,7 @@
 
 @section('content')
 <div class="site-main-container inner-page-container py-3 py-lg-4">
-    <!-- Desktop Page Header & Breadcrumbs (Only on Desktop) -->
+    
     <div class="d-none d-lg-flex justify-content-between align-items-center mb-4">
         <div>
             <nav aria-label="breadcrumb">
@@ -145,6 +145,16 @@
                 <input type="number" name="bags_needed" id="bagsInput" class="qty-input-box" value="1" min="1" max="15" readonly>
                 <button type="button" class="qty-btn" id="btnPlus"><i class="fa-solid fa-plus"></i></button>
             </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label lang" data-en="Urgency / Deadline" data-bn="জরুরি সময়সীমা">Urgency / Deadline</label>
+            <select name="urgency" class="glass-input" required>
+                <option value="জরুরি (তাৎক্ষণিক)" selected>জরুরি (তাৎক্ষণিক)</option>
+                <option value="আজকের মধ্যে">আজকের মধ্যে</option>
+                <option value="আগামীকাল সকালের মধ্যে">আগামীকাল সকালের মধ্যে</option>
+                <option value="পরিকল্পিত অপারেশন (২-৩ দিন)">পরিকল্পিত অপারেশন (২-৩ দিন)</option>
+            </select>
         </div>
         
         <div class="mb-4">
@@ -201,164 +211,200 @@
     var bloodMarker = null;
 
     function initCreateRequest() {
-        let savedLang = localStorage.getItem('app_lang') || 'bn';
+        const savedLang = localStorage.getItem('app_lang') || 'bn';
         if (typeof changeLang === 'function') changeLang(savedLang);
-    }
 
-    // Blood Group Selection
-    $(document).off('click.bloodGroup', '.blood-btn').on('click.bloodGroup', '.blood-btn', function() {
-        $('#bloodGroupGrid').removeClass('grid-error-highlight shake-error');
-        $('#bloodGroupLabel').removeClass('label-error');
+        const form = document.getElementById('requestBloodForm');
+        if (form && !form.dataset.bound) {
+            form.dataset.bound = 'true';
 
-        $('.blood-btn').removeClass('active');
-        $(this).addClass('active');
-        let selectedGroup = $(this).data('group');
-        $('#bloodGroupInput').val(selectedGroup);
-        $('#selectedGroupText').text(selectedGroup);
-    });
+            form.addEventListener('click', function(e) {
+                const btn = e.target.closest('.blood-btn');
+                if (btn) {
+                    const grid = document.getElementById('bloodGroupGrid');
+                    const label = document.getElementById('bloodGroupLabel');
+                    if (grid) grid.classList.remove('grid-error-highlight', 'shake-error');
+                    if (label) label.classList.remove('label-error');
 
-    // App Style Quantity Stepper Logic
-    $(document).off('click.stepPlus', '#btnPlus').on('click.stepPlus', '#btnPlus', function() {
-        let val = parseInt($('#bagsInput').val()) || 1;
-        if(val < 15) { $('#bagsInput').val(val + 1); }
-    });
-    
-    $(document).off('click.stepMinus', '#btnMinus').on('click.stepMinus', '#btnMinus', function() {
-        let val = parseInt($('#bagsInput').val()) || 1;
-        if(val > 1) { $('#bagsInput').val(val - 1); }
-    });
+                    document.querySelectorAll('.blood-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
 
-    $(document).off('click.toggleMap', '#toggleMapBtn').on('click.toggleMap', '#toggleMapBtn', function() {
-        let section = $('#mapSection');
-        let btn = $(this);
-        if(section.is(':visible')) {
-            section.slideUp();
-            btn.removeClass('btn-danger text-white').addClass('btn-outline-danger');
-        } else {
-            section.slideDown(300, function() {
-                if(!bloodMap) {
-                    bloodMap = L.map('interactiveMap').setView([23.8041, 90.4152], 12);
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(bloodMap);
-                    bloodMarker = L.marker([23.8041, 90.4152], {draggable: true}).addTo(bloodMap);
+                    const group = btn.dataset.group;
+                    const input = document.getElementById('bloodGroupInput');
+                    const text = document.getElementById('selectedGroupText');
+                    if (input) input.value = group;
+                    if (text) text.textContent = group;
+                }
+            });
 
-                    bloodMarker.on('dragend', function(e) {
-                        let pos = e.target.getLatLng();
-                        $('#reqLat').val(pos.lat);
-                        $('#reqLng').val(pos.lng);
-                    });
+            document.getElementById('btnPlus')?.addEventListener('click', function() {
+                const input = document.getElementById('bagsInput');
+                if (input) {
+                    let val = parseInt(input.value) || 1;
+                    if (val < 15) input.value = val + 1;
+                }
+            });
 
-                    if(navigator.geolocation) {
-                        navigator.geolocation.getCurrentPosition(function(pos) {
-                            let lat = pos.coords.latitude, lng = pos.coords.longitude;
-                            bloodMap.setView([lat, lng], 14);
-                            bloodMarker.setLatLng([lat, lng]);
-                            $('#reqLat').val(lat); $('#reqLng').val(lng);
-                        });
-                    }
+            document.getElementById('btnMinus')?.addEventListener('click', function() {
+                const input = document.getElementById('bagsInput');
+                if (input) {
+                    let val = parseInt(input.value) || 1;
+                    if (val > 1) input.value = val - 1;
+                }
+            });
+
+            document.getElementById('toggleMapBtn')?.addEventListener('click', function() {
+                const section = document.getElementById('mapSection');
+                const btn = this;
+                if (!section) return;
+
+                if (section.style.display === 'block') {
+                    section.style.display = 'none';
+                    btn.classList.remove('btn-danger', 'text-white');
+                    btn.classList.add('btn-outline-danger');
                 } else {
-                    bloodMap.invalidateSize();
+                    section.style.display = 'block';
+                    btn.classList.remove('btn-outline-danger');
+                    btn.classList.add('btn-danger', 'text-white');
+
+                    if (!bloodMap) {
+                        bloodMap = L.map('interactiveMap').setView([23.8041, 90.4152], 12);
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(bloodMap);
+                        bloodMarker = L.marker([23.8041, 90.4152], { draggable: true }).addTo(bloodMap);
+
+                        bloodMarker.on('dragend', function(ev) {
+                            const pos = ev.target.getLatLng();
+                            document.getElementById('reqLat').value = pos.lat;
+                            document.getElementById('reqLng').value = pos.lng;
+                        });
+
+                        if (navigator.geolocation) {
+                            navigator.geolocation.getCurrentPosition(function(pos) {
+                                const lat = pos.coords.latitude;
+                                const lng = pos.coords.longitude;
+                                bloodMap.setView([lat, lng], 14);
+                                bloodMarker.setLatLng([lat, lng]);
+                                document.getElementById('reqLat').value = lat;
+                                document.getElementById('reqLng').value = lng;
+                            });
+                        }
+                    } else {
+                        setTimeout(() => bloodMap.invalidateSize(), 200);
+                    }
                 }
             });
-            btn.removeClass('btn-outline-danger').addClass('btn-danger text-white');
-        }
-    });
 
-    $(document).off('click.currentLoc', '#currentLocationBtn').on('click.currentLoc', '#currentLocationBtn', function() {
-        let isBn = (localStorage.getItem('app_lang') || 'bn') === 'bn';
-        let btnIcon = $(this).find('i');
-        btnIcon.removeClass('fa-location-crosshairs').addClass('fa-spinner fa-spin');
-        
-        if(navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(function(pos) {
-                let lat = pos.coords.latitude;
-                let lng = pos.coords.longitude;
-                
-                if (bloodMap && bloodMarker) {
-                    bloodMap.setView([lat, lng], 16);
-                    bloodMarker.setLatLng([lat, lng]);
+            document.getElementById('currentLocationBtn')?.addEventListener('click', function() {
+                const isBn = (localStorage.getItem('app_lang') || 'bn') === 'bn';
+                const icon = this.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('fa-location-crosshairs');
+                    icon.classList.add('fa-spinner', 'fa-spin');
                 }
-                $('#reqLat').val(lat);
-                $('#reqLng').val(lng);
 
-                btnIcon.removeClass('fa-spinner fa-spin').addClass('fa-location-crosshairs');
-            }, function() {
-                btnIcon.removeClass('fa-spinner fa-spin').addClass('fa-location-crosshairs');
-                Swal.fire({
-                    icon: 'error',
-                    title: isBn ? 'লোকেশন পাওয়া যায়নি!' : 'Location Error!',
-                    text: isBn ? 'আপনার ডিভাইসের লোকেশন পারমিশন অন করুন।' : 'Please enable location permissions.',
-                    confirmButtonColor: '#ef4444'
-                });
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(pos) {
+                        const lat = pos.coords.latitude;
+                        const lng = pos.coords.longitude;
+
+                        if (bloodMap && bloodMarker) {
+                            bloodMap.setView([lat, lng], 16);
+                            bloodMarker.setLatLng([lat, lng]);
+                        }
+                        document.getElementById('reqLat').value = lat;
+                        document.getElementById('reqLng').value = lng;
+
+                        if (icon) {
+                            icon.classList.remove('fa-spinner', 'fa-spin');
+                            icon.classList.add('fa-location-crosshairs');
+                        }
+                    }, function() {
+                        if (icon) {
+                            icon.classList.remove('fa-spinner', 'fa-spin');
+                            icon.classList.add('fa-location-crosshairs');
+                        }
+                        Swal.fire({
+                            icon: 'error',
+                            title: isBn ? 'লোকেশন পাওয়া যায়নি!' : 'Location Error!',
+                            text: isBn ? 'আপনার ডিভাইসের লোকেশন পারমিশন অন করুন।' : 'Please enable location permissions.',
+                            confirmButtonColor: '#ef4444'
+                        });
+                    });
+                }
             });
-        }
-    });
 
-    // Form Submit with Highlight Validation
-    $(document).off('submit.reqBlood', '#requestBloodForm').on('submit.reqBlood', '#requestBloodForm', function(e) {
-        e.preventDefault();
-        let isBn = (localStorage.getItem('app_lang') || 'bn') === 'bn';
-        
-        // Check if Blood Group is Selected
-        if(!$('#bloodGroupInput').val()) {
-            let bgGrid = $('#bloodGroupGrid');
-            
-            bgGrid.addClass('grid-error-highlight shake-error');
-            $('#bloodGroupLabel').addClass('label-error');
-            
-            setTimeout(function() {
-                bgGrid.removeClass('shake-error');
-            }, 400);
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const isBn = (localStorage.getItem('app_lang') || 'bn') === 'bn';
+                const bgInput = document.getElementById('bloodGroupInput');
 
-            $('html, body').animate({
-                scrollTop: bgGrid.offset().top - 120
-            }, 300);
+                if (!bgInput || !bgInput.value) {
+                    const bgGrid = document.getElementById('bloodGroupGrid');
+                    const bgLabel = document.getElementById('bloodGroupLabel');
+                    if (bgGrid) {
+                        bgGrid.classList.add('grid-error-highlight', 'shake-error');
+                        setTimeout(() => bgGrid.classList.remove('shake-error'), 400);
+                        bgGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    if (bgLabel) bgLabel.classList.add('label-error');
 
-            Swal.fire({
-                icon: 'warning',
-                title: isBn ? 'রক্তের গ্রুপ সিলেক্ট করুন!' : 'Select Blood Group!',
-                text: isBn ? 'দয়া করে রক্তের গ্রুপ নির্বাচন করুন।' : 'Please select a blood group.',
-                confirmButtonColor: '#ef4444'
-            });
-            return;
-        }
-        
-        let btn = $('#reqBtn'); let originalText = btn.html();
-        btn.html('<i class="fa-solid fa-spinner fa-spin"></i> ' + (isBn ? 'অপেক্ষা করুন...' : 'Submitting...')).prop('disabled', true);
-        
-        $.ajax({
-            url: "{{ route('blood.request.store') }}", type: "POST", data: $(this).serialize(),
-            success: function(res) {
-                Swal.fire({
-                    icon: 'success', 
-                    title: isBn ? 'সফল!' : 'Success!', 
-                    text: res.message,
-                    confirmButtonColor: '#ef4444'
-                }).then(() => window.location.href = "{{ route('blood.index') }}");
-            },
-            error: function(xhr) {
-                btn.html(originalText).prop('disabled', false);
-                if (xhr && xhr.status === 401) {
                     Swal.fire({
                         icon: 'warning',
-                        title: isBn ? 'লগইন আবশ্যক' : 'Login Required',
-                        text: isBn ? 'রক্তের রিকোয়েস্ট দিতে অনুগ্রহ করে লগইন করুন।' : 'Please login to post blood request.',
+                        title: isBn ? 'রক্তের গ্রুপ সিলেক্ট করুন!' : 'Select Blood Group!',
+                        text: isBn ? 'দয়া করে রক্তের গ্রুপ নির্বাচন করুন।' : 'Please select a blood group.',
                         confirmButtonColor: '#ef4444'
-                    }).then(() => window.location.href = "{{ route('login') }}");
+                    });
                     return;
                 }
-                Swal.fire({
-                    icon: 'error', 
-                    title: isBn ? 'দুঃখিত!' : 'Error', 
-                    text: isBn ? 'সার্ভার সমস্যা হয়েছে!' : 'Something went wrong!',
-                    confirmButtonColor: '#ef4444'
-                });
-            }
-        });
-    });
 
+                const btn = document.getElementById('reqBtn');
+                const original = btn ? btn.innerHTML : '';
+                if (btn) {
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + (isBn ? 'অপেক্ষা করুন...' : 'Submitting...');
+                    btn.disabled = true;
+                }
+
+                const formData = new FormData(form);
+                axios.post("{{ route('blood.request.store') }}", formData)
+                    .then(res => {
+                        Swal.fire({
+                            icon: 'success',
+                            title: isBn ? 'সফল!' : 'Success!',
+                            text: res.data.message,
+                            confirmButtonColor: '#ef4444'
+                        }).then(() => window.location.href = "{{ route('blood.index') }}");
+                    })
+                    .catch(err => {
+                        if (btn) {
+                            btn.innerHTML = original;
+                            btn.disabled = false;
+                        }
+                        if (err.response && err.response.status === 401) {
+                            Swal.fire({
+                                icon: 'warning',
+                                title: isBn ? 'লগইন আবশ্যক' : 'Login Required',
+                                text: isBn ? 'রক্তের রিকোয়েস্ট দিতে অনুগ্রহ করে লগইন করুন।' : 'Please login to post blood request.',
+                                confirmButtonColor: '#ef4444'
+                            }).then(() => window.location.href = "{{ route('login') }}");
+                            return;
+                        }
+                        Swal.fire({
+                            icon: 'error',
+                            title: isBn ? 'দুঃখিত!' : 'Error',
+                            text: isBn ? 'সার্ভার সমস্যা হয়েছে!' : 'Something went wrong!',
+                            confirmButtonColor: '#ef4444'
+                        });
+                    });
+            });
+        }
+    }
+
+    document.removeEventListener('turbo:load', initCreateRequest);
     document.addEventListener('turbo:load', initCreateRequest);
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
         initCreateRequest();
+    } else {
+        document.addEventListener('DOMContentLoaded', initCreateRequest);
     }
 </script>
 @endsection

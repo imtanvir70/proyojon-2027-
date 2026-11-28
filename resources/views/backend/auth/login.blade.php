@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Login | Solve IT</title>
+<title>Admin Login | Proyojon</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -107,8 +107,8 @@ body{
 <div class="blob two"></div>
 
 <div class="card-glass">
-  <div class="brand">Solve IT</div>
-  <div class="subtitle">Welcome back! Login to continue</div>
+  <div class="brand">Proyojon Admin</div>
+  <div class="subtitle">Emergency & Citizen Network Portal</div>
 
   <form id="loginForm">
     <div class="mb-3">

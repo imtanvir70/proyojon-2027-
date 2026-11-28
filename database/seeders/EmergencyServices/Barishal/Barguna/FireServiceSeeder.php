@@ -1,0 +1,32 @@
+<?php
+
+namespace Database\Seeders\EmergencyServices\Barishal\Barguna;
+
+use Illuminate\Database\Seeder;
+use App\Models\EmergencyService;
+
+class FireServiceSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $services = [
+            [
+                'type' => 'fire_service',
+                'sector' => 'govt',
+                'name_bn' => 'বরগুনা সদর ফায়ার সার্ভিস ও সিভিল ডিফেন্স স্টেশন',
+                'name_en' => 'Barguna Sadar Fire Service & Civil Defence Station',
+                'phone' => '01901-024016',
+                'address' => 'Barguna Sadar, Barguna',
+                'division' => 'Barishal',
+                'district' => 'Barguna',
+                'lat' => '22.1586056',
+                'lng' => '90.1076295',
+                'is_active' => 1,
+            ],
+        ];
+
+        foreach ($services as $data) {
+            EmergencyService::firstOrCreate(['phone' => $data['phone']], $data);
+        }
+    }
+}

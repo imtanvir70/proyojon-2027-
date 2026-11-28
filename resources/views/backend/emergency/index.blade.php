@@ -285,6 +285,29 @@ $(function () {
         });
     });
 
+    window.approveData = function(id) {
+        Swal.fire({
+            title: 'Verify & Publish?',
+            text: "This service will become visible on the public directory.",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#198754',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, Verify & Publish!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: "{{ url('admin/service/approve') }}/" + id,
+                    type: 'POST',
+                    success: function(res) {
+                        table.ajax.reload(null, false);
+                        Swal.fire({ icon: 'success', title: 'Published!', text: res.message, timer: 1500, showConfirmButton: false });
+                    }
+                });
+            }
+        });
+    }
+
     window.deleteData = function(id) {
         Swal.fire({
             title: 'Are you sure?',

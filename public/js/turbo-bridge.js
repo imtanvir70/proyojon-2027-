@@ -79,14 +79,14 @@
         if (langIndicator) langIndicator.textContent = (lang === 'en' ? 'EN' : 'বাং');
         
         const desktopLang = document.getElementById('currentLangDesktop');
-        if (desktopLang) desktopLang.textContent = (lang === 'en' ? 'বাংলা' : 'English');
-
-        // 7. Fire custom event for view-specific updates (e.g. proximity cards)
-        if (typeof $ !== 'undefined') {
-            $(document).trigger('appLangChanged', [lang]);
-        } else {
-            document.dispatchEvent(new CustomEvent('appLangChanged', { detail: { lang: lang } }));
+        const desktopLangText = document.getElementById('desktopLangText');
+        if (desktopLangText) {
+            desktopLangText.textContent = (lang === 'en' ? 'বাংলা' : 'English');
+        } else if (desktopLang) {
+            desktopLang.textContent = (lang === 'en' ? 'বাংলা' : 'English');
         }
+
+        document.dispatchEvent(new CustomEvent('appLangChanged', { detail: { lang: lang } }));
     };
 
     window.updateOffcanvasTextColor = function(theme) {
@@ -133,19 +133,185 @@
             }
         });
 
-        // CSRF Token synchronization for jQuery Ajax
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-        if (csrfToken && typeof $ !== 'undefined' && $.ajaxSetup) {
-            $.ajaxSetup({
-                headers: { 'X-CSRF-TOKEN': csrfToken }
-            });
+        if (csrfToken && typeof axios !== 'undefined') {
+            axios.defaults.headers.common['X-CSRF-TOKEN'] = csrfToken;
+            axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+            if (!window._proyojonAxiosLoaderBound) {
+                window._proyojonAxiosLoaderBound = true;
+                axios.interceptors.request.use(function(config) {
+                    if (!config.skipGlobalLoader) {
+                        window.ProyojonLoader.start({ skeleton: false });
+                    }
+                    return config;
+                }, function(error) {
+                    window.ProyojonLoader.done();
+                    return Promise.reject(error);
+                });
+                axios.interceptors.response.use(function(response) {
+                    window.ProyojonLoader.done();
+                    return response;
+                }, function(error) {
+                    window.ProyojonLoader.done();
+                    return Promise.reject(error);
+                });
+            }
         }
+
+        window.syncMobileDock();
     };
 
     // -------------------------------------------------------------
-    // 2. GLOBAL EVENT DELEGATION (BOUND ONCE TO WINDOW / DOCUMENT)
+    // 1B. GLOBAL SITE-WIDE PROGRESS BAR & SKELETON LOADER
     // -------------------------------------------------------------
-    // Scroll navbar sync bound ONCE
+    window.ProyojonLoader = (function() {
+        let activeCount = 0;
+        let progressTimer = null;
+        let skeletonTimer = null;
+        let hideTimer = null;
+        let currentWidth = 0;
+
+        function getEls() {
+            return {
+                bar: document.getElementById('globalProgressBar'),
+                fill: document.getElementById('globalProgressFill'),
+                skeleton: document.getElementById('globalPageSkeleton')
+            };
+        }
+
+        function start(opts) {
+            const options = opts || {};
+            activeCount++;
+            clearTimeout(hideTimer);
+
+            const { bar, fill, skeleton } = getEls();
+            if (bar && fill) {
+                bar.classList.add('is-active');
+                if (currentWidth < 18) currentWidth = 18;
+                fill.style.width = currentWidth + '%';
+                clearInterval(progressTimer);
+                progressTimer = setInterval(function() {
+                    if (currentWidth < 88) {
+                        currentWidth += (90 - currentWidth) * 0.14;
+                        fill.style.width = Math.min(88, currentWidth).toFixed(1) + '%';
+                    }
+                }, 160);
+            }
+
+            if (options.skeleton && skeleton) {
+                clearTimeout(skeletonTimer);
+                const delay = typeof options.delay === 'number' ? options.delay : 80;
+                if (delay <= 0) {
+                    skeleton.classList.add('is-visible');
+                } else {
+                    skeletonTimer = setTimeout(function() {
+                        if (activeCount > 0) {
+                            const sk = document.getElementById('globalPageSkeleton');
+                            if (sk) sk.classList.add('is-visible');
+                        }
+                    }, delay);
+                }
+            }
+        }
+
+        function done(force) {
+            if (force) {
+                activeCount = 0;
+            } else {
+                activeCount = Math.max(0, activeCount - 1);
+            }
+            if (activeCount > 0) return;
+
+            clearInterval(progressTimer);
+            clearTimeout(skeletonTimer);
+
+            const { bar, fill, skeleton } = getEls();
+            if (skeleton) {
+                skeleton.classList.remove('is-visible');
+            }
+            if (bar && fill) {
+                currentWidth = 100;
+                fill.style.width = '100%';
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(function() {
+                    bar.classList.remove('is-active');
+                    setTimeout(function() {
+                        if (activeCount === 0) {
+                            currentWidth = 0;
+                            fill.style.width = '0%';
+                        }
+                    }, 200);
+                }, 160);
+            }
+        }
+
+        function hideImmediate() {
+            activeCount = 0;
+            clearInterval(progressTimer);
+            clearTimeout(skeletonTimer);
+            clearTimeout(hideTimer);
+            currentWidth = 0;
+            const { bar, fill, skeleton } = getEls();
+            if (skeleton) skeleton.classList.remove('is-visible');
+            if (bar) bar.classList.remove('is-active');
+            if (fill) fill.style.width = '0%';
+        }
+
+        return { start: start, done: done, hideImmediate: hideImmediate };
+    })();
+
+    window.syncMobileDock = function() {
+        const path = window.location.pathname;
+        document.querySelectorAll('.mobile-app-dock .nav-item').forEach(el => {
+            const prefix = el.getAttribute('data-dock-prefix');
+            if (prefix) {
+                el.classList.toggle('active', path.startsWith(prefix));
+                return;
+            }
+            const href = el.getAttribute('href');
+            if (!href) return;
+            try {
+                const urlPath = new URL(href, window.location.origin).pathname;
+                if (urlPath === '/' && path === '/') {
+                    el.classList.add('active');
+                } else if (urlPath !== '/' && path.startsWith(urlPath)) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            } catch(e) {}
+        });
+    };
+
+    window.triggerSOS = function() {
+        if (window.ProyojonAndroidApp && typeof window.ProyojonAndroidApp.triggerSOS === 'function') {
+            window.ProyojonAndroidApp.triggerSOS();
+            return;
+        }
+        const modalEl = document.getElementById('appRequiredModal');
+        if (modalEl && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modal.show();
+        }
+    };
+
+    let lastKnownHref = window.location.href;
+
+    window.addEventListener('popstate', function(event) {
+        if (event.state && event.state.turbo) {
+            lastKnownHref = window.location.href;
+            return;
+        }
+        if (window.location.href !== lastKnownHref) {
+            lastKnownHref = window.location.href;
+            if (typeof window.Turbo !== 'undefined' && typeof window.Turbo.visit === 'function') {
+                window.Turbo.visit(window.location.href, { action: 'replace' });
+            } else {
+                window.location.reload();
+            }
+        }
+    });
+
     window.addEventListener('scroll', function() {
         const header = document.getElementById('topHeader');
         const bottomNav = document.querySelector('.bottom-nav, .mobile-app-dock');
@@ -161,7 +327,53 @@
     // -------------------------------------------------------------
     // 3. BULLETPROOF PRE-CACHE HYGIENE (`turbo:before-cache`)
     // -------------------------------------------------------------
+    document.addEventListener('turbo:visit', function() {
+        window.ProyojonLoader.start({ skeleton: true, delay: 0 });
+    });
+
+    document.addEventListener('turbo:submit-start', function() {
+        window.ProyojonLoader.start({ skeleton: false });
+    });
+
+    document.addEventListener('turbo:submit-end', function() {
+        window.ProyojonLoader.done();
+    });
+
+    document.addEventListener('turbo:fetch-request-error', function() {
+        window.ProyojonLoader.done(true);
+    });
+
+    document.addEventListener('click', function(e) {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const href = link.getAttribute('href') || '';
+        if (
+            !href ||
+            href.startsWith('#') ||
+            href.startsWith('tel:') ||
+            href.startsWith('mailto:') ||
+            href.startsWith('javascript:') ||
+            link.target === '_blank' ||
+            link.hasAttribute('download')
+        ) {
+            return;
+        }
+        try {
+            const url = new URL(link.href, window.location.origin);
+            if (url.origin !== window.location.origin) return;
+            if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+            window.ProyojonLoader.start({ skeleton: true, delay: 0 });
+        } catch (err) {}
+    });
+
+    window.addEventListener('pageshow', function() {
+        window.ProyojonLoader.hideImmediate();
+        window.initApp();
+    });
+
     document.addEventListener('turbo:before-cache', function() {
+        window.ProyojonLoader.hideImmediate();
         // 1. Hide and dispose all active Bootstrap Modals
         document.querySelectorAll('.modal.show').forEach(el => {
             if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
@@ -209,32 +421,37 @@
             }
         });
 
-        // 4. Wipe dangling backdrops and restore body scrolling
         document.querySelectorAll('.modal-backdrop, .offcanvas-backdrop').forEach(el => el.remove());
-        document.body.classList.remove('modal-open');
+        document.body.classList.remove('modal-open', 'sheet-open');
         document.body.style.removeProperty('overflow');
         document.body.style.removeProperty('padding-right');
+        document.querySelectorAll('.mobile-main-frame, .inner-page-container').forEach(el => {
+            el.classList.remove('scroll-locked');
+        });
+        document.querySelectorAll('.ts-dropdown').forEach(el => {
+            el.style.display = 'none';
+        });
+        document.querySelectorAll('button[disabled]').forEach(btn => {
+            if (btn.querySelector('.spinner-border, .fa-spin')) {
+                btn.disabled = false;
+            }
+        });
 
-        // 5. Remove lingering ephemeral toasts or SweetAlert overlays
         if (typeof Swal !== 'undefined' && Swal.isVisible && Swal.isVisible()) {
             Swal.close();
         }
     });
 
-    // -------------------------------------------------------------
-    // 4. BEFORE-RENDER CLEANUP (`turbo:before-render`)
-    // -------------------------------------------------------------
     document.addEventListener('turbo:before-render', function() {
         document.querySelectorAll('.modal-backdrop, .offcanvas-backdrop').forEach(el => el.remove());
-        document.body.classList.remove('modal-open');
+        document.body.classList.remove('modal-open', 'sheet-open');
         document.body.style.removeProperty('overflow');
         document.body.style.removeProperty('padding-right');
     });
 
-    // -------------------------------------------------------------
-    // 5. TURBO LOAD DISPATCHER (`turbo:load`)
-    // -------------------------------------------------------------
     document.addEventListener('turbo:load', function() {
+        window.ProyojonLoader.done(true);
+        lastKnownHref = window.location.href;
         window.initApp();
         window.scrollTo(0, 0);
         const mobileFrame = document.querySelector('.mobile-main-frame, .inner-page-container');
@@ -249,6 +466,7 @@
     } else {
         document.addEventListener('DOMContentLoaded', function() {
             window.initApp();
+            document.dispatchEvent(new CustomEvent('turbo:load'));
         });
     }
 

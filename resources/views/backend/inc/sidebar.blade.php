@@ -14,6 +14,18 @@
             <span class="nav-text">Dashboard</span>
         </a>
 
+        <div class="section-label">Homepage Control</div>
+
+        <a class="nav-linkx {{ request()->is('admin/service-categories*') ? 'active' : '' }}" href="{{ route('admin.service_categories.index') }}">
+            <b><i class="fa-duotone fa-solid fa-layer-group fa-fade"></i></b>
+            <span class="nav-text">Service Categories</span>
+        </a>
+
+        <a class="nav-linkx {{ request()->is('admin/hotlines*') ? 'active' : '' }}" href="{{ route('admin.hotlines.index') }}">
+            <b><i class="fa-duotone fa-solid fa-phone-volume fa-shake"></i></b>
+            <span class="nav-text">Emergency Hotlines</span>
+        </a>
+
         <div class="section-label">Emergency Services</div>
 
         <a class="nav-linkx {{ request()->is('admin/service/police*') ? 'active' : '' }}" href="{{ url('admin/service/police') }}">
@@ -29,6 +41,16 @@
         <a class="nav-linkx {{ request()->is('admin/service/ambulance*') ? 'active' : '' }}" href="{{ url('admin/service/ambulance') }}">
             <b><i class="fa-duotone fa-solid fa-truck-medical fa-beat-low"></i></b>
             <span class="nav-text">Ambulances</span>
+        </a>
+
+        <a class="nav-linkx {{ request()->is('admin/service/hospital*') ? 'active' : '' }}" href="{{ url('admin/service/hospital') }}">
+            <b><i class="fa-duotone fa-solid fa-hospital fa-fade"></i></b>
+            <span class="nav-text">Hospitals & ICU</span>
+        </a>
+
+        <a class="nav-linkx {{ request()->is('admin/service/pharmacy*') ? 'active' : '' }}" href="{{ url('admin/service/pharmacy') }}">
+            <b><i class="fa-duotone fa-solid fa-prescription-bottle-medical fa-beat-low"></i></b>
+            <span class="nav-text">24/7 Pharmacies</span>
         </a>
 
         <div class="section-label">Community</div>

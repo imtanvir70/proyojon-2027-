@@ -13,15 +13,20 @@ class EmergencyService extends Model
 
     protected $fillable = [
         'type',
+        'sector',
         'name_bn',
         'name_en',
         'blood_group',
         'phone',
         'address',
+        'division',
+        'district',
         'lat',
         'lng',
         'last_donation_date',
         'is_active',
+        'submitted_by',
+        'verification_status',
     ];
 
     protected $casts = [

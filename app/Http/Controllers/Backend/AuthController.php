@@ -98,6 +98,6 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         session()->forget('userId');
-        return redirect('/login');
+        return redirect('/admin/login');
     }
 }

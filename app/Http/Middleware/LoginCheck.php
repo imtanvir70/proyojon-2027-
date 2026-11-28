@@ -11,7 +11,7 @@ class LoginCheck
     public function handle(Request $request, Closure $next): Response
     {
         if (session()->has('userId')) {
-            return redirect('/');
+            return redirect('/dashboard');
         }
         
         return $next($request);

@@ -20,16 +20,9 @@
 
 @section('content')
 <div class="site-main-container inner-page-container py-3 py-lg-4">
-    <!-- Desktop Breadcrumbs (≥ 992px) -->
+    
     <div class="d-none d-lg-flex justify-content-between align-items-center mb-4">
         <div>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-1 small text-sub">
-                    <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none text-sub">Home</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('missing.index') }}" class="text-decoration-none text-sub">Missing Radar</a></li>
-                    <li class="breadcrumb-item active text-danger fw-bold" aria-current="page">Post Report</li>
-                </ol>
-            </nav>
             <h2 class="fw-bold mb-0 lang" data-en="Publish Missing Report" data-bn="জরুরি সন্ধান রিপোর্ট প্রকাশ করুন">জরুরি সন্ধান রিপোর্ট প্রকাশ করুন</h2>
         </div>
         <div>
@@ -85,8 +78,16 @@
 
                     <div class="mb-3">
                         <label class="form-label fw-bold small lang" data-en="Upload Photo" data-bn="ছবি সংযুক্ত করুন (যদি থাকে)">ছবি সংযুক্ত করুন (যদি থাকে)</label>
-                        <input type="file" name="photo" class="form-control rounded-3 py-2" accept="image/*">
-                        <div class="form-text small lang" data-en="Clear front-facing photo helps community recognize faster (Max 4MB)." data-bn="স্পষ্ট ছবি দিলে মানুষকে চিনতে সবচেয়ে বেশি সাহায্য করবে (সর্বোচ্চ ৪ এমবি)।">স্পষ্ট ছবি দিলে মানুষকে চিনতে সবচেয়ে বেশি সাহায্য করবে (সর্বোচ্চ ৪ এমবি)।</div>
+                        <input type="file" name="photo" id="missingPhotoInput" class="form-control rounded-3 py-2" accept="image/*" onchange="previewMissingPhoto(this)">
+                        <div class="form-text small lang" data-en="Auto-converted to lightweight WebP for fast mobile loading (Max 4MB)." data-bn="স্পষ্ট ছবি দিলে চিনতে সুবিধা হবে — ছবিটি স্বয়ংক্রিয়ভাবে মোবাইল-ফ্রেন্ডলি WebP-তে কনভার্ট হবে (সর্বোচ্চ ৪ এমবি)।">স্পষ্ট ছবি দিলে চিনতে সুবিধা হবে — ছবিটি স্বয়ংক্রিয়ভাবে মোবাইল-ফ্রেন্ডলি WebP-তে কনভার্ট হবে (সর্বোচ্চ ৪ এমবি)।</div>
+                        <div id="missingPhotoPreviewWrap" class="mt-2 d-none">
+                            <div class="position-relative d-inline-block">
+                                <img id="missingPhotoPreview" src="" alt="Preview" class="rounded-3 border shadow-sm" style="max-height: 150px; object-fit: cover;">
+                                <button type="button" class="btn btn-sm btn-danger rounded-circle position-absolute top-0 end-0 m-1" style="width: 26px; height: 26px; padding: 0;" onclick="clearMissingPhoto()">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="mb-3">
@@ -137,6 +138,32 @@
 </div>
 
 <script>
+    window.previewMissingPhoto = function(input) {
+        const wrap = document.getElementById('missingPhotoPreviewWrap');
+        const img = document.getElementById('missingPhotoPreview');
+        if (!wrap || !img) return;
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                img.src = e.target.result;
+                wrap.classList.remove('d-none');
+            };
+            reader.readAsDataURL(input.files[0]);
+        } else {
+            wrap.classList.add('d-none');
+            img.src = '';
+        }
+    };
+
+    window.clearMissingPhoto = function() {
+        const input = document.getElementById('missingPhotoInput');
+        const wrap = document.getElementById('missingPhotoPreviewWrap');
+        const img = document.getElementById('missingPhotoPreview');
+        if (input) input.value = '';
+        if (img) img.src = '';
+        if (wrap) wrap.classList.add('d-none');
+    };
+
     window.detectMissingGps = function() {
         if (!navigator.geolocation) {
             alert('আপনার ব্রাউজার জিপিএস সমর্থন করে না।');

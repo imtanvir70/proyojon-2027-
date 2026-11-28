@@ -4,11 +4,14 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use App\Models\EmergencyService;
 use App\Models\TrafficAlert;
 use App\Models\MissingAlert;
 use App\Models\BloodRequest;
 use App\Models\BloodDonor;
+use App\Models\ServiceCategory;
+use App\Models\Hotline;
 
 class HomeController extends Controller
 {
@@ -49,21 +52,45 @@ class HomeController extends Controller
             ]);
         }
 
-        // 2. Query Emergency Services using MySQL Haversine Calculation
+        // 2. Query Dynamic Service Categories & Hotlines from Database
+        $serviceCategories = ServiceCategory::active()->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get();
+        $hotlines = Hotline::active()->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get();
+
+        // Build dynamic serviceIconMap from service_categories table
+        $serviceIconMap = [];
+        foreach ($serviceCategories as $cat) {
+            $serviceIconMap[$cat->slug] = [
+                'name' => $cat->name_bn,
+                'en' => $cat->name_en,
+                'subtitle_bn' => $cat->subtitle_bn,
+                'subtitle_en' => $cat->subtitle_en,
+                'icon' => $cat->icon,
+                'color' => $cat->color,
+                'bg_color' => $cat->bg_color ?? 'bg-blue-soft',
+                'url' => $cat->link_url ?: url('/services/' . $cat->slug),
+                'show_in_nearby' => (bool)$cat->show_in_nearby,
+            ];
+        }
+
+        // 3. Query Emergency Services using MySQL Haversine Calculation
         $haversine = "(6371 * acos(least(greatest(cos(radians(?)) * cos(radians(lat)) * cos(radians(lng) - radians(?)) + sin(radians(?)) * sin(radians(lat)), -1), 1)))";
+
+        $nearbyTypes = $serviceCategories->where('show_in_nearby', true)->pluck('slug')->toArray();
+        if (empty($nearbyTypes)) {
+            $nearbyTypes = ['ambulance', 'fire_service', 'hospital', 'pharmacy', 'police'];
+        }
 
         $emergencyServices = EmergencyService::selectRaw("*, {$haversine} AS distance", [(float)$userLat, (float)$userLng, (float)$userLat])
             ->where('is_active', 1)
-            ->whereIn('type', ['police', 'ambulance', 'fire_service', 'hospital', 'pharmacy'])
+            ->whereIn('type', $nearbyTypes)
             ->orderBy('distance', 'asc')
             ->limit(10)
             ->get();
 
-        // 3. Compute nearest item for each specific type for the 5-card Proximity row
-        $types = ['police', 'ambulance', 'fire_service', 'hospital', 'pharmacy'];
+        // 4. Compute nearest item for each specific active type for Proximity display
         $defaultNearest = [];
 
-        foreach ($types as $type) {
+        foreach ($nearbyTypes as $type) {
             $nearest = EmergencyService::selectRaw("*, {$haversine} AS distance", [(float)$userLat, (float)$userLng, (float)$userLat])
                 ->where('is_active', 1)
                 ->where('type', $type)
@@ -78,15 +105,15 @@ class HomeController extends Controller
             }
         }
 
-        // 4. Live Community Feeds: Traffic Alerts & Missing Alerts
+        // 5. Live Community Feeds: Traffic Alerts & Missing Alerts
         $trafficAlerts = TrafficAlert::active()->with('user')->orderBy('upvotes', 'desc')->orderBy('created_at', 'desc')->take(6)->get();
         $missingAlerts = MissingAlert::active()->with(['user', 'sightings'])->orderBy('created_at', 'desc')->take(6)->get();
 
-        // 5. Blood Network: Urgent Blood Requests & Recent Donors
+        // 6. Blood Network: Urgent Blood Requests & Recent Donors
         $bloodRequests = BloodRequest::active()->orderBy('id', 'desc')->take(6)->get();
         $recentDonors = BloodDonor::active()->orderBy('id', 'desc')->take(6)->get();
 
-        // 6. Platform Overview Counts
+        // 7. Platform Overview Counts
         $counts = [
             'police' => EmergencyService::active()->where('type', 'police')->count(),
             'ambulance' => EmergencyService::active()->where('type', 'ambulance')->count(),
@@ -101,9 +128,13 @@ class HomeController extends Controller
         ];
 
         $popularDistricts = $this->popularDistricts;
-        $allEmergencyServices = EmergencyService::active()->whereIn('type', $types)->get();
+        $allEmergencyServices = EmergencyService::active()->whereIn('type', $nearbyTypes)->get();
 
         return view('frontend.home', compact(
+            'serviceCategories',
+            'hotlines',
+            'serviceIconMap',
+            'nearbyTypes',
             'bloodRequests',
             'recentDonors',
             'trafficAlerts',
@@ -117,5 +148,84 @@ class HomeController extends Controller
             'userLat',
             'userLng'
         ));
+    }
+
+    public function map()
+    {
+        $cached = Cache::remember('live_map:v1:markers', now()->addMinutes(10), function() {
+            $markers = [];
+            $counts = [
+                'all' => 0,
+                'hospital' => 0,
+                'police' => 0,
+                'fire_service' => 0,
+                'ambulance' => 0,
+                'pharmacy' => 0,
+                'traffic' => 0,
+                'missing' => 0,
+            ];
+
+            $services = EmergencyService::active()
+                ->whereNotNull('lat')
+                ->whereNotNull('lng')
+                ->get(['type', 'name_bn', 'name_en', 'address', 'phone', 'lat', 'lng']);
+
+            foreach ($services as $s) {
+                $markers[] = [
+                    'type' => $s->type,
+                    'title' => $s->name_bn ?: $s->name_en,
+                    'subtitle' => $s->address,
+                    'phone' => $s->phone,
+                    'lat' => (float) $s->lat,
+                    'lng' => (float) $s->lng,
+                ];
+                if (isset($counts[$s->type])) {
+                    $counts[$s->type]++;
+                }
+            }
+
+            $traffics = TrafficAlert::active()
+                ->whereNotNull('lat')
+                ->whereNotNull('lng')
+                ->get(['road_name', 'city', 'lat', 'lng']);
+
+            foreach ($traffics as $t) {
+                $markers[] = [
+                    'type' => 'traffic',
+                    'title' => $t->road_name,
+                    'subtitle' => $t->city,
+                    'phone' => null,
+                    'lat' => (float) $t->lat,
+                    'lng' => (float) $t->lng,
+                ];
+                $counts['traffic']++;
+            }
+
+            $missings = MissingAlert::active()
+                ->whereNotNull('lat')
+                ->whereNotNull('lng')
+                ->get(['title', 'last_seen_location', 'contact_phone', 'lat', 'lng']);
+
+            foreach ($missings as $m) {
+                $markers[] = [
+                    'type' => 'missing',
+                    'title' => $m->title,
+                    'subtitle' => $m->last_seen_location,
+                    'phone' => $m->contact_phone,
+                    'lat' => (float) $m->lat,
+                    'lng' => (float) $m->lng,
+                ];
+                $counts['missing']++;
+            }
+
+            $counts['all'] = count($markers);
+
+            return [
+                'mapMarkers' => $markers,
+                'counts' => $counts,
+            ];
+        });
+
+        return view('frontend.map', $cached);
     }
 }

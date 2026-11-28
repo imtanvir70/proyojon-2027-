@@ -20,7 +20,7 @@
 
 @section('content')
 <div class="site-main-container inner-page-container py-3 py-lg-4">
-    <!-- Desktop Breadcrumbs (≥ 992px) -->
+    
     <div class="d-none d-lg-flex justify-content-between align-items-center mb-4">
         <div>
             <nav aria-label="breadcrumb">

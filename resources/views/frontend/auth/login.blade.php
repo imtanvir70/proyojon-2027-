@@ -1,12 +1,11 @@
 @extends('frontend.master')
 @section('title', 'Login & Registration - Proyojon')
+@section('robots', 'noindex, nofollow')
 
 @section('css')
 <link rel="preconnect" href="https://www.gstatic.com">
 <style>
-    /* ========================================================
-       AUTH REDESIGN: DUAL-EXPERIENCE DESIGN SYSTEM
-       ======================================================== */
+    
     :root {
         --auth-primary: #ef4444;
         --auth-primary-hover: #dc2626;
@@ -33,7 +32,7 @@
         --auth-input-border: #27272a;
     }
 
-    /* Container Spacing */
+    
     .auth-wrapper {
         min-height: calc(100vh - 170px);
         display: flex;
@@ -42,7 +41,7 @@
         padding: 10px 0 40px;
     }
 
-    /* Mobile Top App Bar Navigation */
+    
     .top-back-btn {
         width: 40px;
         height: 40px;
@@ -64,7 +63,7 @@
         box-shadow: none;
     }
 
-    /* Desktop Left Hero / Brand Card */
+    
     .auth-hero-card {
         background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
         border-radius: 28px;
@@ -140,27 +139,45 @@
         flex-shrink: 0;
     }
 
-    /* Auth Box (The Core Form Container) */
-    .auth-card {
-        background: var(--auth-card-bg);
-        border: 1px solid var(--auth-border);
-        border-radius: 28px;
-        padding: 32px 28px;
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.04);
-        position: relative;
-        transition: all 0.3s ease;
-    }
-    [data-theme="dark"] .auth-card {
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    
+    @media (max-width: 991.98px) {
+        .auth-wrapper {
+            min-height: auto;
+            padding: 0;
+        }
+        .auth-card {
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            padding: 6px 4px 16px 4px !important;
+        }
+        .auth-page-container,
+        .inner-page-container:has(.auth-wrapper) {
+            background: #ffffff !important;
+        }
+        [data-theme="dark"] .auth-page-container,
+        [data-theme="dark"] .inner-page-container:has(.auth-wrapper) {
+            background: #151922 !important;
+        }
     }
 
     @media (min-width: 992px) {
         .auth-card {
+            background: var(--auth-card-bg);
+            border: 1px solid var(--auth-border);
+            border-radius: 28px;
             padding: 44px 40px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.04);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        [data-theme="dark"] .auth-card {
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
         }
     }
 
-    /* Segmented Tab Switcher (Login vs Register) */
+    
     .auth-segmented-pill {
         background: var(--auth-input-bg);
         border: 1px solid var(--auth-input-border);
@@ -196,7 +213,7 @@
         color: #ffffff;
     }
 
-    /* Modern Floating / Clean Inputs */
+    
     .auth-field {
         margin-bottom: 18px;
     }
@@ -259,7 +276,7 @@
         color: var(--auth-text-main);
     }
 
-    /* Submit & Google Buttons */
+    
     .btn-auth-submit {
         width: 100%;
         background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
@@ -318,7 +335,7 @@
         transform: scale(0.98);
     }
 
-    /* Crisp Divider */
+    
     .auth-divider {
         display: flex;
         align-items: center;
@@ -339,7 +356,7 @@
         padding: 0 14px;
     }
 
-    /* Small Security Badge */
+    
     .auth-security-notice {
         display: flex;
         align-items: center;
@@ -351,7 +368,7 @@
         text-align: center;
     }
 
-    /* Mobile Brand Pulse */
+    
     .mobile-brand-icon {
         width: 58px;
         height: 58px;
@@ -379,7 +396,7 @@
         <a href="{{ url('/') }}" class="top-back-btn" data-turbo="false" title="Back">
             <i class="fa-solid fa-arrow-left"></i>
         </a>
-        <h6 class="mb-0 fw-bold text-truncate lang" data-en="Proyojon Portal" data-bn="প্রয়োজন পোর্টাল" style="max-width: 180px;">প্রয়োজন পোর্টাল</h6>
+        <h6 class="mb-0 fw-bold text-truncate lang" data-en="Proyojon" data-bn="প্রয়োজন" style="max-width: 180px;">প্রয়োজন</h6>
     </div>
     <div class="d-flex align-items-center gap-2">
         <button class="top-back-btn fw-bold" onclick="changeLang(localStorage.getItem('app_lang') === 'en' ? 'bn' : 'en')" id="currentLang" style="font-size: 0.8rem;">BN</button>
@@ -389,8 +406,8 @@
 @endsection
 
 @section('content')
-<div class="site-main-container inner-page-container py-2 py-lg-4">
-    <!-- Desktop Breadcrumbs (≥ 992px) -->
+<div class="site-main-container inner-page-container auth-page-container py-2 py-lg-4">
+    
     <div class="d-none d-lg-flex justify-content-between align-items-center mb-4">
         <div>
             <nav aria-label="breadcrumb">
@@ -409,12 +426,12 @@
         </div>
     </div>
 
-    <!-- Main Dual Layout Container -->
+    
     <div class="auth-wrapper">
         <div class="container-fluid px-0">
             <div class="row g-4 align-items-stretch justify-content-center">
                 
-                <!-- LEFT COLUMN: Desktop Brand Showcase Bento (≥ 992px) -->
+                
                 <div class="col-lg-6 col-xl-5 d-none d-lg-block">
                     <div class="auth-hero-card">
                         <div class="auth-hero-glow"></div>
@@ -433,7 +450,7 @@
                                 <span class="lang" data-en="Login to access emergency ambulance contacts, verified blood donors, community traffic updates, and report missing persons in real-time." data-bn="লগইন করে রক্তদাতা খুঁজুন, অ্যাম্বুলেন্স ও জরুরি সেবা নিন, লাইভ ট্রাফিক অবস্থা জানুন এবং জরুরি সন্ধান রিপোর্ট দাখিল করুন।">লগইন করে রক্তদাতা খুঁজুন, অ্যাম্বুলেন্স ও জরুরি সেবা নিন, লাইভ ট্রাফিক অবস্থা জানুন এবং জরুরি সন্ধান রিপোর্ট দাখিল করুন।</span>
                             </p>
 
-                            <!-- Feature Bento Cards -->
+                            
                             <div class="d-flex flex-column gap-3 mb-4">
                                 <div class="auth-bento-item">
                                     <div class="auth-bento-icon bg-danger-subtle text-danger">
@@ -467,7 +484,7 @@
                             </div>
                         </div>
 
-                        <!-- Bottom Trust Proof -->
+                        
                         <div class="position-relative z-1 pt-3 border-top border-white border-opacity-10 d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="fa-solid fa-circle-check text-success fs-5"></i>
@@ -480,20 +497,20 @@
                     </div>
                 </div>
 
-                <!-- RIGHT COLUMN: Interactive Dual Auth Card (Desktop + Mobile) -->
+                
                 <div class="col-12 col-md-9 col-lg-6 col-xl-5">
                     <div class="auth-card">
                         
-                        <!-- Mobile Header Brand Icon (< 992px) -->
+                        
                         <div class="d-lg-none text-center mb-3">
                             <div class="mobile-brand-icon">
-                                <i class="fa-solid fa-shield-heart"></i>
+                                <i class="fa-solid fa-heart-pulse"></i>
                             </div>
                             <h4 class="fw-bold mb-1 lang" data-en="Welcome to Proyojon" data-bn="প্রয়োজনে স্বাগতম">প্রয়োজনে স্বাগতম</h4>
                             <p class="text-sub small mb-3 lang" data-en="Login to access emergency tools & save lives." data-bn="জরুরি সেবা ও ডোনার নেটওয়ার্কে যুক্ত হতে প্রবেশ করুন।">জরুরি সেবা ও ডোনার নেটওয়ার্কে যুক্ত হতে প্রবেশ করুন।</p>
                         </div>
 
-                        <!-- Segmented Pill Tabs: Login vs Register -->
+                        
                         <div class="auth-segmented-pill">
                             <button type="button" class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">
                                 <i class="fa-solid fa-right-to-bracket"></i>
@@ -505,7 +522,7 @@
                             </button>
                         </div>
 
-                        <!-- 1. LOGIN SECTION -->
+                        
                         <div id="loginSection">
                             <form id="manualLoginForm">
                                 @csrf
@@ -537,7 +554,7 @@
                             </form>
                         </div>
 
-                        <!-- 2. REGISTER SECTION -->
+                        
                         <div id="registerSection" style="display: none;">
                             <form id="manualRegisterForm">
                                 @csrf
@@ -575,12 +592,12 @@
                             </form>
                         </div>
 
-                        <!-- DIVIDER -->
+                        
                         <div class="auth-divider">
                             <span class="lang" data-en="or continue with" data-bn="অথবা বিকল্প মাধ্যমে">অথবা বিকল্প মাধ্যমে</span>
                         </div>
 
-                        <!-- GOOGLE ONE-TAP SIGN IN -->
+                        
                         <div>
                             <button type="button" class="btn-auth-google" id="googleLoginBtn">
                                 <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" height="20" alt="Google">
@@ -588,7 +605,7 @@
                             </button>
                         </div>
 
-                        <!-- FOOTER SECURITY NOTICE -->
+                        
                         <div class="auth-security-notice">
                             <i class="fa-solid fa-shield-halved text-success"></i>
                             <span class="lang" data-en="Your personal credentials are 100% encrypted & secure." data-bn="আপনার ব্যক্তিগত তথ্য ১০০% এনক্রিপ্ট করা ও সুরক্ষিত।">আপনার ব্যক্তিগত তথ্য ১০০% এনক্রিপ্ট করা ও সুরক্ষিত।</span>
@@ -605,22 +622,25 @@
 
 @section('js')
 <script>
-    // Tab switching between Login and Register
     function switchAuthTab(targetTab) {
+        const loginBtn = document.getElementById('tabLoginBtn');
+        const regBtn = document.getElementById('tabRegisterBtn');
+        const loginSec = document.getElementById('loginSection');
+        const regSec = document.getElementById('registerSection');
+
         if (targetTab === 'register') {
-            $('#tabLoginBtn').removeClass('active');
-            $('#tabRegisterBtn').addClass('active');
-            $('#loginSection').hide();
-            $('#registerSection').fadeIn(250);
+            if (loginBtn) loginBtn.classList.remove('active');
+            if (regBtn) regBtn.classList.add('active');
+            if (loginSec) loginSec.style.display = 'none';
+            if (regSec) regSec.style.display = 'block';
         } else {
-            $('#tabRegisterBtn').removeClass('active');
-            $('#tabLoginBtn').addClass('active');
-            $('#registerSection').hide();
-            $('#loginSection').fadeIn(250);
+            if (regBtn) regBtn.classList.remove('active');
+            if (loginBtn) loginBtn.classList.add('active');
+            if (regSec) regSec.style.display = 'none';
+            if (loginSec) loginSec.style.display = 'block';
         }
     }
 
-    // Toggle password visibility
     function togglePasswordVisibility(inputId, iconId) {
         const input = document.getElementById(inputId);
         const icon = document.getElementById(iconId);
@@ -637,143 +657,203 @@
         }
     }
 
-    // Backward compatibility helper
     function toggleAuth() {
-        if ($('#loginSection').is(':visible')) {
+        const loginSec = document.getElementById('loginSection');
+        if (loginSec && loginSec.style.display !== 'none') {
             switchAuthTab('register');
         } else {
             switchAuthTab('login');
         }
     }
 
-    // Google Sign-In with Firebase
-    $(document).off('click.googleLogin', '#googleLoginBtn').on('click.googleLogin', '#googleLoginBtn', function(e) {
-        e.preventDefault();
-        let btn = $(this);
-        let originalContent = btn.html();
+    function initAuthHandlers() {
+        const googleBtn = document.getElementById('googleLoginBtn');
+        const defaultGoogleBtnHtml = googleBtn ? googleBtn.innerHTML : '';
 
-        if (!window.auth || !window.firebaseApp) {
-            Swal.fire({
-                icon: 'warning',
-                title: 'Google Sign-In Unavailable',
-                text: 'Firebase API configuration is not active. Please log in using Mobile Number and Password.',
-                confirmButtonColor: '#ef4444'
-            });
-            return;
-        }
-
-        btn.html('<i class="fa-solid fa-spinner fa-spin me-2"></i> Connecting...').prop('disabled', true);
-
-        try {
-            const provider = new firebase.auth.GoogleAuthProvider();
-            provider.setCustomParameters({ prompt: 'select_account' });
-
-            window.auth.signInWithPopup(provider).then((result) => {
-                return result.user.getIdToken();
-            }).then((idToken) => {
-                $.ajax({
-                    url: "{{ route('login.google.callback') }}",
-                    type: "POST",
-                    data: { _token: "{{ csrf_token() }}", firebase_token: idToken },
-                    success: function(res) {
-                        if(res.status === 'success') {
-                            window.location.replace(res.redirect);
-                        } else {
-                            btn.html(originalContent).prop('disabled', false);
-                            Swal.fire({icon: 'error', title: 'ত্রুটি', text: res.message || 'Login failed.'});
-                        }
-                    },
-                    error: function(err) {
-                        btn.html(originalContent).prop('disabled', false);
-                        let errorMsg = err.responseJSON ? err.responseJSON.message : 'Backend authentication failed!';
-                        Swal.fire({icon: 'error', title: 'ত্রুটি', text: errorMsg});
+        function submitFirebaseToken(idToken, btn, originalContent) {
+            axios.post("{{ route('login.google.callback') }}", { firebase_token: idToken })
+                .then(res => {
+                    if (res.data.status === 'success') {
+                        window.location.replace(res.data.redirect);
+                    } else {
+                        if (btn) { btn.innerHTML = originalContent; btn.disabled = false; }
+                        Swal.fire({ icon: 'error', title: 'ত্রুটি', text: res.data.message || 'Login failed.' });
                     }
+                })
+                .catch(err => {
+                    if (btn) { btn.innerHTML = originalContent; btn.disabled = false; }
+                    const errorMsg = err.response?.data?.message || 'Backend authentication failed!';
+                    Swal.fire({ icon: 'error', title: 'ত্রুটি', text: errorMsg });
                 });
-            }).catch((error) => {
-                btn.html(originalContent).prop('disabled', false);
-                if (error.code !== 'auth/popup-closed-by-user') {
-                    Swal.fire({icon: 'error', title: 'Firebase ত্রুটি', text: error.message});
+        }
+
+        window.handleNativeLoginSuccess = function(firebaseIdToken) {
+            if (!firebaseIdToken) {
+                window.handleNativeLoginFailure('Empty token');
+                return;
+            }
+            submitFirebaseToken(firebaseIdToken, googleBtn, defaultGoogleBtnHtml);
+        };
+
+        window.handleNativeLoginFailure = function(errorMessage) {
+            if (googleBtn) {
+                googleBtn.innerHTML = defaultGoogleBtnHtml;
+                googleBtn.disabled = false;
+            }
+            if (errorMessage && !String(errorMessage).toLowerCase().includes('cancel')) {
+                Swal.fire({ icon: 'error', title: 'Google Sign-In ত্রুটি', text: errorMessage });
+            }
+        };
+
+        if (googleBtn && !googleBtn.dataset.bound) {
+            googleBtn.dataset.bound = 'true';
+            googleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const btn = this;
+                const originalContent = btn.innerHTML;
+
+                if (window.Android && typeof window.Android.startGoogleNativeSignIn === 'function') {
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Connecting...';
+                    btn.disabled = true;
+                    window.Android.startGoogleNativeSignIn();
+                    return;
+                }
+
+                if (!window.auth || !window.firebaseApp) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Google Sign-In Unavailable',
+                        text: 'Firebase API configuration is not active. Please log in using Mobile Number and Password.',
+                        confirmButtonColor: '#ef4444'
+                    });
+                    return;
+                }
+
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Connecting...';
+                btn.disabled = true;
+
+                try {
+                    const provider = new firebase.auth.GoogleAuthProvider();
+                    provider.setCustomParameters({ prompt: 'select_account' });
+
+                    window.auth.signInWithPopup(provider).then((result) => {
+                        return result.user.getIdToken();
+                    }).then((idToken) => {
+                        submitFirebaseToken(idToken, btn, originalContent);
+                    }).catch((error) => {
+                        btn.innerHTML = originalContent;
+                        btn.disabled = false;
+                        if (error.code !== 'auth/popup-closed-by-user') {
+                            Swal.fire({ icon: 'error', title: 'Firebase ত্রুটি', text: error.message });
+                        }
+                    });
+                } catch (err) {
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    Swal.fire({ icon: 'error', title: 'ত্রুটি', text: err.message });
                 }
             });
-        } catch (err) {
-            btn.html(originalContent).prop('disabled', false);
-            console.warn("Google Sign-In Error:", err);
-            Swal.fire({icon: 'error', title: 'ত্রুটি', text: err.message});
         }
-    });
 
-    // Manual Phone/Password Login
-    $(document).off('submit.manualLogin', '#manualLoginForm').on('submit.manualLogin', '#manualLoginForm', function(e) {
-        e.preventDefault();
-        let btn = $('#loginBtn');
-        let originalContent = btn.html();
-        btn.html('<i class="fa-solid fa-spinner fa-spin me-2"></i> অপেক্ষা করুন...').prop('disabled', true);
-
-        $.ajax({
-            url: "{{ route('login.manual') }}",
-            type: "POST",
-            data: $(this).serialize(),
-            success: function(res) {
-                if (res.status === 'success') {
-                    window.location.replace(res.redirect);
-                } else {
-                    btn.html(originalContent).prop('disabled', false);
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'লগইন ব্যর্থ',
-                        text: res.message,
-                        confirmButtonColor: '#ef4444'
-                    });
+        const loginForm = document.getElementById('manualLoginForm');
+        if (loginForm && !loginForm.dataset.bound) {
+            loginForm.dataset.bound = 'true';
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const btn = document.getElementById('loginBtn');
+                const originalContent = btn ? btn.innerHTML : '';
+                if (btn) {
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> অপেক্ষা করুন...';
+                    btn.disabled = true;
                 }
-            },
-            error: function(err) { 
-                btn.html(originalContent).prop('disabled', false); 
-                let msg = err.responseJSON ? err.responseJSON.message : err.responseText;
-                Swal.fire({
-                    icon: 'error',
-                    title: 'সার্ভার সমস্যা',
-                    text: msg || 'অনুগ্রহ করে আবার চেষ্টা করুন।',
-                    confirmButtonColor: '#ef4444'
-                }); 
-            }
-        });
-    });
 
-    // Manual Phone/Name/Password Registration
-    $(document).off('submit.manualRegister', '#manualRegisterForm').on('submit.manualRegister', '#manualRegisterForm', function(e) {
-        e.preventDefault();
-        let btn = $('#regBtn');
-        let originalContent = btn.html();
-        btn.html('<i class="fa-solid fa-spinner fa-spin me-2"></i> তৈরি হচ্ছে...').prop('disabled', true);
-
-        $.ajax({
-            url: "{{ route('register.manual') }}",
-            type: "POST",
-            data: $(this).serialize(),
-            success: function(res) {
-                if (res.status === 'success') {
-                    window.location.replace(res.redirect);
-                } else {
-                    btn.html(originalContent).prop('disabled', false);
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'নিবন্ধন ব্যর্থ',
-                        text: res.message,
-                        confirmButtonColor: '#ef4444'
+                const formData = new FormData(loginForm);
+                axios.post("{{ route('login.manual') }}", formData)
+                    .then(res => {
+                        if (res.data.status === 'success') {
+                            window.location.replace(res.data.redirect);
+                        } else {
+                            if (btn) {
+                                btn.innerHTML = originalContent;
+                                btn.disabled = false;
+                            }
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'লগইন ব্যর্থ',
+                                text: res.data.message,
+                                confirmButtonColor: '#ef4444'
+                            });
+                        }
+                    })
+                    .catch(err => {
+                        if (btn) {
+                            btn.innerHTML = originalContent;
+                            btn.disabled = false;
+                        }
+                        const msg = err.response?.data?.message || 'অনুগ্রহ করে আবার চেষ্টা করুন।';
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'সার্ভার সমস্যা',
+                            text: msg,
+                            confirmButtonColor: '#ef4444'
+                        });
                     });
+            });
+        }
+
+        const regForm = document.getElementById('manualRegisterForm');
+        if (regForm && !regForm.dataset.bound) {
+            regForm.dataset.bound = 'true';
+            regForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const btn = document.getElementById('regBtn');
+                const originalContent = btn ? btn.innerHTML : '';
+                if (btn) {
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> তৈরি হচ্ছে...';
+                    btn.disabled = true;
                 }
-            },
-            error: function(err) { 
-                btn.html(originalContent).prop('disabled', false); 
-                let msg = err.responseJSON ? err.responseJSON.message : err.responseText;
-                Swal.fire({
-                    icon: 'error',
-                    title: 'সার্ভার সমস্যা',
-                    text: msg || 'অনুগ্রহ করে আবার চেষ্টা করুন।',
-                    confirmButtonColor: '#ef4444'
-                }); 
-            }
-        });
-    });
+
+                const formData = new FormData(regForm);
+                axios.post("{{ route('register.manual') }}", formData)
+                    .then(res => {
+                        if (res.data.status === 'success') {
+                            window.location.replace(res.data.redirect);
+                        } else {
+                            if (btn) {
+                                btn.innerHTML = originalContent;
+                                btn.disabled = false;
+                            }
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'নিবন্ধন ব্যর্থ',
+                                text: res.data.message,
+                                confirmButtonColor: '#ef4444'
+                            });
+                        }
+                    })
+                    .catch(err => {
+                        if (btn) {
+                            btn.innerHTML = originalContent;
+                            btn.disabled = false;
+                        }
+                        const msg = err.response?.data?.message || 'অনুগ্রহ করে আবার চেষ্টা করুন।';
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'সার্ভার সমস্যা',
+                            text: msg,
+                            confirmButtonColor: '#ef4444'
+                        });
+                    });
+            });
+        }
+    }
+
+    document.removeEventListener('turbo:load', initAuthHandlers);
+    document.addEventListener('turbo:load', initAuthHandlers);
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        initAuthHandlers();
+    } else {
+        document.addEventListener('DOMContentLoaded', initAuthHandlers);
+    }
 </script>
 @endsection

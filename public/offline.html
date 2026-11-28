@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#dc2626">
+    <title>অফলাইন — প্রয়োজন (Proyojon)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: #0b0e14;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background: #151922;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 22px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(220, 38, 38, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        h1 { font-size: 21px; margin-bottom: 8px; }
+        p { font-size: 14px; color: #cbd5e1; line-height: 1.55; margin-bottom: 20px; }
+        .hotlines {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .hotline-btn {
+            display: block;
+            text-decoration: none;
+            background: #1d222e;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 10px;
+            color: #f8fafc;
+        }
+        .hotline-num {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            color: #f87171;
+            margin-bottom: 2px;
+        }
+        .hotline-label { font-size: 12px; color: #cbd5e1; }
+        .retry-btn {
+            width: 100%;
+            border: 0;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 12px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <span class="badge">অফলাইন মোড</span>
+        <h1>ইন্টারনেট সংযোগ পাওয়া যায়নি</h1>
+        <p>ইন্টারনেট ছাড়াই নিচের জাতীয় জরুরি হটলাইনগুলোতে সরাসরি কল করতে পারবেন:</p>
+        <div class="hotlines">
+            <a href="tel:999" class="hotline-btn">
+                <span class="hotline-num">999</span>
+                <span class="hotline-label">জাতীয় জরুরি সেবা</span>
+            </a>
+            <a href="tel:333" class="hotline-btn">
+                <span class="hotline-num">333</span>
+                <span class="hotline-label">সরকারি তথ্যসেবা</span>
+            </a>
+            <a href="tel:109" class="hotline-btn">
+                <span class="hotline-num">109</span>
+                <span class="hotline-label">নারী ও শিশু সুরক্ষা</span>
+            </a>
+            <a href="tel:16263" class="hotline-btn">
+                <span class="hotline-num">16263</span>
+                <span class="hotline-label">স্বাস্থ্য বাতায়ন</span>
+            </a>
+        </div>
+        <button class="retry-btn" onclick="window.location.reload()">পুনরায় চেষ্টা করুন</button>
+    </div>
+</body>
+</html>

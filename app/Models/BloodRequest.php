@@ -15,6 +15,7 @@ class BloodRequest extends Model
         'patient_name',
         'blood_group',
         'bags_needed',
+        'urgency',
         'hospital_name',
         'lat',
         'lng',
@@ -35,4 +36,3 @@ class BloodRequest extends Model
         return $query->where('is_active', 1);
     }
 }
-

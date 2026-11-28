@@ -7,13 +7,18 @@ use Illuminate\Http\Request;
 use App\Models\MissingAlert;
 use App\Models\MissingAlertSighting;
 use App\Models\User;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Carbon\Carbon;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class MissingAlertController extends Controller
 {
     public function index(Request $request)
     {
+        Carbon::setLocale('bn');
         $category = $request->query('category');
         $search = $request->query('search');
 
@@ -47,6 +52,7 @@ class MissingAlertController extends Controller
 
     public function show($id)
     {
+        Carbon::setLocale('bn');
         $alert = MissingAlert::with(['user', 'sightings' => function($q) {
             $q->orderBy('created_at', 'desc');
         }])->findOrFail($id);
@@ -97,8 +103,15 @@ class MissingAlertController extends Controller
         $photoPath = null;
         if ($request->hasFile('photo')) {
             $file = $request->file('photo');
-            $filename = 'missing_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/missing'), $filename);
+            $uploadDir = public_path('uploads/missing');
+            File::ensureDirectoryExists($uploadDir);
+            $filename = 'missing_' . time() . '_' . Str::random(8) . '.webp';
+
+            $manager = new ImageManager(new Driver());
+            $image = $manager->read($file->getRealPath());
+            $image->scaleDown(width: 800);
+            $image->toWebp(80)->save($uploadDir . DIRECTORY_SEPARATOR . $filename);
+
             $photoPath = 'uploads/missing/' . $filename;
         }
 
