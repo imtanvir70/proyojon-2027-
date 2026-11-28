@@ -128,7 +128,6 @@ class HomeController extends Controller
         ];
 
         $popularDistricts = $this->popularDistricts;
-        $allEmergencyServices = EmergencyService::active()->whereIn('type', $nearbyTypes)->get();
 
         return view('frontend.home', compact(
             'serviceCategories',
@@ -141,13 +140,56 @@ class HomeController extends Controller
             'missingAlerts',
             'counts',
             'popularDistricts',
-            'allEmergencyServices',
             'emergencyServices',
             'defaultNearest',
             'defaultLocationName',
             'userLat',
             'userLng'
         ));
+    }
+
+    public function nearbyServices(Request $request)
+    {
+        $userLat = (float) $request->query('lat', 23.8103);
+        $userLng = (float) $request->query('lng', 90.4125);
+        $cacheKey = 'home:nearby:v1:' . round($userLat, 3) . ':' . round($userLng, 3);
+
+        $nearestByType = Cache::remember($cacheKey, now()->addMinutes(5), function () use ($userLat, $userLng) {
+            $haversine = "(6371 * acos(least(greatest(cos(radians(?)) * cos(radians(lat)) * cos(radians(lng) - radians(?)) + sin(radians(?)) * sin(radians(lat)), -1), 1)))";
+            $types = ['police', 'ambulance', 'fire_service', 'hospital', 'pharmacy'];
+            $result = [];
+
+            foreach ($types as $type) {
+                $item = EmergencyService::selectRaw("id, type, name_bn, name_en, address, phone, lat, lng, {$haversine} AS distance", [$userLat, $userLng, $userLat])
+                    ->where('is_active', 1)
+                    ->where('type', $type)
+                    ->whereNotNull('lat')
+                    ->whereNotNull('lng')
+                    ->orderBy('distance', 'asc')
+                    ->first();
+
+                if ($item) {
+                    $result[$type] = [
+                        'id' => $item->id,
+                        'type' => $item->type,
+                        'name_bn' => $item->name_bn,
+                        'name_en' => $item->name_en,
+                        'address' => $item->address,
+                        'phone' => $item->phone,
+                        'lat' => (float) $item->lat,
+                        'lng' => (float) $item->lng,
+                        'distance_calc' => round((float) $item->distance, 1),
+                    ];
+                }
+            }
+
+            return $result;
+        });
+
+        return response()->json([
+            'status' => 'success',
+            'nearest' => $nearestByType,
+        ]);
     }
 
     public function map()

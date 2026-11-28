@@ -31,7 +31,7 @@
 
                 <div class="row align-items-center g-3 p-3 rounded-4 mb-4" style="background: rgba(0, 0, 0, 0.025); border: 1px solid rgba(0, 0, 0, 0.06);">
                     <div class="col-sm-5 text-center">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data={{ urlencode('https://play.google.com/store/apps/details?id=proyojon.solveitbd.com') }}" alt="QR Code" class="img-fluid rounded-3 border p-1 bg-white shadow-2xs" style="width: 120px; height: 120px;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data={{ urlencode('https://play.google.com/store/apps/details?id=proyojon.solveitbd.com') }}" alt="QR Code" class="img-fluid rounded-3 border p-1 bg-white shadow-2xs" style="width: 120px; height: 120px;" loading="lazy" decoding="async">
                         <div class="text-sub fw-semibold mt-1" style="font-size: 0.72rem;">মোবাইলে স্ক্যান করুন</div>
                     </div>
                     <div class="col-sm-7 text-sm-start text-center">

@@ -16,6 +16,7 @@ Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap')
 Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('home');
     Route::get('/map', 'map')->name('map');
+    Route::get('/nearby-services', 'nearbyServices')->name('nearby.services');
 });
 
 Route::view('/privacy-policy', 'frontend.privacy')->name('privacy.policy');
