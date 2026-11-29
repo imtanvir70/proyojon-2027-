@@ -36,7 +36,7 @@ return [
     ],
 
     'firebase' => [
-        'api_key' => env('FIREBASE_API_KEY'),
+        'api_key' => env('FIREBASE_API_KEY', 'AIzaSyAqj6PhyKAGOyNA5zeUUXtJ82Stwcq9XG4'),
         'auth_domain' => env('FIREBASE_AUTH_DOMAIN', 'proyojon-app-10-nov-2025.firebaseapp.com'),
         'project_id' => env('FIREBASE_PROJECT_ID', 'proyojon-app-10-nov-2025'),
         'storage_bucket' => env('FIREBASE_STORAGE_BUCKET', 'proyojon-app-10-nov-2025.firebasestorage.app'),
