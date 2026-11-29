@@ -44,91 +44,20 @@
     }
 
     function showPtrSkeleton() {
-        hidePtrSkeleton(true);
-        const overlay = document.createElement('div');
-        overlay.className = 'mobile-ptr-skeleton-overlay';
-        overlay.id = 'mobilePtrSkeletonOverlay';
-        const headerEl = document.getElementById('topHeader') || document.querySelector('.mobile-app-header');
-        const dockEl = document.querySelector('.mobile-app-dock, .bottom-nav');
-        if (headerEl) {
-            const hRect = headerEl.getBoundingClientRect();
-            if (hRect.height > 0) overlay.style.top = Math.round(hRect.bottom) + 'px';
+        if (window.TurboBridgeLoading && typeof window.TurboBridgeLoading.start === 'function') {
+            window.TurboBridgeLoading.start({ skeleton: true, delay: 0 });
+        } else {
+            const sk = document.getElementById('globalPageSkeleton');
+            if (sk) sk.classList.add('is-visible');
         }
-        if (dockEl) {
-            const dRect = dockEl.getBoundingClientRect();
-            if (dRect.height > 0) overlay.style.bottom = Math.max(0, Math.round(window.innerHeight - dRect.top)) + 'px';
-        }
-        overlay.innerHTML = `
-            <div class="mobile-ptr-skel-list">
-                <div class="mobile-ptr-skel-grid-2">
-                    <div class="mobile-ptr-skel-card" style="min-height: 94px;">
-                        <div class="mobile-ptr-shimmer mb-2" style="width: 44%; height: 20px;"></div>
-                        <div class="mobile-ptr-shimmer mb-1" style="width: 78%; height: 13px;"></div>
-                        <div class="mobile-ptr-shimmer" style="width: 60%; height: 10px;"></div>
-                    </div>
-                    <div class="mobile-ptr-skel-card" style="min-height: 94px;">
-                        <div class="mobile-ptr-shimmer mb-2" style="width: 44%; height: 20px;"></div>
-                        <div class="mobile-ptr-shimmer mb-1" style="width: 78%; height: 13px;"></div>
-                        <div class="mobile-ptr-shimmer" style="width: 60%; height: 10px;"></div>
-                    </div>
-                    <div class="mobile-ptr-skel-card" style="min-height: 94px;">
-                        <div class="mobile-ptr-shimmer mb-2" style="width: 44%; height: 20px;"></div>
-                        <div class="mobile-ptr-shimmer mb-1" style="width: 78%; height: 13px;"></div>
-                        <div class="mobile-ptr-shimmer" style="width: 60%; height: 10px;"></div>
-                    </div>
-                    <div class="mobile-ptr-skel-card" style="min-height: 94px;">
-                        <div class="mobile-ptr-shimmer mb-2" style="width: 44%; height: 20px;"></div>
-                        <div class="mobile-ptr-shimmer mb-1" style="width: 78%; height: 13px;"></div>
-                        <div class="mobile-ptr-shimmer" style="width: 60%; height: 10px;"></div>
-                    </div>
-                </div>
-                <div class="mobile-ptr-skel-card">
-                    <div class="mobile-ptr-skel-row">
-                        <div class="mobile-ptr-shimmer" style="width: 34px; height: 34px; border-radius: 50%;"></div>
-                        <div class="mobile-ptr-shimmer flex-grow-1" style="height: 15px;"></div>
-                        <div class="mobile-ptr-shimmer" style="width: 72px; height: 28px; border-radius: 999px;"></div>
-                    </div>
-                </div>
-                <div class="mobile-ptr-skel-grid-3">
-                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
-                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
-                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
-                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
-                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
-                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
-                </div>
-                <div class="mobile-ptr-skel-card">
-                    <div class="mobile-ptr-shimmer mb-2" style="width: 55%; height: 16px;"></div>
-                    <div class="mobile-ptr-shimmer mb-2" style="width: 90%; height: 12px;"></div>
-                    <div class="mobile-ptr-shimmer" style="width: 100%; height: 38px; border-radius: 999px;"></div>
-                </div>
-                <div class="mobile-ptr-skel-card">
-                    <div class="mobile-ptr-shimmer mb-2" style="width: 48%; height: 16px;"></div>
-                    <div class="mobile-ptr-shimmer" style="width: 82%; height: 12px;"></div>
-                </div>
-                <div class="mobile-ptr-skel-card">
-                    <div class="mobile-ptr-shimmer mb-2" style="width: 62%; height: 16px;"></div>
-                    <div class="mobile-ptr-shimmer" style="width: 88%; height: 12px;"></div>
-                </div>
-            </div>
-        `;
-        document.body.appendChild(overlay);
-        requestAnimationFrame(function() {
-            overlay.classList.add('is-visible');
-        });
     }
 
-    function hidePtrSkeleton(immediate) {
-        document.querySelectorAll('.mobile-ptr-skeleton-overlay').forEach(function(el) {
-            if (immediate) {
-                el.remove();
-                return;
-            }
-            el.classList.remove('is-visible');
-            setTimeout(function() {
-                if (el.parentNode) el.remove();
-            }, 190);
-        });
+    function hidePtrSkeleton() {
+        if (window.TurboBridgeLoading && typeof window.TurboBridgeLoading.done === 'function') {
+            window.TurboBridgeLoading.done(true);
+        }
+        const sk = document.getElementById('globalPageSkeleton');
+        if (sk) sk.classList.remove('is-visible');
     }
 
     function shouldIgnoreTarget(target) {

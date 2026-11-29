@@ -51,9 +51,9 @@
         if (window.Android && typeof window.Android.performHaptic === 'function') {
             try { window.Android.performHaptic(mode); return; } catch (e) {}
         }
-        var pattern = 10;
-        if (mode === 'medium') pattern = 18;
-        else if (mode === 'heavy') pattern = [24, 30, 32];
+        var pattern = 6;
+        if (mode === 'medium') pattern = [8, 18, 6];
+        else if (mode === 'heavy') pattern = [12, 22, 16];
         if ('vibrate' in navigator) {
             try { navigator.vibrate(pattern); } catch (e) {}
         }
