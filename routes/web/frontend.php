@@ -21,6 +21,8 @@ Route::controller(HomeController::class)->group(function () {
 
 Route::view('/privacy-policy', 'frontend.privacy')->name('privacy.policy');
 Route::redirect('/privacy', '/privacy-policy', 301);
+Route::view('/terms', 'frontend.terms')->name('terms');
+Route::redirect('/terms-and-conditions', '/terms', 301);
 Route::view('/delete-account', 'frontend.delete_account')->name('delete.account');
 
 Route::get('/services/{type?}', [ServiceController::class, 'index'])->name('services');
