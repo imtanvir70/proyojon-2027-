@@ -74,10 +74,10 @@
             <div>
                 <span class="lang" data-en="© {{ date('Y') }} Proyojon. All Rights Reserved. Dedicated to citizen safety in Bangladesh." data-bn="© {{ date('Y') }} প্রয়োজন। সর্বস্বত্ব সংরক্ষিত। বাংলাদেশের নাগরিকদের নিরাপত্তা সহায়তায় নিবেদিত।">© {{ date('Y') }} প্রয়োজন। সর্বস্বত্ব সংরক্ষিত। বাংলাদেশের নাগরিকদের নিরাপত্তা সহায়তায় নিবেদিত।</span>
             </div>
-            <div class="d-flex gap-3 mt-2 mt-md-0">
+            <div class="d-flex flex-wrap gap-3 mt-2 mt-md-0">
                 <a href="{{ route('privacy.policy') }}" class="text-decoration-none footer-link lang" data-en="Privacy Policy" data-bn="গোপনীয়তা নীতি">গোপনীয়তা নীতি</a>
-                <span class="lang" data-en="Terms of Service" data-bn="ব্যবহারের শর্তাবলী">ব্যবহারের শর্তাবলী</span>
-                <span class="lang" data-en="Safety Guidelines" data-bn="নিরাপত্তা নির্দেশিকা">নিরাপত্তা নির্দেশিকা</span>
+                <a href="{{ route('terms') }}" class="text-decoration-none footer-link lang" data-en="Terms & Conditions" data-bn="শর্তাবলী">শর্তাবলী</a>
+                <a href="{{ route('delete.account') }}" class="text-decoration-none footer-link lang" data-en="Delete Account" data-bn="অ্যাকাউন্ট ডিলিট">অ্যাকাউন্ট ডিলিট</a>
             </div>
         </div>
     </div>
