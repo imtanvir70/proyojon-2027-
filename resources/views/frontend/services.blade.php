@@ -3029,6 +3029,52 @@
             }
         }
 
+        var cacheKey = null;
+        if (!append && page === 1) {
+            cacheKey = 'proyojon_svc_cache_' + getServiceBasePath() + '_' + currentDivisionFilter + '_' + currentDistrictFilter + '_' + currentChipFilter + '_' + searchValue + '_' + (isDistanceSorted && window.currentUserCoords ? (window.currentUserCoords.lat.toFixed(3) + '_' + window.currentUserCoords.lng.toFixed(3)) : 'nocoord');
+            try {
+                var rawCached = sessionStorage.getItem(cacheKey);
+                if (rawCached) {
+                    var cachedObj = JSON.parse(rawCached);
+                    if (cachedObj && cachedObj.ts && (Date.now() - cachedObj.ts) < 300000 && cachedObj.data) {
+                        var cData = cachedObj.data;
+                        container.innerHTML = cData.html || '';
+                        shownServicesCount = container.querySelectorAll('.service-card-item').length;
+                        currentServicePage = cData.current_page || 1;
+                        totalMatchedServices = Number(cData.total || 0);
+                        if (cData.counts) {
+                            var cAllC = document.getElementById('countAll');
+                            var cGovtC = document.getElementById('countGovt');
+                            var cPrivC = document.getElementById('countPrivate');
+                            var c247C = document.getElementById('count247');
+                            if (cAllC) cAllC.textContent = cData.counts.all;
+                            if (cGovtC) cGovtC.textContent = cData.counts.govt;
+                            if (cPrivC) cPrivC.textContent = cData.counts.private;
+                            if (c247C) c247C.textContent = cData.counts['247'];
+                        }
+                        if (counterEl) counterEl.textContent = totalMatchedServices;
+                        if (noResult) {
+                            if (totalMatchedServices === 0) noResult.style.setProperty('display', 'block', 'important');
+                            else noResult.style.setProperty('display', 'none', 'important');
+                        }
+                        if (loadMoreWrapper) {
+                            var showLoadMoreC = totalMatchedServices > 0 && currentDirectoryView !== 'map';
+                            loadMoreWrapper.style.setProperty('display', showLoadMoreC ? 'flex' : 'none', 'important');
+                        }
+                        if (loadMoreBtn) loadMoreBtn.classList.toggle('d-none', !cData.has_more);
+                        if (typeof changeLang === 'function') changeLang(localStorage.getItem('app_lang') || 'bn');
+                        updateFilterUiState();
+                        if (progressTrack) progressTrack.classList.remove('is-loading');
+                        if (skeletonGrid) skeletonGrid.classList.add('d-none');
+                        if (currentDirectoryView !== 'map') container.classList.remove('d-none');
+                        container.style.opacity = '1';
+                        document.dispatchEvent(new CustomEvent('proyojon:data-ready'));
+                        return;
+                    }
+                }
+            } catch (e) {}
+        }
+
         try {
             var res = await axios.get(getServiceBasePath(), {
                 params: params,
@@ -3036,6 +3082,11 @@
                 headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
             });
             var data = res.data;
+            if (cacheKey && data) {
+                try {
+                    sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: data }));
+                } catch (e) {}
+            }
 
             if (append) {
                 container.insertAdjacentHTML('beforeend', data.html);
@@ -3114,6 +3165,7 @@
             if (progressTrack) progressTrack.classList.remove('is-loading');
             if (skeletonGrid) skeletonGrid.classList.add('d-none');
             if (currentDirectoryView !== 'map') container.classList.remove('d-none');
+            document.dispatchEvent(new CustomEvent('proyojon:data-ready'));
         }
     }
 
@@ -3173,7 +3225,13 @@
 
         if (!navigator.geolocation) {
             if (userTriggered) {
-                alert(isBn ? 'আপনার ব্রাউজারে লোকেশন সনাক্তকরণ সমর্থিত নয়।' : 'Geolocation is not supported by your browser.');
+                if (window.showAppLocationToast) {
+                    window.showAppLocationToast(
+                        isBn ? 'জিপিএস সেবা নেই' : 'GPS Not Available',
+                        isBn ? 'আপনার ডিভাইসে লোকেশন সনাক্তকরণ সমর্থিত নয়।' : 'Geolocation is not supported on your device.',
+                        'warning'
+                    );
+                }
                 if (btnText) btnText.textContent = isBn ? 'আমার এলাকা (নিকটস্থ)' : 'Auto Detect (Nearest)';
             }
             return;
@@ -3688,49 +3746,97 @@
             });
         }
 
-        var savedCoords = null;
-        try {
-            var str = sessionStorage.getItem('user_coords') || localStorage.getItem('user_coords');
-            if (str) savedCoords = JSON.parse(str);
-        } catch(e) {}
+        window.__proyojonDataPending = true;
 
-        if (savedCoords && savedCoords.lat && savedCoords.lng) {
-            window.currentUserCoords = savedCoords;
+        function showInitialSkeleton() {
+            var listEl = document.getElementById('serviceListContainer');
+            var skelEl = document.getElementById('servicesSkeletonGrid');
+            var progEl = document.getElementById('servicesProgressTrack');
+            if (progEl) progEl.classList.add('is-loading');
+            if (currentDirectoryView !== 'map' && skelEl && listEl) {
+                listEl.classList.add('d-none');
+                skelEl.classList.remove('d-none');
+            }
+        }
+
+        async function applyResolvedCoordsAndFetch(coords) {
+            window.currentUserCoords = { lat: coords.lat, lng: coords.lng };
             var autoBtn = document.getElementById('autoDetectLocationBtn');
             var btnText = document.getElementById('autoDetectBtnText');
             if (autoBtn) autoBtn.classList.add('active-gps');
             if (btnText) btnText.textContent = isBn ? 'কাছাকাছি সাজানো' : 'Nearest First';
             isDistanceSorted = true;
-            if (currentDivisionFilter === 'all' && currentDistrictFilter === 'all' && typeof axios !== 'undefined') {
-                axios.get('/services', {
-                    params: { detect_location: 1, lat: savedCoords.lat, lng: savedCoords.lng },
-                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
-                }).then(function(locRes) {
-                    if (locRes.data && locRes.data.division && locRes.data.division !== 'all') {
-                        currentDivisionFilter = locRes.data.division;
-                        currentDistrictFilter = locRes.data.district || 'all';
-                        var divSelect = document.getElementById('divisionFilterSelect');
-                        if (divSelect) {
-                            divSelect.value = currentDivisionFilter;
-                            if (typeof divSelect._rawSelect2Sync === 'function') divSelect._rawSelect2Sync();
-                        }
-                        updateDistrictDropdown(currentDivisionFilter);
-                        var distSelect = document.getElementById('districtFilterSelect');
-                        if (distSelect && currentDistrictFilter !== 'all') {
-                            distSelect.value = currentDistrictFilter;
-                            if (typeof distSelect._rawSelect2Sync === 'function') distSelect._rawSelect2Sync();
-                        }
+
+            if (currentDivisionFilter === 'all' && currentDistrictFilter === 'all') {
+                if (coords.division && coords.division !== 'all') {
+                    currentDivisionFilter = coords.division;
+                    currentDistrictFilter = coords.district || 'all';
+                    var divSelect = document.getElementById('divisionFilterSelect');
+                    if (divSelect) {
+                        divSelect.value = currentDivisionFilter;
+                        if (typeof divSelect._rawSelect2Sync === 'function') divSelect._rawSelect2Sync();
                     }
-                    fetchServicesFromServer(1, false);
-                }).catch(function() {
-                    fetchServicesFromServer(1, false);
-                });
+                    updateDistrictDropdown(currentDivisionFilter);
+                    var distSelect = document.getElementById('districtFilterSelect');
+                    if (distSelect && currentDistrictFilter !== 'all') {
+                        distSelect.value = currentDistrictFilter;
+                        if (typeof distSelect._rawSelect2Sync === 'function') distSelect._rawSelect2Sync();
+                    }
+                } else if (typeof axios !== 'undefined') {
+                    try {
+                        var locRes = await axios.get('/services', {
+                            params: { detect_location: 1, lat: coords.lat, lng: coords.lng },
+                            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+                        });
+                        if (locRes.data && locRes.data.division && locRes.data.division !== 'all') {
+                            currentDivisionFilter = locRes.data.division;
+                            currentDistrictFilter = locRes.data.district || 'all';
+                            if (window.saveSmartLocationRegion) {
+                                window.saveSmartLocationRegion(currentDivisionFilter, currentDistrictFilter);
+                            }
+                            var divSelect2 = document.getElementById('divisionFilterSelect');
+                            if (divSelect2) {
+                                divSelect2.value = currentDivisionFilter;
+                                if (typeof divSelect2._rawSelect2Sync === 'function') divSelect2._rawSelect2Sync();
+                            }
+                            updateDistrictDropdown(currentDivisionFilter);
+                            var distSelect2 = document.getElementById('districtFilterSelect');
+                            if (distSelect2 && currentDistrictFilter !== 'all') {
+                                distSelect2.value = currentDistrictFilter;
+                                if (typeof distSelect2._rawSelect2Sync === 'function') distSelect2._rawSelect2Sync();
+                            }
+                        }
+                    } catch (e) {}
+                }
+            }
+            fetchServicesFromServer(1, false);
+        }
+
+        showInitialSkeleton();
+
+        var smartLocPromise = typeof window.getSmartLocation === 'function'
+            ? window.getSmartLocation(false)
+            : Promise.resolve(null);
+
+        smartLocPromise.then(function(coords) {
+            if (coords && typeof coords.lat === 'number' && typeof coords.lng === 'number') {
+                applyResolvedCoordsAndFetch(coords);
             } else {
+                updateFilterUiState();
                 fetchServicesFromServer(1, false);
             }
-        } else {
-            updateFilterUiState();
-            performAutoLocationSort(false);
+        });
+
+        if (!window._proyojonSilentGpsBound) {
+            window._proyojonSilentGpsBound = true;
+            document.addEventListener('proyojon:gps-updated', function(ev) {
+                var fresh = ev && ev.detail;
+                if (!fresh || typeof fresh.lat !== 'number' || typeof fresh.lng !== 'number') return;
+                window.currentUserCoords = { lat: fresh.lat, lng: fresh.lng };
+                if (typeof sortCardsByCoordinates === 'function') {
+                    sortCardsByCoordinates(fresh.lat, fresh.lng);
+                }
+            });
         }
     }
 

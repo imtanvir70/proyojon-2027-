@@ -31,7 +31,7 @@
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="fw-bold text-primary" style="font-size: 1.3rem; line-height: 1;">333</span>
                     <div class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width: 32px; height: 32px; background: rgba(37, 99, 235, 0.12); color: #2563eb;">
-                        <i class="fa-solid fa-circle-info" style="font-size: 0.78rem;"></i>
+                        <i class="fa-solid fa-phone" style="font-size: 0.78rem;"></i>
                     </div>
                 </div>
                 <div>
@@ -45,7 +45,7 @@
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="fw-bold" style="color: #d97706; font-size: 1.3rem; line-height: 1;">109</span>
                     <div class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width: 32px; height: 32px; background: rgba(217, 119, 6, 0.12); color: #d97706;">
-                        <i class="fa-solid fa-children" style="font-size: 0.78rem;"></i>
+                        <i class="fa-solid fa-phone" style="font-size: 0.78rem;"></i>
                     </div>
                 </div>
                 <div>
@@ -59,7 +59,7 @@
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="fw-bold text-success" style="font-size: 1.3rem; line-height: 1;">16263</span>
                     <div class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width: 32px; height: 32px; background: rgba(5, 150, 105, 0.12); color: #059669;">
-                        <i class="fa-solid fa-stethoscope" style="font-size: 0.78rem;"></i>
+                        <i class="fa-solid fa-phone" style="font-size: 0.78rem;"></i>
                     </div>
                 </div>
                 <div>
@@ -70,7 +70,7 @@
         </div>
     </div>
 
-    <div class="card border mb-4 shadow-2xs d-flex flex-row align-items-center justify-content-between family-strip-card" style="padding: 13px 16px; border-radius: 18px;">
+    <div class="card border mb-3 shadow-2xs d-flex flex-row align-items-center justify-content-between family-strip-card" style="padding: 13px 16px; border-radius: 18px;">
         <div class="d-flex align-items-center gap-2">
             <span class="badge bg-danger rounded-circle p-0 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
                 <i class="fa-solid fa-shield-heart text-white" style="font-size: 0.82rem;"></i>
@@ -81,6 +81,72 @@
             <a href="{{ url('/profile') }}" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center justify-content-center gap-1" style="font-size: 0.74rem; min-height: 34px;">
                 <i class="fa-solid fa-user-plus" style="font-size: 0.68rem;"></i> <span>ইনভাইট +</span>
             </a>
+        </div>
+    </div>
+
+    <div class="row g-2 mb-4">
+        <div class="col-6">
+            <button type="button" data-bs-toggle="modal" data-bs-target="#appRequiredModal" onclick="if(window.getSmartLocation)window.getSmartLocation(true);" class="btn quick-sos-btn w-100 d-inline-flex align-items-center justify-content-center gap-2 shadow-xs">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span class="lang" data-en="Emergency SOS" data-bn="জরুরি SOS">জরুরি SOS</span>
+            </button>
+        </div>
+        <div class="col-6">
+            <a href="{{ url('/blood') }}" class="btn quick-blood-btn w-100 d-inline-flex align-items-center justify-content-center gap-2 text-decoration-none">
+                <i class="fa-solid fa-droplet"></i>
+                <span class="lang" data-en="Find Blood" data-bn="রক্ত খুঁজুন">রক্ত খুঁজুন</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="mobile-section-block mb-4">
+        <div class="mobile-section-header mb-3">
+            <h5 class="section-title text-main lang mb-0" data-en="Service Network" data-bn="সার্ভিস ডিরেক্টরি">সার্ভিস ডিরেক্টরি</h5>
+            <span class="badge bg-light text-muted border rounded-pill px-2 py-0.5 small fw-semibold">৬টি ক্যাটাগরি</span>
+        </div>
+        <div class="row g-2">
+            <div class="col-4">
+                <a href="{{ url('/services/ambulance') }}" class="app-card service-grid-card bg-blue-soft text-decoration-none">
+                    <i class="fa-solid fa-truck-medical text-primary"></i>
+                    <div class="service-grid-title text-main lang" data-en="Ambulance" data-bn="অ্যাম্বুলেন্স">Ambulance</div>
+                    <div class="service-grid-sub text-sub">জরুরি গাড়ি</div>
+                </a>
+            </div>
+            <div class="col-4">
+                <a href="{{ url('/services/fire_service') }}" class="app-card service-grid-card bg-pink-soft text-decoration-none">
+                    <i class="fa-solid fa-fire-extinguisher text-danger"></i>
+                    <div class="service-grid-title text-main lang" data-en="Fire Service" data-bn="ফায়ার">Fire</div>
+                    <div class="service-grid-sub text-sub">উদ্ধার ও আগুন</div>
+                </a>
+            </div>
+            <div class="col-4">
+                <a href="{{ url('/services/hospital') }}" class="app-card service-grid-card bg-cyan-soft text-decoration-none">
+                    <i class="fa-solid fa-hospital text-info"></i>
+                    <div class="service-grid-title text-main lang" data-en="Hospitals" data-bn="হাসপাতাল">Hospital</div>
+                    <div class="service-grid-sub text-sub">২৪/৭ ইমার্জেন্সি</div>
+                </a>
+            </div>
+            <div class="col-4">
+                <a href="{{ url('/services/pharmacy') }}" class="app-card service-grid-card bg-green-soft text-decoration-none">
+                    <i class="fa-solid fa-prescription-bottle-medical text-success"></i>
+                    <div class="service-grid-title text-main lang" data-en="Pharmacy" data-bn="ফার্মেসি">Pharmacy</div>
+                    <div class="service-grid-sub text-sub">২৪/৭ ঔষধ</div>
+                </a>
+            </div>
+            <div class="col-4">
+                <a href="{{ url('/services/police') }}" class="app-card service-grid-card bg-yellow-soft text-decoration-none">
+                    <i class="fa-solid fa-building-shield text-warning"></i>
+                    <div class="service-grid-title text-main lang" data-en="Police" data-bn="পুলিশ">Police</div>
+                    <div class="service-grid-sub text-sub">থানা ও ফাঁড়ি</div>
+                </a>
+            </div>
+            <div class="col-4">
+                <a href="{{ url('/blood') }}" class="app-card service-grid-card bg-red-soft text-decoration-none">
+                    <i class="fa-solid fa-droplet text-danger"></i>
+                    <div class="service-grid-title text-main lang" data-en="Blood Bank" data-bn="ব্লাড ব্যাংক">Blood</div>
+                    <div class="service-grid-sub text-sub">রক্তদাতা হাব</div>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -113,53 +179,47 @@
             ];
         @endphp
 
-        <div class="splide mobile-app-splide" id="mobileNearbySplide">
-            <div class="splide__track">
-                <ul class="splide__list" id="mobileNearbyCardsContainer">
-                    @foreach(['ambulance', 'fire_service', 'hospital', 'pharmacy', 'police'] as $stype)
-                        @php
-                            $sItem = $defaultNearest[$stype] ?? null;
-                            $cfg = $serviceIconMap[$stype];
-                        @endphp
-                        <li class="splide__slide">
-                            <div class="nearby-touch-card h-100" id="mobile-card-{{ $stype }}">
-                                <div class="app-card p-3 nearby-card h-100 d-flex flex-column justify-content-between" style="border-radius: 18px;">
-                                    <div>
-                                        <div class="d-flex align-items-center justify-content-between mb-2">
-                                            <div class="d-flex align-items-center gap-2">
-                                                <div class="nearby-service-icon bg-{{ $cfg['color'] }} bg-opacity-10 text-{{ $cfg['color'] }}" style="width: 36px; height: 36px; font-size: 1rem; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                                                    <i class="fa-solid {{ $cfg['icon'] }}"></i>
-                                                </div>
-                                                <span class="badge bg-light text-dark small fw-bold lang" data-en="{{ $cfg['en'] }}" data-bn="{{ $cfg['name'] }}">{{ $cfg['name'] }}</span>
-                                            </div>
-                                            <span class="nearby-dist-chip dist-chip-val flex-shrink-0" id="mobile-dist-{{ $stype }}">
-                                                <i class="fa-solid fa-route"></i> {{ $sItem->distance_km ?? '0.5' }} কিমি
-                                            </span>
-                                        </div>
-
-                                        <div class="mb-2">
-                                            <h6 class="fw-bold text-main mb-1 service-name-val" id="mobile-name-{{ $stype }}" 
-                                                data-name-bn="{{ $sItem->name_bn ?? $cfg['name'] }}" 
-                                                data-name-en="{{ $sItem->name_en ?? $cfg['en'] }}" 
-                                                title="{{ $sItem->name_bn ?? $sItem->name_en ?? $cfg['name'] }}" style="font-size: 0.9rem; line-height: 1.35; min-height: 2.35em; max-height: 2.6em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ $sItem->name_bn ?? $sItem->name_en ?? $cfg['name'] }}</h6>
-                                            <small class="text-sub text-truncate d-block service-addr-val" id="mobile-addr-{{ $stype }}" style="font-size: 0.74rem;" title="{{ $sItem->address ?? 'Dhaka, Bangladesh' }}">{{ $sItem->address ?? 'Dhaka, Bangladesh' }}</small>
-                                        </div>
+        <div class="d-flex flex-column gap-2" id="mobileNearbyCardsContainer">
+            @foreach(['ambulance', 'hospital', 'police'] as $stype)
+                @php
+                    $sItem = $defaultNearest[$stype] ?? null;
+                    $cfg = $serviceIconMap[$stype];
+                @endphp
+                <div class="nearby-touch-card" id="mobile-card-{{ $stype }}">
+                    <div class="app-card p-3 nearby-card d-flex flex-column justify-content-between" style="border-radius: 18px;">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <div class="d-flex align-items-center gap-2" style="min-width: 0;">
+                                    <div class="nearby-service-icon bg-{{ $cfg['color'] }} bg-opacity-10 text-{{ $cfg['color'] }}" style="width: 36px; height: 36px; font-size: 1rem; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid {{ $cfg['icon'] }}"></i>
                                     </div>
-
-                                    <div class="d-flex gap-2 pt-2 border-top mt-auto align-items-center">
-                                        <a href="tel:{{ $sItem->phone ?? '999' }}" class="btn btn-dark btn-sm rounded-pill flex-grow-1 fw-bold d-inline-flex align-items-center justify-content-center gap-1.5 service-phone-val" id="mobile-phone-{{ $stype }}" style="min-height: 42px; font-size: 0.82rem; padding: 6px 12px; white-space: nowrap;">
-                                            <i class="fa-solid fa-phone"></i> <span class="lang" data-en="Call Now" data-bn="কল করুন">কল করুন</span>
-                                        </a>
-                                        <a href="{{ $cfg['url'] }}" class="btn btn-outline-secondary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px; min-width: 42px; min-height: 42px;" title="সকল তালিকা দেখুন" data-en-title="View Full Directory" data-bn-title="সকল তালিকা দেখুন">
-                                            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.85rem;"></i>
-                                        </a>
-                                    </div>
+                                    <span class="badge bg-light text-dark small fw-bold lang text-truncate" data-en="{{ $cfg['en'] }}" data-bn="{{ $cfg['name'] }}">{{ $cfg['name'] }}</span>
                                 </div>
+                                <span class="nearby-dist-chip dist-chip-val flex-shrink-0" id="mobile-dist-{{ $stype }}">
+                                    <i class="fa-solid fa-route"></i> {{ $sItem->distance_km ?? '0.5' }} কিমি
+                                </span>
                             </div>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
+
+                            <div class="mb-2" style="min-width: 0;">
+                                <h6 class="fw-bold text-main mb-1 service-name-val" id="mobile-name-{{ $stype }}" 
+                                    data-name-bn="{{ $sItem->name_bn ?? $cfg['name'] }}" 
+                                    data-name-en="{{ $sItem->name_en ?? $cfg['en'] }}" 
+                                    title="{{ $sItem->name_bn ?? $sItem->name_en ?? $cfg['name'] }}" style="font-size: 0.9rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ $sItem->name_bn ?? $sItem->name_en ?? $cfg['name'] }}</h6>
+                                <small class="text-sub text-truncate d-block service-addr-val" id="mobile-addr-{{ $stype }}" style="font-size: 0.74rem;" title="{{ $sItem->address ?? 'ঢাকা, বাংলাদেশ' }}"><i class="fa-solid fa-location-dot text-danger me-1"></i> {{ $sItem->address ?? 'ঢাকা, বাংলাদেশ' }}</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 pt-2 border-top mt-auto align-items-center">
+                            <a href="tel:{{ $sItem->phone ?? '999' }}" class="btn mobile-nearby-call-btn btn-sm rounded-pill flex-grow-1 fw-bold d-inline-flex align-items-center justify-content-center gap-1.5 service-phone-val" id="mobile-phone-{{ $stype }}" style="min-height: 42px; font-size: 0.82rem; padding: 6px 12px; white-space: nowrap;">
+                                <i class="fa-solid fa-phone"></i> <span class="lang" data-en="Call Now" data-bn="কল করুন">কল করুন</span>
+                            </a>
+                            <a href="{{ $cfg['url'] }}" class="btn btn-outline-secondary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px; min-width: 42px; min-height: 42px;" title="সকল তালিকা দেখুন" data-en-title="View Full Directory" data-bn-title="সকল তালিকা দেখুন">
+                                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.85rem;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
         </div>
     </div>
 
@@ -241,57 +301,6 @@
                     <div class="stat-value text-success">{{ $counts['missing'] }}</div>
                     <div class="stat-label text-sub lang" data-en="Missing" data-bn="সন্ধান">Missing</div>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="mobile-section-block mb-4">
-        <div class="mobile-section-header mb-3">
-            <h5 class="section-title text-main lang mb-0" data-en="Service Network" data-bn="সার্ভিস ডিরেক্টরি">সার্ভিস ডিরেক্টরি</h5>
-            <span class="badge bg-light text-muted border rounded-pill px-2 py-0.5 small fw-semibold">৬টি ক্যাটাগরি</span>
-        </div>
-        <div class="row g-2">
-            <div class="col-4">
-                <a href="{{ url('/services/ambulance') }}" class="app-card service-grid-card bg-blue-soft text-decoration-none">
-                    <i class="fa-solid fa-truck-medical text-primary"></i>
-                    <div class="service-grid-title text-main lang" data-en="Ambulance" data-bn="অ্যাম্বুলেন্স">Ambulance</div>
-                    <div class="service-grid-sub text-sub">জরুরি গাড়ি</div>
-                </a>
-            </div>
-            <div class="col-4">
-                <a href="{{ url('/services/fire_service') }}" class="app-card service-grid-card bg-pink-soft text-decoration-none">
-                    <i class="fa-solid fa-fire-extinguisher text-danger"></i>
-                    <div class="service-grid-title text-main lang" data-en="Fire Service" data-bn="ফায়ার">Fire</div>
-                    <div class="service-grid-sub text-sub">উদ্ধার ও আগুন</div>
-                </a>
-            </div>
-            <div class="col-4">
-                <a href="{{ url('/services/hospital') }}" class="app-card service-grid-card bg-cyan-soft text-decoration-none">
-                    <i class="fa-solid fa-hospital text-info"></i>
-                    <div class="service-grid-title text-main lang" data-en="Hospitals" data-bn="হাসপাতাল">Hospital</div>
-                    <div class="service-grid-sub text-sub">২৪/৭ ইমার্জেন্সি</div>
-                </a>
-            </div>
-            <div class="col-4">
-                <a href="{{ url('/services/pharmacy') }}" class="app-card service-grid-card bg-green-soft text-decoration-none">
-                    <i class="fa-solid fa-prescription-bottle-medical text-success"></i>
-                    <div class="service-grid-title text-main lang" data-en="Pharmacy" data-bn="ফার্মেসি">Pharmacy</div>
-                    <div class="service-grid-sub text-sub">২৪/৭ ঔষধ</div>
-                </a>
-            </div>
-            <div class="col-4">
-                <a href="{{ url('/services/police') }}" class="app-card service-grid-card bg-yellow-soft text-decoration-none">
-                    <i class="fa-solid fa-building-shield text-warning"></i>
-                    <div class="service-grid-title text-main lang" data-en="Police" data-bn="পুলিশ">Police</div>
-                    <div class="service-grid-sub text-sub">থানা ও ফাঁড়ি</div>
-                </a>
-            </div>
-            <div class="col-4">
-                <a href="{{ url('/blood') }}" class="app-card service-grid-card bg-red-soft text-decoration-none">
-                    <i class="fa-solid fa-droplet text-danger"></i>
-                    <div class="service-grid-title text-main lang" data-en="Blood Bank" data-bn="ব্লাড ব্যাংক">Blood</div>
-                    <div class="service-grid-sub text-sub">রক্তদাতা হাব</div>
-                </a>
             </div>
         </div>
     </div>

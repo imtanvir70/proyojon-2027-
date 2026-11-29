@@ -32,11 +32,103 @@
         return '';
     }
 
-    function triggerHaptic() {
+    function triggerHaptic(kind = 'ready') {
+        if (window.triggerHaptic && typeof window.triggerHaptic === 'function') {
+            window.triggerHaptic(kind === 'refresh' ? 'medium' : 'medium');
+            return;
+        }
         if (localStorage.getItem('app_haptics') === 'false') return;
         if (navigator.vibrate) {
-            try { navigator.vibrate(14); } catch (e) {}
+            try { navigator.vibrate(kind === 'refresh' ? 18 : 14); } catch (e) {}
         }
+    }
+
+    function showPtrSkeleton() {
+        hidePtrSkeleton(true);
+        const overlay = document.createElement('div');
+        overlay.className = 'mobile-ptr-skeleton-overlay';
+        overlay.id = 'mobilePtrSkeletonOverlay';
+        const headerEl = document.getElementById('topHeader') || document.querySelector('.mobile-app-header');
+        const dockEl = document.querySelector('.mobile-app-dock, .bottom-nav');
+        if (headerEl) {
+            const hRect = headerEl.getBoundingClientRect();
+            if (hRect.height > 0) overlay.style.top = Math.round(hRect.bottom) + 'px';
+        }
+        if (dockEl) {
+            const dRect = dockEl.getBoundingClientRect();
+            if (dRect.height > 0) overlay.style.bottom = Math.max(0, Math.round(window.innerHeight - dRect.top)) + 'px';
+        }
+        overlay.innerHTML = `
+            <div class="mobile-ptr-skel-list">
+                <div class="mobile-ptr-skel-grid-2">
+                    <div class="mobile-ptr-skel-card" style="min-height: 94px;">
+                        <div class="mobile-ptr-shimmer mb-2" style="width: 44%; height: 20px;"></div>
+                        <div class="mobile-ptr-shimmer mb-1" style="width: 78%; height: 13px;"></div>
+                        <div class="mobile-ptr-shimmer" style="width: 60%; height: 10px;"></div>
+                    </div>
+                    <div class="mobile-ptr-skel-card" style="min-height: 94px;">
+                        <div class="mobile-ptr-shimmer mb-2" style="width: 44%; height: 20px;"></div>
+                        <div class="mobile-ptr-shimmer mb-1" style="width: 78%; height: 13px;"></div>
+                        <div class="mobile-ptr-shimmer" style="width: 60%; height: 10px;"></div>
+                    </div>
+                    <div class="mobile-ptr-skel-card" style="min-height: 94px;">
+                        <div class="mobile-ptr-shimmer mb-2" style="width: 44%; height: 20px;"></div>
+                        <div class="mobile-ptr-shimmer mb-1" style="width: 78%; height: 13px;"></div>
+                        <div class="mobile-ptr-shimmer" style="width: 60%; height: 10px;"></div>
+                    </div>
+                    <div class="mobile-ptr-skel-card" style="min-height: 94px;">
+                        <div class="mobile-ptr-shimmer mb-2" style="width: 44%; height: 20px;"></div>
+                        <div class="mobile-ptr-shimmer mb-1" style="width: 78%; height: 13px;"></div>
+                        <div class="mobile-ptr-shimmer" style="width: 60%; height: 10px;"></div>
+                    </div>
+                </div>
+                <div class="mobile-ptr-skel-card">
+                    <div class="mobile-ptr-skel-row">
+                        <div class="mobile-ptr-shimmer" style="width: 34px; height: 34px; border-radius: 50%;"></div>
+                        <div class="mobile-ptr-shimmer flex-grow-1" style="height: 15px;"></div>
+                        <div class="mobile-ptr-shimmer" style="width: 72px; height: 28px; border-radius: 999px;"></div>
+                    </div>
+                </div>
+                <div class="mobile-ptr-skel-grid-3">
+                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
+                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
+                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
+                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
+                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
+                    <div class="mobile-ptr-shimmer" style="height: 88px; border-radius: 16px;"></div>
+                </div>
+                <div class="mobile-ptr-skel-card">
+                    <div class="mobile-ptr-shimmer mb-2" style="width: 55%; height: 16px;"></div>
+                    <div class="mobile-ptr-shimmer mb-2" style="width: 90%; height: 12px;"></div>
+                    <div class="mobile-ptr-shimmer" style="width: 100%; height: 38px; border-radius: 999px;"></div>
+                </div>
+                <div class="mobile-ptr-skel-card">
+                    <div class="mobile-ptr-shimmer mb-2" style="width: 48%; height: 16px;"></div>
+                    <div class="mobile-ptr-shimmer" style="width: 82%; height: 12px;"></div>
+                </div>
+                <div class="mobile-ptr-skel-card">
+                    <div class="mobile-ptr-shimmer mb-2" style="width: 62%; height: 16px;"></div>
+                    <div class="mobile-ptr-shimmer" style="width: 88%; height: 12px;"></div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        requestAnimationFrame(function() {
+            overlay.classList.add('is-visible');
+        });
+    }
+
+    function hidePtrSkeleton(immediate) {
+        document.querySelectorAll('.mobile-ptr-skeleton-overlay').forEach(function(el) {
+            if (immediate) {
+                el.remove();
+                return;
+            }
+            el.classList.remove('is-visible');
+            setTimeout(function() {
+                if (el.parentNode) el.remove();
+            }, 190);
+        });
     }
 
     function shouldIgnoreTarget(target) {
@@ -107,9 +199,10 @@
         if (isRefreshing) return;
         if (activeInputMode && activeInputMode !== mode) return;
         if (shouldIgnoreTarget(e.target)) return;
+        if ((window.scrollY || window.pageYOffset || 0) !== 0) return;
 
         const container = e.currentTarget;
-        if (container.classList.contains('scroll-locked') || container.scrollTop > 2) return;
+        if (container.classList.contains('scroll-locked') || container.scrollTop > 0) return;
 
         const point = e.touches ? e.touches[0] : e;
         activeInputMode = mode;
@@ -215,8 +308,10 @@
         const deltaY = currentY - startY;
         const pullDistance = Math.min(Math.pow(deltaY, 0.84) * 1.42, MAX_PULL);
 
-        if (pullDistance >= PULL_THRESHOLD && indicatorEl) {
+        if (pullDistance >= PULL_THRESHOLD && indicatorEl && (window.scrollY || window.pageYOffset || 0) === 0) {
             isRefreshing = true;
+            triggerHaptic('refresh');
+            try { sessionStorage.setItem('proyojon_force_loc_refresh', '1'); } catch (e) {}
             indicatorEl.style.transition = 'height 0.24s cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 0.24s ease';
             indicatorEl.style.height = '58px';
             indicatorEl.style.marginBottom = '10px';
@@ -235,17 +330,20 @@
             if (spinner) spinner.classList.remove('d-none');
             if (text) text.textContent = getLabel('refreshing');
 
+            showPtrSkeleton();
+
             setTimeout(function() {
                 if (window.Turbo && typeof window.Turbo.visit === 'function') {
                     window.Turbo.visit(window.location.href, { action: 'replace' });
                 } else {
                     window.location.reload();
                 }
-            }, 340);
+            }, 220);
 
             setTimeout(function() {
+                hidePtrSkeleton(false);
                 resetIndicator(indicatorEl, true);
-            }, 4500);
+            }, 5000);
         } else {
             resetIndicator(indicatorEl, true);
         }
@@ -289,14 +387,30 @@
         });
     }
 
+    document.addEventListener('turbo:before-visit', function() {
+        indicatorEl = null;
+        isRefreshing = false;
+        isPulling = false;
+        activeInputMode = null;
+    });
+
+    document.addEventListener('proyojon:data-ready', function() {
+        window.__proyojonDataPending = false;
+        hidePtrSkeleton(false);
+    });
+
     document.addEventListener('turbo:load', function() {
         indicatorEl = null;
         isRefreshing = false;
         activeInputMode = null;
         initPullToRefresh();
+        if (!window.__proyojonDataPending) {
+            hidePtrSkeleton(false);
+        }
     });
 
     document.addEventListener('turbo:before-cache', function() {
+        hidePtrSkeleton(true);
         document.querySelectorAll('.mobile-ptr-indicator').forEach(el => el.remove());
         indicatorEl = null;
         isRefreshing = false;

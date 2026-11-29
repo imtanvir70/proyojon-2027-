@@ -42,6 +42,283 @@
         return localStorage.getItem('app_haptics') !== 'false';
     };
 
+    window.triggerHaptic = function(type) {
+        if (!window.isHapticsEnabled()) return;
+        var mode = type || 'light';
+        if (window.AndroidBridge && typeof window.AndroidBridge.triggerHaptic === 'function') {
+            try { window.AndroidBridge.triggerHaptic(mode); return; } catch (e) {}
+        }
+        if (window.Android && typeof window.Android.performHaptic === 'function') {
+            try { window.Android.performHaptic(mode); return; } catch (e) {}
+        }
+        var pattern = 10;
+        if (mode === 'medium') pattern = 18;
+        else if (mode === 'heavy') pattern = [24, 30, 32];
+        if ('vibrate' in navigator) {
+            try { navigator.vibrate(pattern); } catch (e) {}
+        }
+    };
+
+    window.showAppLocationToast = function(title, text, icon) {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: title,
+                text: text,
+                icon: icon || 'warning',
+                confirmButtonColor: '#DC2626',
+                background: isDark ? '#18191f' : '#ffffff',
+                color: isDark ? '#f1f5f9' : '#0f172a',
+                customClass: { popup: 'rounded-4 border-0 shadow-lg' }
+            });
+            return;
+        }
+        var existing = document.getElementById('proyojonAppToast');
+        if (existing) existing.remove();
+        var toast = document.createElement('div');
+        toast.id = 'proyojonAppToast';
+        toast.style.cssText = 'position:fixed;bottom:74px;left:16px;right:16px;z-index:2050;padding:12px 16px;border-radius:14px;background:' + (isDark ? '#1e2433' : '#0f172a') + ';color:#fff;font-size:0.84rem;box-shadow:0 10px 28px rgba(0,0,0,0.28);display:flex;align-items:center;justify-content:space-between;gap:10px;';
+        toast.innerHTML = '<div><div style="font-weight:700;">' + title + '</div><div style="opacity:0.88;font-size:0.78rem;">' + text + '</div></div><button type="button" style="background:#DC2626;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:0.75rem;font-weight:700;">OK</button>';
+        toast.querySelector('button').onclick = function() { toast.remove(); };
+        document.body.appendChild(toast);
+        setTimeout(function() { if (toast.parentNode) toast.remove(); }, 4000);
+    };
+
+    function calcMetersBetween(lat1, lng1, lat2, lng2) {
+        var R = 6371000;
+        var dLat = (lat2 - lat1) * Math.PI / 180;
+        var dLng = (lng2 - lng1) * Math.PI / 180;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    window.saveSmartLocationRegion = function(division, district) {
+        try {
+            var raw = localStorage.getItem('proyojon_user_location');
+            if (!raw) return;
+            var parsed = JSON.parse(raw);
+            if (!parsed) return;
+            parsed.division = division || 'all';
+            parsed.district = district || 'all';
+            localStorage.setItem('proyojon_user_location', JSON.stringify(parsed));
+        } catch (e) {}
+    };
+
+    window.getSmartLocation = function(forceRefresh) {
+        var TTL_MS = 300000;
+        var STORAGE_KEY = 'proyojon_user_location';
+        var shouldForce = Boolean(forceRefresh);
+        try {
+            if (sessionStorage.getItem('proyojon_force_loc_refresh') === '1') {
+                shouldForce = true;
+                sessionStorage.removeItem('proyojon_force_loc_refresh');
+            }
+        } catch (e) {}
+
+        var cached = null;
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                var parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.lat === 'number' && typeof parsed.lng === 'number') {
+                    cached = parsed;
+                }
+            }
+        } catch (e) {}
+
+        if (!shouldForce && cached) {
+            return Promise.resolve({
+                lat: cached.lat,
+                lng: cached.lng,
+                division: cached.division || null,
+                district: cached.district || null,
+                fromCache: true
+            });
+        }
+
+        if (!navigator.geolocation) {
+            return Promise.resolve(cached ? {
+                lat: cached.lat,
+                lng: cached.lng,
+                division: cached.division || null,
+                district: cached.district || null,
+                fromCache: true,
+                stale: true
+            } : null);
+        }
+
+        return new Promise(function(resolve) {
+            var settled = false;
+            var timer = setTimeout(function() {
+                if (settled) return;
+                settled = true;
+                resolve(cached ? {
+                    lat: cached.lat,
+                    lng: cached.lng,
+                    division: cached.division || null,
+                    district: cached.district || null,
+                    fromCache: true,
+                    stale: true
+                } : null);
+            }, 2500);
+
+            navigator.geolocation.getCurrentPosition(
+                function(pos) {
+                    var nLat = pos.coords.latitude;
+                    var nLng = pos.coords.longitude;
+                    var movedMeters = cached ? calcMetersBetween(cached.lat, cached.lng, nLat, nLng) : 999999;
+
+                    if (cached && movedMeters <= 150 && !shouldForce) {
+                        cached.timestamp = Date.now();
+                        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cached)); } catch (e) {}
+                        if (!settled) {
+                            settled = true;
+                            clearTimeout(timer);
+                            resolve({
+                                lat: cached.lat,
+                                lng: cached.lng,
+                                division: cached.division || null,
+                                district: cached.district || null,
+                                fromCache: true
+                            });
+                        }
+                        return;
+                    }
+
+                    var fresh = {
+                        lat: nLat,
+                        lng: nLng,
+                        division: (cached && movedMeters <= 150) ? (cached.division || null) : null,
+                        district: (cached && movedMeters <= 150) ? (cached.district || null) : null,
+                        timestamp: Date.now()
+                    };
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+                        var legacyStr = JSON.stringify({ lat: fresh.lat, lng: fresh.lng });
+                        sessionStorage.setItem('user_coords', legacyStr);
+                        localStorage.setItem('user_coords', legacyStr);
+                    } catch (e) {}
+
+                    if (!settled) {
+                        settled = true;
+                        clearTimeout(timer);
+                        resolve({
+                            lat: fresh.lat,
+                            lng: fresh.lng,
+                            division: fresh.division,
+                            district: fresh.district,
+                            fromCache: false
+                        });
+                    } else if (movedMeters > 150) {
+                        document.dispatchEvent(new CustomEvent('proyojon:gps-updated', { detail: fresh }));
+                    }
+                },
+                function() {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    resolve(cached ? {
+                        lat: cached.lat,
+                        lng: cached.lng,
+                        division: cached.division || null,
+                        district: cached.district || null,
+                        fromCache: true,
+                        stale: true
+                    } : null);
+                },
+                {
+                    enableHighAccuracy: false,
+                    timeout: 2400,
+                    maximumAge: shouldForce ? 0 : TTL_MS
+                }
+            );
+        });
+    };
+
+    (function() {
+        var FOREGROUND_INTERVAL_MS = 300000;
+        var STORAGE_KEY = 'proyojon_user_location';
+
+        function checkForegroundLocationShift() {
+            if (document.visibilityState !== 'visible' || !navigator.geolocation) return;
+            var cached = null;
+            try {
+                var raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) cached = JSON.parse(raw);
+            } catch (e) {}
+            if (!cached || typeof cached.lat !== 'number' || typeof cached.lng !== 'number') return;
+            if (cached.timestamp && (Date.now() - cached.timestamp) < FOREGROUND_INTERVAL_MS) return;
+
+            navigator.geolocation.getCurrentPosition(
+                function(pos) {
+                    if (document.visibilityState !== 'visible') return;
+                    var nLat = pos.coords.latitude;
+                    var nLng = pos.coords.longitude;
+                    var movedMeters = calcMetersBetween(cached.lat, cached.lng, nLat, nLng);
+                    if (movedMeters <= 150) {
+                        cached.timestamp = Date.now();
+                        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cached)); } catch (e) {}
+                        return;
+                    }
+                    var updated = {
+                        lat: nLat,
+                        lng: nLng,
+                        division: null,
+                        district: null,
+                        timestamp: Date.now()
+                    };
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+                        var legacyStr = JSON.stringify({ lat: nLat, lng: nLng });
+                        sessionStorage.setItem('user_coords', legacyStr);
+                        localStorage.setItem('user_coords', legacyStr);
+                        Object.keys(sessionStorage).forEach(function(k) {
+                            if (k.indexOf('proyojon_svc_cache_') === 0) sessionStorage.removeItem(k);
+                        });
+                    } catch (e) {}
+                    document.dispatchEvent(new CustomEvent('proyojon:gps-updated', { detail: updated }));
+                },
+                function() {},
+                { enableHighAccuracy: false, timeout: 2500, maximumAge: 60000 }
+            );
+        }
+
+        if (!window._proyojonFgLocInterval) {
+            window._proyojonFgLocInterval = setInterval(checkForegroundLocationShift, FOREGROUND_INTERVAL_MS);
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible') {
+                    checkForegroundLocationShift();
+                }
+            });
+        }
+    })();
+
+    window.hideAllBottomSheets = function(immediate) {
+        document.querySelectorAll('.offcanvas.show').forEach(function(el) {
+            if (window.bootstrap && window.bootstrap.Offcanvas) {
+                var inst = window.bootstrap.Offcanvas.getInstance(el);
+                if (inst) {
+                    try { inst.hide(); } catch (e) {}
+                }
+            }
+            if (immediate) {
+                el.classList.remove('show', 'showing', 'hiding');
+                el.style.visibility = 'hidden';
+                el.removeAttribute('aria-modal');
+                el.removeAttribute('role');
+            }
+        });
+        if (immediate) {
+            document.querySelectorAll('.offcanvas-backdrop').forEach(function(b) { b.remove(); });
+            document.body.classList.remove('sheet-open');
+            document.querySelectorAll('.mobile-main-frame, .inner-page-container').forEach(function(el) {
+                el.classList.remove('scroll-locked');
+            });
+        }
+    };
+
     window.updateSettingsUI = function() {
         var curLang = localStorage.getItem('app_lang') || 'bn';
         var curTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light';
@@ -154,5 +431,44 @@
                 if (preservedContainer && preservedScrollTop > 0) {
                     preservedContainer.scrollTop = preservedScrollTop;
                 }
+            });
+
+            document.addEventListener('click', function(e) {
+                var sheetLink = e.target.closest('.offcanvas a[href], .offcanvas .service-sheet-card[href]');
+                if (sheetLink) {
+                    var href = sheetLink.getAttribute('href') || '';
+                    if (href && !href.startsWith('#') && !href.startsWith('javascript:')) {
+                        window.triggerHaptic('medium');
+                        window.hideAllBottomSheets(true);
+                        return;
+                    }
+                }
+
+                var sosTarget = e.target.closest('a[href^="tel:"], .helpline-card-tile, .btn-sos, .quick-sos-btn, [data-bs-target="#appRequiredModal"]');
+                if (sosTarget) {
+                    window.triggerHaptic('heavy');
+                    return;
+                }
+
+                var gpsOrSheetToggle = e.target.closest('#autoDetectLocationBtn, .quick-gps-btn, [data-bs-toggle="offcanvas"], .quick-blood-btn, .service-grid-card');
+                if (gpsOrSheetToggle) {
+                    window.triggerHaptic('medium');
+                    return;
+                }
+
+                var navTab = e.target.closest('.bottom-nav .nav-item, .mobile-app-dock .nav-item, .mobile-nav-icon-btn, .btn-mobile-header-setting, .btn-danger, #loadMoreServicesBtn, .nearby-loc-chip, .division-pill, .service-chip');
+                if (navTab) {
+                    window.triggerHaptic('light');
+                }
+            }, true);
+
+            document.addEventListener('turbo:before-visit', function() {
+                window.hideAllBottomSheets(true);
+            });
+            document.addEventListener('turbo:before-cache', function() {
+                window.hideAllBottomSheets(true);
+            });
+            window.addEventListener('popstate', function() {
+                window.hideAllBottomSheets(true);
             });
         })();

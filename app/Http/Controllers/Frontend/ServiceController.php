@@ -164,22 +164,27 @@ class ServiceController extends Controller
         $userLng = is_numeric($request->lng) ? (float) $request->lng : null;
 
         if ($request->boolean('detect_location') && $userLat !== null && $userLng !== null) {
-            $nearest = DB::table('emergency_services')
-                ->where('is_active', 1)
-                ->whereNotNull('lat')
-                ->whereNotNull('lng')
-                ->selectRaw(
-                    'division, district, (6371 * acos(LEAST(1, GREATEST(-1, cos(radians(?)) * cos(radians(lat)) * cos(radians(lng) - radians(?)) + sin(radians(?)) * sin(radians(lat)))))) as distance_km',
-                    [$userLat, $userLng, $userLat]
-                )
-                ->orderBy('distance_km', 'asc')
-                ->first();
+            $locCacheKey = 'service:detect_loc:v1:' . round($userLat, 3) . ':' . round($userLng, 3);
+            $payload = \Illuminate\Support\Facades\Cache::remember($locCacheKey, now()->addMinutes(15), function () use ($userLat, $userLng) {
+                $nearest = DB::table('emergency_services')
+                    ->where('is_active', 1)
+                    ->whereNotNull('lat')
+                    ->whereNotNull('lng')
+                    ->selectRaw(
+                        'division, district, (6371 * acos(LEAST(1, GREATEST(-1, cos(radians(?)) * cos(radians(lat)) * cos(radians(lng) - radians(?)) + sin(radians(?)) * sin(radians(lat)))))) as distance_km',
+                        [$userLat, $userLng, $userLat]
+                    )
+                    ->orderBy('distance_km', 'asc')
+                    ->first();
 
-            return response()->json([
-                'division' => $nearest->division ?? 'all',
-                'district' => $nearest->district ?? 'all',
-                'distance_km' => $nearest ? round((float) $nearest->distance_km, 2) : null,
-            ]);
+                return [
+                    'division' => $nearest->division ?? 'all',
+                    'district' => $nearest->district ?? 'all',
+                    'distance_km' => $nearest ? round((float) $nearest->distance_km, 2) : null,
+                ];
+            });
+
+            return response()->json($payload);
         }
 
         $govtSql = "(sector = 'govt' OR (sector IS NULL AND (type IN ('police', 'fire_service') OR LOWER(name_en) REGEXP 'govt|government|suhrawardy|kurmitola|bsmmu|dhaka medical|sir salimullah|mugda medical|nicvd|nitor|nins|nidch|nimh|tuberculosis hospital')))";

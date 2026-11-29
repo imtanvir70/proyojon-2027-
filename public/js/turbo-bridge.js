@@ -185,8 +185,8 @@
 
         function getEls() {
             return {
-                bar: document.getElementById('globalProgressBar'),
-                fill: document.getElementById('globalProgressFill'),
+                bar: null,
+                fill: null,
                 skeleton: document.getElementById('globalPageSkeleton')
             };
         }

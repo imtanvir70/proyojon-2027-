@@ -206,12 +206,13 @@
     window.detectUserLocation = function() {
         let isBn = (localStorage.getItem('app_lang') || 'bn') === 'bn';
         if (!navigator.geolocation) {
-            Swal.fire({
-                title: isBn ? 'জিপিএস সেবা নেই' : 'GPS Not Available',
-                text: isBn ? 'আপনার ব্রাউজারে জিপিএস সনাক্তকরণ সমর্থন করে না।' : 'Your browser does not support geolocation detection.',
-                icon: 'warning',
-                confirmButtonColor: '#ef4444'
-            });
+            if (window.showAppLocationToast) {
+                window.showAppLocationToast(
+                    isBn ? 'জিপিএস সেবা নেই' : 'GPS Not Available',
+                    isBn ? 'আপনার ডিভাইসে জিপিএস সনাক্তকরণ সমর্থিত নয়।' : 'Your device does not support geolocation detection.',
+                    'warning'
+                );
+            }
             return;
         }
 
@@ -268,18 +269,20 @@
             }
         });
 
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
+        var gpsPromise = typeof window.getSmartLocation === 'function'
+            ? window.getSmartLocation(true)
+            : Promise.resolve(null);
+
+        gpsPromise.then((coords) => {
+            if (coords && typeof coords.lat === 'number' && !coords.stale) {
                 window.isGpsLocation = true;
-                const lat = pos.coords.latitude;
-                const lng = pos.coords.longitude;
                 document.querySelectorAll('.nearby-loc-chip').forEach(el => el.classList.remove('active'));
                 const locLabel = isBn ? 'আপনার জিপিএস অবস্থান' : 'Live GPS Location';
                 document.querySelectorAll('.current-location-text, .location-text').forEach(el => el.textContent = locLabel);
                 if (typeof window.syncLocationModalState === 'function') {
                     window.syncLocationModalState();
                 }
-                window.recalculateNearestUnits(lat, lng);
+                window.recalculateNearestUnits(coords.lat, coords.lng);
 
                 Swal.fire({
                     html: `
@@ -303,18 +306,17 @@
                         popup: 'rounded-5 border-0 shadow-lg p-3'
                     }
                 });
-            },
-            (err) => {
+            } else {
                 Swal.close();
-                Swal.fire({
-                    title: isBn ? 'লোকেশন পাওয়া যায়নি' : 'Location Not Found',
-                    text: isBn ? 'অনুগ্রহ করে ব্রাউজারে লোকেশন পারমিশন দিন অথবা এলাকা বেছে নিন।' : 'Please allow browser location permissions or choose an area.',
-                    icon: 'info',
-                    confirmButtonColor: '#ef4444'
-                });
-            },
-            { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
-        );
+                if (window.showAppLocationToast) {
+                    window.showAppLocationToast(
+                        isBn ? 'লোকেশন পাওয়া যায়নি' : 'Location Not Found',
+                        isBn ? 'অনুগ্রহ করে অ্যাপ সেটিংসে লোকেশন পারমিশন দিন অথবা এলাকা বেছে নিন।' : 'Please allow location permission in app settings or choose an area.',
+                        'warning'
+                    );
+                }
+            }
+        });
     };
 
     window.recalculateNearestUnits = function(userLat, userLng) {
@@ -349,8 +351,8 @@
             nameEl.title = nameEl.textContent;
         });
         addrEls.forEach(addrEl => {
-            let defAddr = isBn ? 'ঢাকা' : 'Dhaka';
-            addrEl.innerHTML = `<i class="fa-solid fa-map-marker-alt text-danger me-1"></i> ${item.address || defAddr}`;
+            let defAddr = isBn ? 'ঢাকা, বাংলাদেশ' : 'Dhaka, Bangladesh';
+            addrEl.innerHTML = `<i class="fa-solid fa-location-dot text-danger me-1"></i> ${item.address || defAddr}`;
             addrEl.title = item.address || defAddr;
         });
         distEls.forEach(distEl => {
