@@ -165,15 +165,19 @@
                 </div>
                 <ul class="text-sub small policy-list ps-3 mb-0">
                     <li>
-                        <strong class="text-main lang" data-en="Account Information:" data-bn="অ্যাকাউন্ট তথ্য:">অ্যাকাউন্ট তথ্য:</strong>
-                        <span class="lang" data-en="Name, email address, phone number, and profile avatar when you register manually or sign in via Google (Firebase Authentication)." data-bn="আপনি ম্যানুয়ালি বা Google (Firebase Authentication) দিয়ে লগইন করলে নাম, ইমেইল, মোবাইল নম্বর ও প্রোফাইল ছবি।">আপনি ম্যানুয়ালি বা Google (Firebase Authentication) দিয়ে লগইন করলে নাম, ইমেইল, মোবাইল নম্বর ও প্রোফাইল ছবি।</span>
+                        <strong class="text-main lang" data-en="Personal Info (Name, Email, Phone, User IDs, Address):" data-bn="ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, ইউজার আইডি, ঠিকানা):">ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, ইউজার আইডি, ঠিকানা):</strong>
+                        <span class="lang" data-en="Name, email address, phone number, Firebase UID, and district/area address when you register manually, sign in with Google, join Family Circle, or submit community listings." data-bn="ম্যানুয়াল নিবন্ধন বা Google লগইনের সময় নাম, ইমেইল, মোবাইল নম্বর, Firebase UID এবং রক্তদাতা বা কমিউনিটি পোস্টের জন্য জেলা/এলাকার ঠিকানা।">ম্যানুয়াল নিবন্ধন বা Google লগইনের সময় নাম, ইমেইল, মোবাইল নম্বর, Firebase UID এবং রক্তদাতা বা কমিউনিটি পোস্টের জন্য জেলা/এলাকার ঠিকানা।</span>
                     </li>
                     <li>
-                        <strong class="text-main lang" data-en="Voluntary Community Data:" data-bn="স্বেচ্ছায় প্রদত্ত তথ্য:">স্বেচ্ছায় প্রদত্ত তথ্য:</strong>
-                        <span class="lang" data-en="Blood group, district, and contact number if you register as a voluntary blood donor, post a blood request, traffic update, or missing alert." data-bn="রক্তদাতা নিবন্ধন, জরুরি রক্তের আবেদন, ট্রাফিক আপডেট বা নিখোঁজ সংবাদ পোস্ট করার সময় আপনার দেওয়া তথ্য ও ছবি।">রক্তদাতা নিবন্ধন, জরুরি রক্তের আবেদন, ট্রাফিক আপডেট বা নিখোঁজ সংবাদ পোস্ট করার সময় আপনার দেওয়া তথ্য ও ছবি।</span>
+                        <strong class="text-main lang" data-en="Health Info (Voluntary Blood Group):" data-bn="স্বাস্থ্য তথ্য (স্বেচ্ছাসেবী রক্তের গ্রুপ):">স্বাস্থ্য তথ্য (স্বেচ্ছাসেবী রক্তের গ্রুপ):</strong>
+                        <span class="lang" data-en="Voluntary blood group (A+, B+, O+, AB+, etc.) and donor availability status for peer-to-peer blood donation matching only. Proyojon does not provide medical diagnosis or clinical treatment." data-bn="রক্তদান সমন্বয়ের জন্য স্বেচ্ছায় প্রদত্ত রক্তের গ্রুপ (A+, B+, O+, AB+ ইত্যাদি) ও প্রাপ্যতা তথ্য। প্রয়োজন কোনো মেডিকেল রোগ নির্ণয় বা চিকিৎসা সেবা প্রদান করে না।">রক্তদান সমন্বয়ের জন্য স্বেচ্ছায় প্রদত্ত রক্তের গ্রুপ (A+, B+, O+, AB+ ইত্যাদি) ও প্রাপ্যতা তথ্য। প্রয়োজন কোনো মেডিকেল রোগ নির্ণয় বা চিকিৎসা সেবা প্রদান করে না।</span>
                     </li>
                     <li>
-                        <strong class="text-main lang" data-en="Device Notification Token:" data-bn="নোটিফিকেশন টোকেন:">নোটিফিকেশন টোকেন:</strong>
+                        <strong class="text-main lang" data-en="App Activity (User-Generated Content):" data-bn="অ্যাপ অ্যাক্টিভিটি (ইউজার-জেনারেটেড কনটেন্ট):">অ্যাপ অ্যাক্টিভিটি (ইউজার-জেনারেটেড কনটেন্ট):</strong>
+                        <span class="lang" data-en="Voluntary blood requests, donor profiles, traffic updates, missing alerts, and directory submissions." data-bn="স্বেচ্ছায় প্রদত্ত রক্তের আবেদন, রক্তদাতা প্রোফাইল, ট্রাফিক আপডেট, নিখোঁজ সংবাদ এবং জরুরি সেবা সংযোজন।">স্বেচ্ছায় প্রদত্ত রক্তের আবেদন, রক্তদাতা প্রোফাইল, ট্রাফিক আপডেট, নিখোঁজ সংবাদ এবং জরুরি সেবা সংযোজন।</span>
+                    </li>
+                    <li>
+                        <strong class="text-main lang" data-en="Device or Other IDs (FCM Token):" data-bn="ডিভাইস ও নোটিফিকেশন টোকেন (FCM):">ডিভাইস ও নোটিফিকেশন টোকেন (FCM):</strong>
                         <span class="lang" data-en="Firebase Cloud Messaging (FCM) token to deliver real-time SOS, blood request, and emergency alerts." data-bn="জরুরি SOS, রক্তের আবেদন ও সতর্কবার্তা পাঠানোর জন্য Firebase Cloud Messaging (FCM) টোকেন।">জরুরি SOS, রক্তের আবেদন ও সতর্কবার্তা পাঠানোর জন্য Firebase Cloud Messaging (FCM) টোকেন।</span>
                     </li>
                 </ul>
@@ -257,26 +261,38 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="Name, Email, Phone" data-bn="নাম, ইমেইল, মোবাইল নম্বর">নাম, ইমেইল, মোবাইল নম্বর</td>
-                                <td class="lang" data-en="Account login, Blood Donor contact, Family Circle" data-bn="অ্যাকাউন্ট লগইন, ব্লাড ডোনার যোগাযোগ, Family Circle">অ্যাকাউন্ট লগইন, ব্লাড ডোনার যোগাযোগ, Family Circle</td>
+                                <td class="fw-semibold text-main lang" data-en="Personal Info (Name, Email, Phone, User IDs, Address)" data-bn="ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, ইউজার আইডি, ঠিকানা)">ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, ইউজার আইডি, ঠিকানা)</td>
+                                <td class="lang" data-en="Account login (Firebase UID), donor/post district & area, Family Circle" data-bn="অ্যাকাউন্ট লগইন (Firebase UID), ডোনার/পোস্ট এলাকা ও Family Circle">অ্যাকাউন্ট লগইন (Firebase UID), ডোনার/পোস্ট এলাকা ও Family Circle</td>
                                 <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
                                 <td class="lang" data-en="Deletable anytime" data-bn="যেকোনো সময় মুছে ফেলা যায়">যেকোনো সময় মুছে ফেলা যায়</td>
                             </tr>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="Approximate Location" data-bn="আনুমানিক লোকেশন">আনুমানিক লোকেশন</td>
-                                <td class="lang" data-en="Nearby services, Live Map & Family SOS alert" data-bn="নিকটস্থ জরুরি সেবা, লাইভ ম্যাপ ও Family SOS">নিকটস্থ জরুরি সেবা, লাইভ ম্যাপ ও Family SOS</td>
+                                <td class="fw-semibold text-main lang" data-en="Health Info (Blood Group)" data-bn="স্বাস্থ্য তথ্য (রক্তের গ্রুপ)">স্বাস্থ্য তথ্য (রক্তের গ্রুপ)</td>
+                                <td class="lang" data-en="Voluntary blood group & donor status for donation matching (no medical diagnosis)" data-bn="রক্তদান সমন্বয়ের জন্য রক্তের গ্রুপ ও প্রাপ্যতা (কোনো চিকিৎসা সেবা নয়)">রক্তদান সমন্বয়ের জন্য রক্তের গ্রুপ ও প্রাপ্যতা (কোনো চিকিৎসা সেবা নয়)</td>
                                 <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
-                                <td class="lang" data-en="Prompted only on action" data-bn="শুধু ক্লিক করলেই অনুমোদন চায়">শুধু ক্লিক করলেই অনুমোদন চায়</td>
+                                <td class="lang" data-en="Optional & deletable" data-bn="ঐচ্ছিক ও মুছে ফেলা যায়">ঐচ্ছিক ও মুছে ফেলা যায়</td>
                             </tr>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="Photos (Missing / Profile)" data-bn="ছবি (সন্ধান / প্রোফাইল)">ছবি (সন্ধান / প্রোফাইল)</td>
-                                <td class="lang" data-en="Missing alert identification & profile avatar" data-bn="নিখোঁজ শনাক্তকরণ ও প্রোফাইল ছবি">নিখোঁজ শনাক্তকরণ ও প্রোফাইল ছবি</td>
+                                <td class="fw-semibold text-main lang" data-en="Approximate Location" data-bn="আনুমানিক লোকেশন">আনুমানিক লোকেশন</td>
+                                <td class="lang" data-en="Nearby services (ephemeral), Live Map & Family SOS alerts (zero background tracking)" data-bn="নিকটস্থ জরুরি সেবা, লাইভ ম্যাপ ও Family SOS (ব্যাকগ্রাউন্ড ট্র্যাকিং নয়)">নিকটস্থ জরুরি সেবা, লাইভ ম্যাপ ও Family SOS (ব্যাকগ্রাউন্ড ট্র্যাকিং নয়)</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
+                                <td class="lang" data-en="Optional; prompt on action" data-bn="ঐচ্ছিক; শুধু প্রয়োজনে অনুমোদন">ঐচ্ছিক; শুধু প্রয়োজনে অনুমোদন</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold text-main lang" data-en="Photos" data-bn="ছবি">ছবি</td>
+                                <td class="lang" data-en="Missing alert identification images & profile avatar" data-bn="নিখোঁজ শনাক্তকরণ ছবি ও প্রোফাইল অ্যাভাটার">নিখোঁজ শনাক্তকরণ ছবি ও প্রোফাইল অ্যাভাটার</td>
                                 <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
                                 <td class="lang" data-en="Voluntary upload only" data-bn="সম্পূর্ণ ঐচ্ছিক আপলোড">সম্পূর্ণ ঐচ্ছিক আপলোড</td>
                             </tr>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="Device FCM Token" data-bn="ডিভাইস FCM টোকেন">ডিভাইস FCM টোকেন</td>
-                                <td class="lang" data-en="Emergency & blood request push notifications" data-bn="জরুরি ও রক্তের আবেদনের পুশ নোটিফিকেশন">জরুরি ও রক্তের আবেদনের পুশ নোটিফিকেশন</td>
+                                <td class="fw-semibold text-main lang" data-en="App Activity (User-Generated Content)" data-bn="অ্যাপ অ্যাক্টিভিটি (ইউজার-জেনারেটেড কনটেন্ট)">অ্যাপ অ্যাক্টিভিটি (ইউজার-জেনারেটেড কনটেন্ট)</td>
+                                <td class="lang" data-en="Voluntary blood requests, donor profiles, traffic/missing alerts & directory posts" data-bn="রক্তের আবেদন, ডোনার প্রোফাইল, ট্রাফিক/নিখোঁজ সংবাদ ও ডিরেক্টরি পোস্ট">রক্তের আবেদন, ডোনার প্রোফাইল, ট্রাফিক/নিখোঁজ সংবাদ ও ডিরেক্টরি পোস্ট</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
+                                <td class="lang" data-en="Voluntary & removable" data-bn="ঐচ্ছিক ও অপসারণযোগ্য">ঐচ্ছিক ও অপসারণযোগ্য</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold text-main lang" data-en="Device or Other IDs (FCM Token)" data-bn="ডিভাইস ও অন্যান্য আইডি (FCM টোকেন)">ডিভাইস ও অন্যান্য আইডি (FCM টোকেন)</td>
+                                <td class="lang" data-en="Push notifications for SOS, blood requests & emergency alerts" data-bn="SOS, রক্তের আবেদন ও জরুরি পুশ নোটিফিকেশন">SOS, রক্তের আবেদন ও জরুরি পুশ নোটিফিকেশন</td>
                                 <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
                                 <td class="lang" data-en="Opt-out in device settings" data-bn="ডিভাইস সেটিংস থেকে বন্ধ করা যায়">ডিভাইস সেটিংস থেকে বন্ধ করা যায়</td>
                             </tr>
@@ -299,14 +315,14 @@
                             <span class="lang" data-en="Proyojon is an independent citizen emergency directory and voluntary blood network. All national helplines (999, 333, 109, 16263) are public domain numbers; this platform is not affiliated with any government or law enforcement agency." data-bn="প্রয়োজন একটি স্বাধীন নাগরিক জরুরি সেবা ডিরেক্টরি ও স্বেচ্ছাসেবী ব্লাড নেটওয়ার্ক। ৯৯৯, ৩৩৩, ১০৯ ও ১৬২৬৩ সহ সকল হটলাইন নম্বর পাবলিক ডোমেইনের অন্তর্ভুক্ত; এটি কোনো সরকারি বা আইনপ্রয়োগকারী সংস্থা নয়।">প্রয়োজন একটি স্বাধীন নাগরিক জরুরি সেবা ডিরেক্টরি ও স্বেচ্ছাসেবী ব্লাড নেটওয়ার্ক। ৯৯৯, ৩৩৩, ১০৯ ও ১৬২৬৩ সহ সকল হটলাইন নম্বর পাবলিক ডোমেইনের অন্তর্ভুক্ত; এটি কোনো সরকারি বা আইনপ্রয়োগকারী সংস্থা নয়।</span>
                         </p>
                         <p class="text-sub small mb-0" style="line-height: 1.7;">
-                            <strong class="text-main lang" data-en="In-App Account Deletion:" data-bn="অ্যাপ থেকেই অ্যাকাউন্ট ডিলিট:">অ্যাপ থেকেই অ্যাকাউন্ট ডিলিট:</strong>
-                            <span class="lang" data-en="You can permanently delete your account, blood donor profile, and Family Circle data directly anytime from your Profile page." data-bn="আপনি যেকোনো সময় সরাসরি আপনার প্রোফাইল পেজ থেকেই আপনার অ্যাকাউন্ট, রক্তদাতা প্রোফাইল ও Family Circle ডেটা স্থায়ীভাবে মুছে ফেলতে পারবেন।">আপনি যেকোনো সময় সরাসরি আপনার প্রোফাইল পেজ থেকেই আপনার অ্যাকাউন্ট, রক্তদাতা প্রোফাইল ও Family Circle ডেটা স্থায়ীভাবে মুছে ফেলতে পারবেন।</span>
+                            <strong class="text-main lang" data-en="Account Deletion (In-App & Web):" data-bn="অ্যাকাউন্ট ডিলিট (অ্যাপ ও ওয়েব):">অ্যাকাউন্ট ডিলিট (অ্যাপ ও ওয়েব):</strong>
+                            <span class="lang" data-en="You can permanently delete your account, blood donor profile, Family Circle links, SOS alerts, and FCM token anytime from your Profile / App Settings. If you uninstalled the app, submit a deletion request via our Account Deletion page or email tanvirhosseain50@gmail.com." data-bn="আপনি যেকোনো সময় প্রোফাইল বা অ্যাপ সেটিংস থেকে আপনার অ্যাকাউন্ট, রক্তদাতা প্রোফাইল, Family Circle সংযোগ, SOS অ্যালার্ট ও FCM টোকেন স্থায়ীভাবে মুছে ফেলতে পারবেন। অ্যাপ আনইনস্টল করলে আমাদের অ্যাকাউন্ট ডিলিট পেজ অথবা tanvirhosseain50@gmail.com ইমেইলের মাধ্যমে অনুরোধ পাঠাতে পারবেন।">আপনি যেকোনো সময় প্রোফাইল বা অ্যাপ সেটিংস থেকে আপনার অ্যাকাউন্ট, রক্তদাতা প্রোফাইল, Family Circle সংযোগ, SOS অ্যালার্ট ও FCM টোকেন স্থায়ীভাবে মুছে ফেলতে পারবেন। অ্যাপ আনইনস্টল করলে আমাদের অ্যাকাউন্ট ডিলিট পেজ অথবা tanvirhosseain50@gmail.com ইমেইলের মাধ্যমে অনুরোধ পাঠাতে পারবেন।</span>
                         </p>
                     </div>
                     <div class="col-12 col-lg-4 d-flex flex-column gap-2 align-items-lg-end">
-                        <a href="{{ route('profile') }}" class="btn btn-danger rounded-pill px-4 py-2.5 fw-bold d-inline-flex align-items-center gap-2">
+                        <a href="{{ route('delete.account') }}" class="btn btn-danger rounded-pill px-4 py-2.5 fw-bold d-inline-flex align-items-center gap-2">
                             <i class="fa-solid fa-user-xmark"></i>
-                            <span class="lang" data-en="Delete Account in Profile" data-bn="প্রোফাইল থেকে ডিলিট করুন">প্রোফাইল থেকে ডিলিট করুন</span>
+                            <span class="lang" data-en="Account Deletion Page" data-bn="অ্যাকাউন্ট ডিলিট পেজ">অ্যাকাউন্ট ডিলিট পেজ</span>
                         </a>
                         <span class="small text-sub">Support: <a href="mailto:tanvirhosseain50@gmail.com" class="text-decoration-none text-sub">tanvirhosseain50@gmail.com</a> • SolveIT BD</span>
                     </div>

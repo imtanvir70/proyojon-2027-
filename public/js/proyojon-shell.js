@@ -5,9 +5,7 @@
             localStorage.setItem('app_lang', lang);
             document.documentElement.setAttribute('lang', lang);
         }
-        if (window.isHapticsEnabled && window.isHapticsEnabled()) {
-            if ('vibrate' in navigator) navigator.vibrate(25);
-        }
+        window.triggerHaptic('medium');
         window.updateSettingsUI();
     };
 
@@ -20,21 +18,26 @@
         }
         if (typeof window.syncSystemBars === 'function') {
             window.syncSystemBars(theme);
+        } else if (window.Android && typeof window.Android.setSystemBarTheme === 'function') {
+            try { window.Android.setSystemBarTheme(theme === 'dark'); } catch (e) {}
         }
-        if (window.isHapticsEnabled && window.isHapticsEnabled()) {
-            if ('vibrate' in navigator) navigator.vibrate(25);
-        }
+        window.triggerHaptic('medium');
         window.updateSettingsUI();
+    };
+
+    window.isEmergencySoundEnabled = function() {
+        return localStorage.getItem('app_sound_alert') !== 'false';
     };
 
     window.toggleAppSound = function(checked) {
         localStorage.setItem('app_sound_alert', checked ? 'true' : 'false');
+        window.triggerHaptic('light');
     };
 
     window.toggleAppHaptics = function(checked) {
         localStorage.setItem('app_haptics', checked ? 'true' : 'false');
-        if (checked && 'vibrate' in navigator) {
-            navigator.vibrate(40);
+        if (checked) {
+            window.triggerHaptic('medium');
         }
     };
 
@@ -48,6 +51,9 @@
         if (window.AndroidBridge && typeof window.AndroidBridge.triggerHaptic === 'function') {
             try { window.AndroidBridge.triggerHaptic(mode); return; } catch (e) {}
         }
+        if (window.Android && typeof window.Android.triggerHaptic === 'function') {
+            try { window.Android.triggerHaptic(mode); return; } catch (e) {}
+        }
         if (window.Android && typeof window.Android.performHaptic === 'function') {
             try { window.Android.performHaptic(mode); return; } catch (e) {}
         }
@@ -57,6 +63,46 @@
         if ('vibrate' in navigator) {
             try { navigator.vibrate(pattern); } catch (e) {}
         }
+    };
+
+    window.confirmDeleteAccountNavigation = function(event, targetUrl, isAuthenticated) {
+        if (event) event.preventDefault();
+        window.triggerHaptic('heavy');
+        var isBn = (localStorage.getItem('app_lang') || 'bn') === 'bn';
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (typeof window.hideAllBottomSheets === 'function') {
+            window.hideAllBottomSheets(true);
+        }
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                icon: 'warning',
+                title: isBn ? 'অ্যাকাউন্ট ডিলিট করবেন?' : 'Delete Account?',
+                text: isAuthenticated
+                    ? (isBn ? 'এটি আপনার অ্যাকাউন্ট, প্রোফাইল ও সকল ব্যক্তিগত তথ্য স্থায়ীভাবে মুছে ফেলার পেজে নিয়ে যাবে।' : 'This will take you to permanently delete your account and all personal data.')
+                    : (isBn ? 'অ্যাকাউন্ট ডিলিট করতে লগইন করতে হবে অথবা ওয়েব অনুরোধ পাঠাতে হবে। এগোতে চান?' : 'You will need to sign in or submit a verified deletion request. Continue?'),
+                showCancelButton: true,
+                confirmButtonText: isBn ? 'এগিয়ে যান' : 'Continue',
+                cancelButtonText: isBn ? 'বাতিল' : 'Cancel',
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: isDark ? '#334155' : '#64748b',
+                background: isDark ? '#151922' : '#ffffff',
+                color: isDark ? '#f1f5f9' : '#0f172a',
+                customClass: { popup: 'rounded-4 border-0 shadow-lg' }
+            }).then(function(result) {
+                if (result.isConfirmed) {
+                    if (window.Turbo && typeof window.Turbo.visit === 'function') {
+                        window.Turbo.visit(targetUrl);
+                    } else {
+                        window.location.href = targetUrl;
+                    }
+                }
+            });
+            return false;
+        }
+        if (window.confirm(isBn ? 'আপনি কি অ্যাকাউন্ট ডিলিট পেজে যেতে চান?' : 'Proceed to Account Deletion page?')) {
+            window.location.href = targetUrl;
+        }
+        return false;
     };
 
     window.showAppLocationToast = function(title, text, icon) {

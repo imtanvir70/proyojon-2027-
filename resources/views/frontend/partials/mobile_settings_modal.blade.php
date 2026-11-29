@@ -18,8 +18,8 @@
 
     <div class="offcanvas-body px-4 pt-1 pb-4 overflow-y-auto">
         <div class="android-settings-card mb-3 p-3 rounded-4">
-            <div class="d-flex align-items-center justify-content-between mb-2.5">
-                <div class="d-flex align-items-center gap-2.5">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center gap-3">
                     <div class="settings-row-icon bg-primary-subtle text-primary">
                         <i class="fa-solid fa-language"></i>
                     </div>
@@ -31,19 +31,21 @@
                 <span class="settings-pill-badge" id="activeLangBadge">বাংলা</span>
             </div>
 
-            <div class="android-pill-segmented p-1 rounded-3 d-flex gap-1">
-                <button type="button" class="btn flex-fill py-2 rounded-3 fw-bold settings-opt-btn border-0" id="btnLangBn" onclick="selectAppLang('bn')">
-                    🇧🇩 বাংলা
+            <div class="android-pill-segmented p-1 rounded-3 d-flex gap-2">
+                <button type="button" class="btn flex-fill py-2 rounded-3 fw-bold settings-opt-btn border-0 d-inline-flex align-items-center justify-content-center gap-2" id="btnLangBn" onclick="selectAppLang('bn')">
+                    <span>🇧🇩 বাংলা</span>
+                    <i class="fa-solid fa-circle-check settings-active-check"></i>
                 </button>
-                <button type="button" class="btn flex-fill py-2 rounded-3 fw-bold settings-opt-btn border-0" id="btnLangEn" onclick="selectAppLang('en')">
-                    🇺🇸 English
+                <button type="button" class="btn flex-fill py-2 rounded-3 fw-bold settings-opt-btn border-0 d-inline-flex align-items-center justify-content-center gap-2" id="btnLangEn" onclick="selectAppLang('en')">
+                    <span>🇺🇸 English</span>
+                    <i class="fa-solid fa-circle-check settings-active-check"></i>
                 </button>
             </div>
         </div>
 
         <div class="android-settings-card mb-3 p-3 rounded-4">
-            <div class="d-flex align-items-center justify-content-between mb-2.5">
-                <div class="d-flex align-items-center gap-2.5">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center gap-3">
                     <div class="settings-row-icon bg-warning-subtle text-warning">
                         <i class="fa-solid fa-palette"></i>
                     </div>
@@ -55,19 +57,21 @@
                 <span class="settings-pill-badge" id="activeThemeBadge">লাইট</span>
             </div>
 
-            <div class="android-pill-segmented p-1 rounded-3 d-flex gap-1">
-                <button type="button" class="btn flex-fill py-2 rounded-3 fw-bold settings-opt-btn border-0" id="btnThemeLight" onclick="selectAppTheme('light')">
-                    <i class="fa-solid fa-sun text-warning me-1"></i> <span class="lang" data-en="Light" data-bn="লাইট">লাইট</span>
+            <div class="android-pill-segmented p-1 rounded-3 d-flex gap-2">
+                <button type="button" class="btn flex-fill py-2 rounded-3 fw-bold settings-opt-btn border-0 d-inline-flex align-items-center justify-content-center gap-2" id="btnThemeLight" onclick="selectAppTheme('light')">
+                    <i class="fa-solid fa-sun text-warning"></i> <span class="lang" data-en="Light" data-bn="লাইট">লাইট</span>
+                    <i class="fa-solid fa-circle-check settings-active-check"></i>
                 </button>
-                <button type="button" class="btn flex-fill py-2 rounded-3 fw-bold settings-opt-btn border-0" id="btnThemeDark" onclick="selectAppTheme('dark')">
-                    <i class="fa-solid fa-moon text-info me-1"></i> <span class="lang" data-en="Dark" data-bn="ডার্ক">ডার্ক</span>
+                <button type="button" class="btn flex-fill py-2 rounded-3 fw-bold settings-opt-btn border-0 d-inline-flex align-items-center justify-content-center gap-2" id="btnThemeDark" onclick="selectAppTheme('dark')">
+                    <i class="fa-solid fa-moon text-info"></i> <span class="lang" data-en="Dark" data-bn="ডার্ক">ডার্ক</span>
+                    <i class="fa-solid fa-circle-check settings-active-check"></i>
                 </button>
             </div>
         </div>
 
-        <div class="android-settings-card mb-3 px-3 py-1 rounded-4">
-            <div class="d-flex align-items-center justify-content-between py-2.5 settings-divider">
-                <div class="d-flex align-items-center gap-2.5">
+        <div class="android-settings-card mb-3 px-3 py-2 rounded-4">
+            <div class="d-flex align-items-center justify-content-between py-2.5 settings-divider" style="padding-top: 10px !important; padding-bottom: 12px !important;">
+                <div class="d-flex align-items-center gap-3">
                     <div class="settings-row-icon bg-danger-subtle text-danger">
                         <i class="fa-solid fa-bell"></i>
                     </div>
@@ -81,8 +85,8 @@
                 </div>
             </div>
 
-            <div class="d-flex align-items-center justify-content-between py-2.5">
-                <div class="d-flex align-items-center gap-2.5">
+            <div class="d-flex align-items-center justify-content-between py-2.5" style="padding-top: 12px !important; padding-bottom: 10px !important;">
+                <div class="d-flex align-items-center gap-3">
                     <div class="settings-row-icon bg-success-subtle text-success">
                         <i class="fa-solid fa-mobile-screen-button"></i>
                     </div>
@@ -97,9 +101,9 @@
             </div>
         </div>
 
-        <div class="android-settings-card mb-3 px-3 py-1 rounded-4">
+        <div class="android-settings-card mb-3 px-3 py-2 rounded-4">
             <a href="{{ route('privacy.policy') }}" class="settings-nav-row settings-divider text-decoration-none">
-                <div class="d-flex align-items-center gap-2.5">
+                <div class="d-flex align-items-center gap-3">
                     <div class="settings-row-icon bg-info-subtle text-info">
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
@@ -111,8 +115,8 @@
                 <i class="fa-solid fa-chevron-right settings-chevron"></i>
             </a>
 
-            <a href="{{ route('terms') }}" class="settings-nav-row settings-divider text-decoration-none">
-                <div class="d-flex align-items-center gap-2.5">
+            <a href="{{ route('terms') }}" class="settings-nav-row text-decoration-none">
+                <div class="d-flex align-items-center gap-3">
                     <div class="settings-row-icon bg-secondary-subtle text-secondary">
                         <i class="fa-solid fa-file-contract"></i>
                     </div>
@@ -123,23 +127,23 @@
                 </div>
                 <i class="fa-solid fa-chevron-right settings-chevron"></i>
             </a>
-
-            <a href="{{ route('delete.account') }}" class="settings-nav-row text-decoration-none">
-                <div class="d-flex align-items-center gap-2.5">
-                    <div class="settings-row-icon bg-danger-subtle text-danger">
-                        <i class="fa-solid fa-user-xmark"></i>
-                    </div>
-                    <div>
-                        <div class="fw-bold small text-danger lang" data-en="Delete Account" data-bn="অ্যাকাউন্ট ডিলিট">অ্যাকাউন্ট ডিলিট</div>
-                        <div class="settings-desc lang" data-en="Permanently remove your data" data-bn="স্থায়ীভাবে অ্যাকাউন্ট ও ডেটা মুছুন">স্থায়ীভাবে অ্যাকাউন্ট ও ডেটা মুছুন</div>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-right settings-chevron"></i>
-            </a>
         </div>
 
+        <a href="{{ route('delete.account') }}" id="settingsDeleteAccountRow" onclick="return confirmDeleteAccountNavigation(event, '{{ route('delete.account') }}', {{ (auth()->check() || session()->has('user_id')) ? 'true' : 'false' }});" class="android-settings-card settings-destructive-card mb-3 p-3 rounded-4 d-flex align-items-center justify-content-between text-decoration-none">
+            <div class="d-flex align-items-center gap-3">
+                <div class="settings-row-icon bg-danger-subtle text-danger">
+                    <i class="fa-solid fa-user-xmark"></i>
+                </div>
+                <div>
+                    <div class="fw-bold small text-danger lang" data-en="Delete Account" data-bn="অ্যাকাউন্ট ডিলিট">অ্যাকাউন্ট ডিলিট</div>
+                    <div class="settings-desc lang" data-en="Permanently remove your data" data-bn="স্থায়ীভাবে অ্যাকাউন্ট ও ডেটা মুছুন">স্থায়ীভাবে অ্যাকাউন্ট ও ডেটা মুছুন</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-danger" style="font-size: 0.78rem;"></i>
+        </a>
+
         <div class="android-settings-card mb-3 p-3 rounded-4 d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center gap-2.5">
+            <div class="d-flex align-items-center gap-3">
                 <div class="settings-row-icon bg-danger-subtle text-danger">
                     <i class="fa-solid fa-heart-pulse"></i>
                 </div>
@@ -148,7 +152,7 @@
                     <div class="settings-desc">SolveIT BD • Emergency Network</div>
                 </div>
             </div>
-            <span class="settings-version-pill">v2.4.0</span>
+            <span class="settings-version-pill">v{{ config('app.version', '7.4') }}</span>
         </div>
 
         <button type="button" class="btn settings-done-btn w-100 rounded-pill py-2.5 fw-bold d-flex align-items-center justify-content-center gap-2" data-bs-dismiss="offcanvas">
@@ -228,15 +232,30 @@
         background: #f1f5f9;
     }
     #mobileSettingsModal .settings-opt-btn {
-        background: transparent;
-        color: #64748b;
+        background: rgba(15, 23, 42, 0.04);
+        color: #475569;
         font-size: 0.84rem;
         transition: all 0.2s ease;
+    }
+    #mobileSettingsModal .settings-active-check {
+        display: none;
+        font-size: 0.78rem;
     }
     #mobileSettingsModal .settings-opt-btn.active {
         background: #dc2626 !important;
         color: #ffffff !important;
         box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+    #mobileSettingsModal .settings-opt-btn.active .settings-active-check {
+        display: inline-block;
+    }
+    #mobileSettingsModal .settings-opt-btn.active i.text-warning,
+    #mobileSettingsModal .settings-opt-btn.active i.text-info {
+        color: #ffffff !important;
+    }
+    #mobileSettingsModal .settings-destructive-card {
+        background: #fff5f5 !important;
+        border: 1px solid rgba(220, 38, 38, 0.2) !important;
     }
     #mobileSettingsModal .settings-divider {
         border-bottom: 1px solid rgba(15, 23, 42, 0.06);
@@ -305,6 +324,14 @@
     }
     [data-theme="dark"] #mobileSettingsModal .android-pill-segmented {
         background: #0b0e14 !important;
+    }
+    [data-theme="dark"] #mobileSettingsModal .settings-opt-btn {
+        background: rgba(255, 255, 255, 0.04);
+        color: #94a3b8;
+    }
+    [data-theme="dark"] #mobileSettingsModal .settings-destructive-card {
+        background: rgba(220, 38, 38, 0.1) !important;
+        border-color: rgba(248, 113, 113, 0.24) !important;
     }
     [data-theme="dark"] #mobileSettingsModal .settings-divider {
         border-bottom-color: rgba(255, 255, 255, 0.07) !important;
