@@ -230,8 +230,8 @@
                 },
                 {
                     enableHighAccuracy: false,
-                    timeout: 2400,
-                    maximumAge: shouldForce ? 0 : TTL_MS
+                    timeout: 10000,
+                    maximumAge: shouldForce ? 0 : 300000
                 }
             );
         });
@@ -281,7 +281,7 @@
                     document.dispatchEvent(new CustomEvent('proyojon:gps-updated', { detail: updated }));
                 },
                 function() {},
-                { enableHighAccuracy: false, timeout: 2500, maximumAge: 60000 }
+                { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
             );
         }
 

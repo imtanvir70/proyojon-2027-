@@ -166,7 +166,9 @@
 
     window.detectMissingGps = function() {
         if (!navigator.geolocation) {
-            alert('আপনার ব্রাউজার জিপিএস সমর্থন করে না।');
+            if (window.showAppLocationToast) {
+                window.showAppLocationToast('লোকেশন সেবা নেই', 'আপনার ডিভাইসে লোকেশন সনাক্তকরণ সমর্থিত নয়।', 'warning');
+            }
             return;
         }
         navigator.geolocation.getCurrentPosition(
@@ -176,8 +178,26 @@
                 if (latEl) latEl.value = pos.coords.latitude.toFixed(6);
                 if (lngEl) lngEl.value = pos.coords.longitude.toFixed(6);
             },
-            (err) => {
-                alert('লোকেশন সনাক্ত করা যায়নি। অনুগ্রহ করে পারমিশন চেক করুন।');
+            () => {
+                try {
+                    const raw = localStorage.getItem('proyojon_user_location') || localStorage.getItem('user_coords');
+                    const cached = raw ? JSON.parse(raw) : null;
+                    if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
+                        const latEl = document.getElementById('missingLat');
+                        const lngEl = document.getElementById('missingLng');
+                        if (latEl) latEl.value = Number(cached.lat).toFixed(6);
+                        if (lngEl) lngEl.value = Number(cached.lng).toFixed(6);
+                        return;
+                    }
+                } catch (e) {}
+                if (window.showAppLocationToast) {
+                    window.showAppLocationToast('লোকেশন পাওয়া যায়নি', 'অনুগ্রহ করে অ্যাপ সেটিংসে লোকেশন পারমিশন চেক করুন।', 'warning');
+                }
+            },
+            {
+                enableHighAccuracy: false,
+                timeout: 10000,
+                maximumAge: 300000
             }
         );
     };

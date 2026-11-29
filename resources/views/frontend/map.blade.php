@@ -456,10 +456,8 @@
 
         window.centerLiveMapOnUser = function() {
             const mapInst = window.__liveMapInst;
-            if (!navigator.geolocation || !mapInst) return;
-            navigator.geolocation.getCurrentPosition((pos) => {
-                const lat = pos.coords.latitude;
-                const lng = pos.coords.longitude;
+            if (!mapInst) return;
+            const applyPin = (lat, lng) => {
                 if (window.__liveMapUserMarker) mapInst.removeLayer(window.__liveMapUserMarker);
                 const uIcon = L.divIcon({
                     className: 'custom-live-pin',
@@ -469,7 +467,25 @@
                 });
                 window.__liveMapUserMarker = L.marker([lat, lng], { icon: uIcon }).addTo(mapInst);
                 mapInst.setView([lat, lng], 14);
-            });
+            };
+            if (!navigator.geolocation) return;
+            navigator.geolocation.getCurrentPosition(
+                (pos) => applyPin(pos.coords.latitude, pos.coords.longitude),
+                () => {
+                    try {
+                        const raw = localStorage.getItem('proyojon_user_location') || localStorage.getItem('user_coords');
+                        const cached = raw ? JSON.parse(raw) : null;
+                        if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
+                            applyPin(cached.lat, cached.lng);
+                        }
+                    } catch (e) {}
+                },
+                {
+                    enableHighAccuracy: false,
+                    timeout: 10000,
+                    maximumAge: 300000
+                }
+            );
         };
 
         window.__destroyLiveMap = function() {

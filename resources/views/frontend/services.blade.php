@@ -2153,6 +2153,19 @@
         navigator.geolocation.getCurrentPosition(function(pos) {
             document.getElementById('addServiceLat').value = pos.coords.latitude.toFixed(6);
             document.getElementById('addServiceLng').value = pos.coords.longitude.toFixed(6);
+        }, function() {
+            try {
+                const raw = localStorage.getItem('proyojon_user_location') || localStorage.getItem('user_coords');
+                const cached = raw ? JSON.parse(raw) : null;
+                if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
+                    document.getElementById('addServiceLat').value = Number(cached.lat).toFixed(6);
+                    document.getElementById('addServiceLng').value = Number(cached.lng).toFixed(6);
+                }
+            } catch (e) {}
+        }, {
+            enableHighAccuracy: false,
+            timeout: 10000,
+            maximumAge: 300000
         });
     };
 
@@ -2387,13 +2400,22 @@
                         sessionStorage.setItem('user_coords', JSON.stringify(window.currentUserCoords));
                     } catch(e) {}
                     drawRouteFromCurrentLocation(true);
-                }, function(err) {
+                }, function() {
+                    try {
+                        var raw = localStorage.getItem('proyojon_user_location') || localStorage.getItem('user_coords');
+                        var cached = raw ? JSON.parse(raw) : null;
+                        if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
+                            window.currentUserCoords = { lat: cached.lat, lng: cached.lng };
+                            drawRouteFromCurrentLocation(true);
+                            return;
+                        }
+                    } catch (e) {}
                     if (routeBadge) routeBadge.style.display = 'none';
                     if (toggleRouteText) toggleRouteText.textContent = isBn ? 'রুট দেখুন' : 'Show Route';
                 }, {
                     enableHighAccuracy: false,
-                    timeout: 8000,
-                    maximumAge: 60000
+                    timeout: 10000,
+                    maximumAge: 300000
                 });
             } else {
                 if (routeBadge) routeBadge.style.display = 'none';
@@ -3289,19 +3311,41 @@
             isDistanceSorted = true;
 
             applyServiceFilters();
-        }, function(error) {
+        }, function() {
+            var progressTrackEl = document.getElementById('servicesProgressTrack');
+            var skeletonGridEl = document.getElementById('servicesSkeletonGrid');
+            var listEl = document.getElementById('serviceListContainer');
+            if (progressTrackEl) progressTrackEl.classList.remove('is-loading');
+            if (skeletonGridEl) skeletonGridEl.classList.add('d-none');
+            if (listEl && currentDirectoryView !== 'map') listEl.classList.remove('d-none');
+
+            try {
+                var raw = localStorage.getItem('proyojon_user_location') || localStorage.getItem('user_coords');
+                var cached = raw ? JSON.parse(raw) : null;
+                if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
+                    window.currentUserCoords = { lat: cached.lat, lng: cached.lng };
+                    isDistanceSorted = true;
+                    if (autoBtn) autoBtn.classList.add('active-gps');
+                    if (btnText) btnText.textContent = isBn ? 'কাছাকাছি সাজানো' : 'Nearest First';
+                    applyServiceFilters();
+                    return;
+                }
+            } catch (e) {}
+
             if (userTriggered) {
-                Swal.fire({
-                    icon: 'warning',
-                    text: isBn ? 'লোকেশন অ্যাক্সেস পাওয়া যায়নি। অনুগ্রহ করে অ্যাপ সেটিংসে লোকেশন পারমিশন দিন।' : 'Location permission denied. Please allow location access in settings.',
-                    confirmButtonColor: '#ef4444'
-                });
+                if (window.showAppLocationToast) {
+                    window.showAppLocationToast(
+                        isBn ? 'লোকেশন পাওয়া যায়নি' : 'Location Not Found',
+                        isBn ? 'লোকেশন অ্যাক্সেস পাওয়া যায়নি। অনুগ্রহ করে অ্যাপ সেটিংসে লোকেশন পারমিশন দিন।' : 'Location permission denied. Please allow location access in app settings.',
+                        'warning'
+                    );
+                }
             }
             if (btnText) btnText.textContent = isBn ? 'আমার এলাকা (নিকটস্থ)' : 'Auto Detect (Nearest)';
         }, {
             enableHighAccuracy: false,
-            timeout: 20000,
-            maximumAge: 60000
+            timeout: 10000,
+            maximumAge: 300000
         });
     }
 

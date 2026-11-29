@@ -286,6 +286,21 @@
                                 bloodMarker.setLatLng([lat, lng]);
                                 document.getElementById('reqLat').value = lat;
                                 document.getElementById('reqLng').value = lng;
+                            }, function() {
+                                try {
+                                    const raw = localStorage.getItem('proyojon_user_location') || localStorage.getItem('user_coords');
+                                    const cached = raw ? JSON.parse(raw) : null;
+                                    if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
+                                        bloodMap.setView([cached.lat, cached.lng], 14);
+                                        bloodMarker.setLatLng([cached.lat, cached.lng]);
+                                        document.getElementById('reqLat').value = cached.lat;
+                                        document.getElementById('reqLng').value = cached.lng;
+                                    }
+                                } catch (e) {}
+                            }, {
+                                enableHighAccuracy: false,
+                                timeout: 10000,
+                                maximumAge: 300000
                             });
                         }
                     } else {
@@ -323,12 +338,29 @@
                             icon.classList.remove('fa-spinner', 'fa-spin');
                             icon.classList.add('fa-location-crosshairs');
                         }
+                        try {
+                            const raw = localStorage.getItem('proyojon_user_location') || localStorage.getItem('user_coords');
+                            const cached = raw ? JSON.parse(raw) : null;
+                            if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
+                                if (bloodMap && bloodMarker) {
+                                    bloodMap.setView([cached.lat, cached.lng], 14);
+                                    bloodMarker.setLatLng([cached.lat, cached.lng]);
+                                }
+                                document.getElementById('reqLat').value = cached.lat;
+                                document.getElementById('reqLng').value = cached.lng;
+                                return;
+                            }
+                        } catch (e) {}
                         Swal.fire({
                             icon: 'error',
                             title: isBn ? 'লোকেশন পাওয়া যায়নি!' : 'Location Error!',
-                            text: isBn ? 'আপনার ডিভাইসের লোকেশন পারমিশন অন করুন।' : 'Please enable location permissions.',
+                            text: isBn ? 'অনুগ্রহ করে অ্যাপ সেটিংসে লোকেশন পারমিশন অন করুন।' : 'Please enable location permissions in app settings.',
                             confirmButtonColor: '#ef4444'
                         });
+                    }, {
+                        enableHighAccuracy: false,
+                        timeout: 10000,
+                        maximumAge: 300000
                     });
                 }
             });
