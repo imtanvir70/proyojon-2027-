@@ -2163,9 +2163,9 @@
                 }
             } catch (e) {}
         }, {
-            enableHighAccuracy: false,
+            enableHighAccuracy: true,
             timeout: 10000,
-            maximumAge: 300000
+            maximumAge: 0
         });
     };
 
@@ -2413,9 +2413,9 @@
                     if (routeBadge) routeBadge.style.display = 'none';
                     if (toggleRouteText) toggleRouteText.textContent = isBn ? 'রুট দেখুন' : 'Show Route';
                 }, {
-                    enableHighAccuracy: false,
+                    enableHighAccuracy: true,
                     timeout: 10000,
-                    maximumAge: 300000
+                    maximumAge: 0
                 });
             } else {
                 if (routeBadge) routeBadge.style.display = 'none';
@@ -2548,10 +2548,14 @@
     }
 
     function calculateDistance(lat1, lon1, lat2, lon2) {
-        var R = 6371; 
-        var dLat = (lat2 - lat1) * Math.PI / 180;
-        var dLon = (lon2 - lon1) * Math.PI / 180;
-        var a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
+        var aLat = Number(lat1), aLon = Number(lon1), bLat = Number(lat2), bLon = Number(lon2);
+        if (!isFinite(aLat) || !isFinite(aLon) || !isFinite(bLat) || !isFinite(bLon)) return null;
+        if (aLat < -90 || aLat > 90 || bLat < -90 || bLat > 90 || aLon < -180 || aLon > 180 || bLon < -180 || bLon > 180) return null;
+        if ((aLat === 0 && aLon === 0) || (bLat === 0 && bLon === 0)) return null;
+        var R = 6371;
+        var dLat = (bLat - aLat) * Math.PI / 180;
+        var dLon = (bLon - aLon) * Math.PI / 180;
+        var a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(aLat * Math.PI / 180) * Math.cos(bLat * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
         var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
         var straightDist = R * c;
         return straightDist * 1.35;
@@ -3343,9 +3347,9 @@
             }
             if (btnText) btnText.textContent = isBn ? 'আমার এলাকা (নিকটস্থ)' : 'Auto Detect (Nearest)';
         }, {
-            enableHighAccuracy: false,
+            enableHighAccuracy: true,
             timeout: 10000,
-            maximumAge: 300000
+            maximumAge: 0
         });
     }
 
@@ -3354,12 +3358,13 @@
         var cards = Array.from(document.querySelectorAll('.service-card-item'));
         var withLocation = [];
         var withoutLocation = [];
+        var userValid = window.isValidGeoCoords ? window.isValidGeoCoords(userLat, userLng) : (isFinite(userLat) && isFinite(userLng) && Math.abs(userLat) <= 90 && Math.abs(userLng) <= 180 && !(userLat === 0 && userLng === 0));
 
         cards.forEach(function(card) {
             var cLat = parseFloat(card.getAttribute('data-lat'));
             var cLng = parseFloat(card.getAttribute('data-lng'));
-            if (cLat && cLng && !isNaN(cLat) && !isNaN(cLng)) {
-                var dist = calculateDistance(userLat, userLng, cLat, cLng);
+            var dist = userValid ? calculateDistance(userLat, userLng, cLat, cLng) : null;
+            if (dist !== null && isFinite(dist) && dist >= 0 && dist <= 1000) {
                 card.dataset.distance = dist;
                 var distText = isBn ? (dist.toFixed(1) + ' km দূরে') : (dist.toFixed(1) + ' km away');
                 var distBadge = card.querySelector('.distance-badge');
@@ -3369,6 +3374,8 @@
                 }
                 withLocation.push(card);
             } else {
+                var hiddenBadge = card.querySelector('.distance-badge');
+                if (hiddenBadge) hiddenBadge.style.display = 'none';
                 withoutLocation.push(card);
             }
         });

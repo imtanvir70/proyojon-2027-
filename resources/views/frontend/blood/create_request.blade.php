@@ -298,9 +298,9 @@
                                     }
                                 } catch (e) {}
                             }, {
-                                enableHighAccuracy: false,
+                                enableHighAccuracy: true,
                                 timeout: 10000,
-                                maximumAge: 300000
+                                maximumAge: 0
                             });
                         }
                     } else {
@@ -358,9 +358,9 @@
                             confirmButtonColor: '#ef4444'
                         });
                     }, {
-                        enableHighAccuracy: false,
+                        enableHighAccuracy: true,
                         timeout: 10000,
-                        maximumAge: 300000
+                        maximumAge: 0
                     });
                 }
             });

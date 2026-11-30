@@ -1,9 +1,10 @@
-const STATIC_CACHE = 'proyojon-static-v1';
-const PAGE_CACHE = 'proyojon-pages-v1';
+const STATIC_CACHE = 'proyojon-static-v2';
+const PAGE_CACHE = 'proyojon-pages-v2';
 
 const PRECACHE_URLS = [
     '/offline.html',
     '/manifest.json',
+    '/icons/proyojon-web-logo.png',
     '/icons/icon-192.png',
     '/icons/icon-512.png',
     '/js/turbo-bridge.js'

@@ -4,8 +4,8 @@
         <div class="row g-4 g-xl-5 align-items-start">
             
             <div class="col-lg-4 col-md-6 col-12">
-                <div class="d-flex align-items-center gap-2 mb-3">
-                    <span class="desktop-brand-badge"><i class="fa-solid fa-heart-pulse"></i></span>
+                <div class="d-flex align-items-center gap-1 mb-3">
+                    <img src="{{ asset('icons/proyojon-web-logo.png') }}?v={{ @filemtime(public_path('icons/proyojon-web-logo.png')) }}" alt="Proyojon" class="desktop-brand-badge">
                     <span class="desktop-brand-title lang" data-en="Proyojon" data-bn="প্রয়োজন">প্রয়োজন</span>
                 </div>
                 <p class="text-sub small pe-lg-4 mb-3 lang" style="line-height: 1.65;" data-en="Proyojon is an open emergency response and citizen support network in Bangladesh. Instantly find nearest police stations, ambulances, fire brigades, hospitals, and voluntary blood donors in your area." data-bn="প্রয়োজন একটি উন্মুক্ত জরুরি সেবা ও নাগরিক সহায়তা প্ল্যাটফর্ম। আপনার এলাকায় নিকটস্থ পুলিশ থানা, অ্যাম্বুলেন্স, ফায়ার সার্ভিস, হাসপাতাল ও রক্তদাতাদের তথ্য পান নিমিষেই।">

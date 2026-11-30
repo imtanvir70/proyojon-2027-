@@ -8,15 +8,19 @@
     };
 
     window.calculateDistanceJs = function(lat1, lon1, lat2, lon2) {
-        if (!lat1 || !lon1 || !lat2 || !lon2) return 9999;
-        const R = 6371; // km
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
+        var aLat = Number(lat1), aLon = Number(lon1), bLat = Number(lat2), bLon = Number(lon2);
+        if (!isFinite(aLat) || !isFinite(aLon) || !isFinite(bLat) || !isFinite(bLon)) return 9999;
+        if (aLat < -90 || aLat > 90 || bLat < -90 || bLat > 90 || aLon < -180 || aLon > 180 || bLon < -180 || bLon > 180) return 9999;
+        if ((aLat === 0 && aLon === 0) || (bLat === 0 && bLon === 0)) return 9999;
+        const R = 6371;
+        const dLat = (bLat - aLat) * Math.PI / 180;
+        const dLon = (bLon - aLon) * Math.PI / 180;
         const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.cos(aLat * Math.PI / 180) * Math.cos(bLat * Math.PI / 180) *
                   Math.sin(dLon/2) * Math.sin(dLon/2);
         const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-        return parseFloat((R * c).toFixed(1));
+        const dist = parseFloat((R * c).toFixed(1));
+        return dist > 1000 ? 9999 : dist;
     };
 
     window.locationTranslations = {
@@ -356,8 +360,14 @@
             addrEl.title = item.address || defAddr;
         });
         distEls.forEach(distEl => {
-            distEl.dataset.distance = item.distance_calc;
-            distEl.innerHTML = `<i class="fa-solid fa-route"></i> ${item.distance_calc} ${isBn ? 'কিমি' : 'km'}`;
+            var dVal = Number(item.distance_calc);
+            if (!isFinite(dVal) || isNaN(dVal) || dVal < 0 || dVal > 1000) {
+                distEl.style.display = 'none';
+                return;
+            }
+            distEl.style.display = 'inline-flex';
+            distEl.dataset.distance = dVal;
+            distEl.innerHTML = `<i class="fa-solid fa-route"></i> ${dVal} ${isBn ? 'কিমি' : 'km'}`;
         });
         phoneEls.forEach(phoneEl => {
             phoneEl.href = `tel:${item.phone}`;

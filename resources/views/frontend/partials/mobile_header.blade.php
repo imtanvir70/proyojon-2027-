@@ -1,7 +1,7 @@
 <header id="topHeader" class="mobile-app-header d-lg-none">
     <div class="mobile-header-inner d-flex align-items-center justify-content-between w-100 h-100">
-        <a href="{{ url('/') }}" class="text-decoration-none d-flex align-items-center gap-2">
-            <span class="mobile-brand-badge"><i class="fa-solid fa-heart-pulse"></i></span>
+        <a href="{{ url('/') }}" class="text-decoration-none d-flex align-items-center gap-1">
+            <img src="{{ asset('icons/proyojon-web-logo.png') }}?v={{ @filemtime(public_path('icons/proyojon-web-logo.png')) }}" alt="Proyojon" class="mobile-brand-badge">
             <span class="brand-title-bn lang" data-en="Proyojon" data-bn="প্রয়োজন">প্রয়োজন</span>
         </a>
 

@@ -144,9 +144,7 @@
 
         <div class="android-settings-card mb-3 p-3 rounded-4 d-flex align-items-center justify-content-between">
             <div class="d-flex align-items-center gap-3">
-                <div class="settings-row-icon bg-danger-subtle text-danger">
-                    <i class="fa-solid fa-heart-pulse"></i>
-                </div>
+                <img src="{{ asset('icons/proyojon-web-logo.png') }}?v={{ @filemtime(public_path('icons/proyojon-web-logo.png')) }}" alt="Proyojon" style="width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex-shrink: 0;">
                 <div>
                     <div class="fw-bold small settings-title lang" data-en="Proyojon Platform" data-bn="প্রয়োজন প্ল্যাটফর্ম (Proyojon)">প্রয়োজন প্ল্যাটফর্ম (Proyojon)</div>
                     <div class="settings-desc">SolveIT BD • Emergency Network</div>

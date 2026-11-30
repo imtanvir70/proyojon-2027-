@@ -152,6 +152,10 @@ class HomeController extends Controller
     {
         $userLat = (float) $request->query('lat', 23.8103);
         $userLng = (float) $request->query('lng', 90.4125);
+        if ($userLat < -90 || $userLat > 90 || $userLng < -180 || $userLng > 180 || ($userLat == 0.0 && $userLng == 0.0)) {
+            $userLat = 23.8103;
+            $userLng = 90.4125;
+        }
         $cacheKey = 'home:nearby:v1:' . round($userLat, 3) . ':' . round($userLng, 3);
 
         $nearestByType = Cache::remember($cacheKey, now()->addMinutes(5), function () use ($userLat, $userLng) {

@@ -503,9 +503,7 @@
                         
                         
                         <div class="d-lg-none text-center mb-3">
-                            <div class="mobile-brand-icon">
-                                <i class="fa-solid fa-heart-pulse"></i>
-                            </div>
+                            <img src="{{ asset('icons/proyojon-web-logo.png') }}?v={{ @filemtime(public_path('icons/proyojon-web-logo.png')) }}" alt="Proyojon" class="mx-auto mb-2 d-block shadow-sm" style="width: 56px; height: 56px; border-radius: 16px; object-fit: cover;">
                             <h4 class="fw-bold mb-1 lang" data-en="Welcome to Proyojon" data-bn="প্রয়োজনে স্বাগতম">প্রয়োজনে স্বাগতম</h4>
                             <p class="text-sub small mb-3 lang" data-en="Login to access emergency tools & save lives." data-bn="জরুরি সেবা ও ডোনার নেটওয়ার্কে যুক্ত হতে প্রবেশ করুন।">জরুরি সেবা ও ডোনার নেটওয়ার্কে যুক্ত হতে প্রবেশ করুন।</p>
                         </div>

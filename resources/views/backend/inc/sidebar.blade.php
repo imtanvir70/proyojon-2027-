@@ -1,7 +1,7 @@
 <aside class="sidebar" id="sidebar">
 
     <div class="sidebar-brand">
-        <div class="brand-badge me-2 text-white bg-primary shadow-sm">P</div>
+        <img src="{{ asset('icons/proyojon-web-logo.png') }}?v={{ @filemtime(public_path('icons/proyojon-web-logo.png')) }}" alt="Proyojon" class="me-2 shadow-sm" style="width: 32px; height: 32px; border-radius: 9px; object-fit: cover;">
         <a href="{{ route('dashboard') }}" class="brand-text fw-bold text-decoration-none">Proyojon</a>
     </div>
 

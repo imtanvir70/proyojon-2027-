@@ -1,6 +1,6 @@
 @extends('frontend.master')
 @section('title', 'Privacy Policy (গোপনীয়তা নীতি) | Proyojon')
-@section('meta_description', 'Privacy Policy & Data Safety for Proyojon (প্রয়োজন - বিপদের বন্ধু) Web & Android App: authentication, on-demand approximate location, blood donor privacy, FCM notifications, and data deletion.')
+@section('meta_description', 'Privacy Policy & Data Safety for Proyojon (প্রয়োজন - বিপদের বন্ধু) Web & Android App: authentication, on-demand precise & approximate location, blood donor privacy, FCM notifications, and data deletion.')
 
 @section('css')
 <style>
@@ -133,15 +133,15 @@
         </h1>
         <p class="text-sub mb-3" style="max-width: 820px; line-height: 1.68;">
             <span class="lang"
-                  data-en="Last Updated: November 29, 2026 • Effective for Proyojon Web (proyojon.solveitbd.com) and the Proyojon Android App (proyojon.solveitbd.com), developed and operated by SolveIT BD."
-                  data-bn="সর্বশেষ হালনাগাদ: ২৯ নভেম্বর ২০২৬ • প্রয়োজন ওয়েব প্ল্যাটফর্ম (proyojon.solveitbd.com) এবং Android অ্যাপ (proyojon.solveitbd.com)-এর জন্য প্রযোজ্য (পরিচালনায়: SolveIT BD)।">
-                সর্বশেষ হালনাগাদ: ২৯ নভেম্বর ২০২৬ • প্রয়োজন ওয়েব প্ল্যাটফর্ম (proyojon.solveitbd.com) এবং Android অ্যাপ (proyojon.solveitbd.com)-এর জন্য প্রযোজ্য (পরিচালনায়: SolveIT BD)।
+                  data-en="Last Updated: November 30, 2026 • Effective for Proyojon Web (proyojon.solveitbd.com) and the Proyojon Android App (proyojon.solveitbd.com), developed and operated by SolveIT BD."
+                  data-bn="সর্বশেষ হালনাগাদ: ৩০ নভেম্বর ২০২৬ • প্রয়োজন ওয়েব প্ল্যাটফর্ম (proyojon.solveitbd.com) এবং Android অ্যাপ (proyojon.solveitbd.com)-এর জন্য প্রযোজ্য (পরিচালনায়: SolveIT BD)।">
+                সর্বশেষ হালনাগাদ: ৩০ নভেম্বর ২০২৬ • প্রয়োজন ওয়েব প্ল্যাটফর্ম (proyojon.solveitbd.com) এবং Android অ্যাপ (proyojon.solveitbd.com)-এর জন্য প্রযোজ্য (পরিচালনায়: SolveIT BD)।
             </span>
         </p>
 
         <div class="d-flex flex-wrap gap-2">
             <span class="policy-trust-pill"><i class="fa-solid fa-ban text-danger"></i><span class="lang" data-en="Zero Data Selling" data-bn="তথ্য বিক্রি নিষিদ্ধ">তথ্য বিক্রি নিষিদ্ধ</span></span>
-            <span class="policy-trust-pill"><i class="fa-solid fa-location-dot text-primary"></i><span class="lang" data-en="On-Demand Approximate Location" data-bn="শুধু প্রয়োজনে আনুমানিক লোকেশন">শুধু প্রয়োজনে আনুমানিক লোকেশন</span></span>
+            <span class="policy-trust-pill"><i class="fa-solid fa-location-dot text-primary"></i><span class="lang" data-en="Precise & Approximate Location (On-Demand)" data-bn="নিখুঁত ও আনুমানিক লোকেশন (শুধুমাত্র প্রয়োজনে)">নিখুঁত ও আনুমানিক লোকেশন (শুধুমাত্র প্রয়োজনে)</span></span>
             <span class="policy-trust-pill"><i class="fa-solid fa-lock text-success"></i><span class="lang" data-en="Encrypted HTTPS & Auth" data-bn="HTTPS ও এনক্রিপ্টেড সুরক্ষা">HTTPS ও এনক্রিপ্টেড সুরক্ষা</span></span>
             <span class="policy-trust-pill"><i class="fa-solid fa-trash-can text-warning"></i><span class="lang" data-en="Easy Account Deletion" data-bn="সহজ অ্যাকাউন্ট ডিলিট সুবিধা">সহজ অ্যাকাউন্ট ডিলিট সুবিধা</span></span>
         </div>
@@ -192,8 +192,8 @@
                 </div>
                 <ul class="text-sub small policy-list ps-3 mb-0">
                     <li>
-                        <strong class="text-main lang" data-en="Approximate Location:" data-bn="আনুমানিক লোকেশন:">আনুমানিক লোকেশন:</strong>
-                        <span class="lang" data-en="Accessed only when you request nearby emergency services, open the Live Map, or trigger Family SOS to show nearby hospitals, ambulances, police stations, or share your approximate emergency area with your Family Circle." data-bn="আপনি নিকটস্থ জরুরি সেবা খুঁজলে, লাইভ ম্যাপ খুললে বা Family SOS ট্রিগার করলেই কেবল নিকটস্থ হাসপাতাল, অ্যাম্বুলেন্স, থানা দেখাতে বা আপনার Family Circle-এর সাথে আনুমানিক জরুরি অবস্থান শেয়ার করতে ব্যবহৃত হয়।">আপনি নিকটস্থ জরুরি সেবা খুঁজলে, লাইভ ম্যাপ খুললে বা Family SOS ট্রিগার করলেই কেবল নিকটস্থ হাসপাতাল, অ্যাম্বুলেন্স, থানা দেখাতে বা আপনার Family Circle-এর সাথে আনুমানিক জরুরি অবস্থান শেয়ার করতে ব্যবহৃত হয়।</span>
+                        <strong class="text-main lang" data-en="Precise & Approximate Location:" data-bn="নিখুঁত ও আনুমানিক লোকেশন (Precise & Approximate Location):">নিখুঁত ও আনুমানিক লোকেশন (Precise & Approximate Location):</strong>
+                        <span class="lang" data-en="Accessed only while using the app when you search for nearby emergency services, open the Live Map and route directions, or trigger Family SOS to show nearby hospitals, ambulances, police stations, or share your emergency location with your Family Circle. You can disable or change this anytime in your device settings." data-bn="আপনি নিকটস্থ জরুরি সেবা খুঁজলে, লাইভ ম্যাপ ও রুট দিকনির্দেশনা দেখলে বা Family SOS ট্রিগার করলেই কেবল নিকটস্থ হাসপাতাল, অ্যাম্বুলেন্স, থানা দেখতে ও আপনার Family Circle-এর সাথে জরুরি অবস্থান শেয়ার করতে ব্যবহৃত হয়। ডিভাইস সেটিংস থেকে যেকোনো সময় এটি বন্ধ বা পরিবর্তন করা যায়।">আপনি নিকটস্থ জরুরি সেবা খুঁজলে, লাইভ ম্যাপ ও রুট দিকনির্দেশনা দেখলে বা Family SOS ট্রিগার করলেই কেবল নিকটস্থ হাসপাতাল, অ্যাম্বুলেন্স, থানা দেখতে ও আপনার Family Circle-এর সাথে জরুরি অবস্থান শেয়ার করতে ব্যবহৃত হয়। ডিভাইস সেটিংস থেকে যেকোনো সময় এটি বন্ধ বা পরিবর্তন করা যায়।</span>
                     </li>
                     <li>
                         <strong class="text-main lang" data-en="Media / File Upload:" data-bn="ছবি ও ফাইল আপলোড:">ছবি ও ফাইল আপলোড:</strong>
@@ -273,8 +273,8 @@
                                 <td class="lang" data-en="Optional & deletable" data-bn="ঐচ্ছিক ও মুছে ফেলা যায়">ঐচ্ছিক ও মুছে ফেলা যায়</td>
                             </tr>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="Approximate Location" data-bn="আনুমানিক লোকেশন">আনুমানিক লোকেশন</td>
-                                <td class="lang" data-en="Nearby services (ephemeral), Live Map & Family SOS alerts (zero background tracking)" data-bn="নিকটস্থ জরুরি সেবা, লাইভ ম্যাপ ও Family SOS (ব্যাকগ্রাউন্ড ট্র্যাকিং নয়)">নিকটস্থ জরুরি সেবা, লাইভ ম্যাপ ও Family SOS (ব্যাকগ্রাউন্ড ট্র্যাকিং নয়)</td>
+                                <td class="fw-semibold text-main lang" data-en="Precise & Approximate Location" data-bn="নিখুঁত ও আনুমানিক লোকেশন (Precise & Approximate)">নিখুঁত ও আনুমানিক লোকেশন (Precise & Approximate)</td>
+                                <td class="lang" data-en="Nearby emergency services, route directions & Family SOS (while using the app only, no background tracking)" data-bn="নিকটস্থ জরুরি সেবা, রুট দিকনির্দেশনা ও Family SOS (শুধুমাত্র অ্যাপ ব্যবহারকালে, ব্যাকগ্রাউন্ড ট্র্যাকিং নয়)">নিকটস্থ জরুরি সেবা, রুট দিকনির্দেশনা ও Family SOS (শুধুমাত্র অ্যাপ ব্যবহারকালে, ব্যাকগ্রাউন্ড ট্র্যাকিং নয়)</td>
                                 <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
                                 <td class="lang" data-en="Optional; prompt on action" data-bn="ঐচ্ছিক; শুধু প্রয়োজনে অনুমোদন">ঐচ্ছিক; শুধু প্রয়োজনে অনুমোদন</td>
                             </tr>

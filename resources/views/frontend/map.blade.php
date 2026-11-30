@@ -481,9 +481,9 @@
                     } catch (e) {}
                 },
                 {
-                    enableHighAccuracy: false,
+                    enableHighAccuracy: true,
                     timeout: 10000,
-                    maximumAge: 300000
+                    maximumAge: 0
                 }
             );
         };

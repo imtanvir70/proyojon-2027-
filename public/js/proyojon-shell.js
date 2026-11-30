@@ -130,6 +130,18 @@
         setTimeout(function() { if (toast.parentNode) toast.remove(); }, 4000);
     };
 
+    window.isValidGeoCoords = function(lat, lng, requireBangladesh) {
+        var nLat = Number(lat);
+        var nLng = Number(lng);
+        if (!isFinite(nLat) || !isFinite(nLng) || isNaN(nLat) || isNaN(nLng)) return false;
+        if (nLat < -90 || nLat > 90 || nLng < -180 || nLng > 180) return false;
+        if (nLat === 0 && nLng === 0) return false;
+        if (requireBangladesh) {
+            return nLat >= 20.0 && nLat <= 27.0 && nLng >= 88.0 && nLng <= 93.0;
+        }
+        return true;
+    };
+
     function calcMetersBetween(lat1, lng1, lat2, lng2) {
         var R = 6371000;
         var dLat = (lat2 - lat1) * Math.PI / 180;
@@ -214,6 +226,21 @@
                 function(pos) {
                     var nLat = pos.coords.latitude;
                     var nLng = pos.coords.longitude;
+                    if (!window.isValidGeoCoords(nLat, nLng)) {
+                        if (!settled) {
+                            settled = true;
+                            clearTimeout(timer);
+                            resolve(cached ? {
+                                lat: cached.lat,
+                                lng: cached.lng,
+                                division: cached.division || null,
+                                district: cached.district || null,
+                                fromCache: true,
+                                stale: true
+                            } : null);
+                        }
+                        return;
+                    }
                     var movedMeters = cached ? calcMetersBetween(cached.lat, cached.lng, nLat, nLng) : 999999;
 
                     if (cached && movedMeters <= 150 && !shouldForce) {
@@ -275,9 +302,9 @@
                     } : null);
                 },
                 {
-                    enableHighAccuracy: false,
+                    enableHighAccuracy: true,
                     timeout: 10000,
-                    maximumAge: shouldForce ? 0 : 300000
+                    maximumAge: 0
                 }
             );
         });
@@ -302,6 +329,7 @@
                     if (document.visibilityState !== 'visible') return;
                     var nLat = pos.coords.latitude;
                     var nLng = pos.coords.longitude;
+                    if (!window.isValidGeoCoords(nLat, nLng)) return;
                     var movedMeters = calcMetersBetween(cached.lat, cached.lng, nLat, nLng);
                     if (movedMeters <= 150) {
                         cached.timestamp = Date.now();
@@ -327,7 +355,7 @@
                     document.dispatchEvent(new CustomEvent('proyojon:gps-updated', { detail: updated }));
                 },
                 function() {},
-                { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
             );
         }
 

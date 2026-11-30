@@ -162,6 +162,10 @@ class ServiceController extends Controller
         $searchQuery = trim((string) $request->search);
         $userLat = is_numeric($request->lat) ? (float) $request->lat : null;
         $userLng = is_numeric($request->lng) ? (float) $request->lng : null;
+        if ($userLat !== null && $userLng !== null && ($userLat < -90 || $userLat > 90 || $userLng < -180 || $userLng > 180 || ($userLat == 0.0 && $userLng == 0.0))) {
+            $userLat = null;
+            $userLng = null;
+        }
 
         if ($request->boolean('detect_location') && $userLat !== null && $userLng !== null) {
             $locCacheKey = 'service:detect_loc:v1:' . round($userLat, 3) . ':' . round($userLng, 3);

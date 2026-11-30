@@ -1,9 +1,9 @@
 @php
     $seoPath = trim(request()->path(), '/');
     $seoCanonical = url()->current();
-    $seoDefaultImage = asset('icons/icon-512.png');
-    if (!file_exists(public_path('icons/icon-512.png'))) {
-        $seoDefaultImage = asset('icons/icon-192.png');
+    $seoDefaultImage = asset('icons/proyojon-web-logo.png');
+    if (!file_exists(public_path('icons/proyojon-web-logo.png'))) {
+        $seoDefaultImage = asset('icons/icon-512.png');
     }
 
     $seoMap = [

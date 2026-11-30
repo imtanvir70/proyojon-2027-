@@ -9,8 +9,8 @@
 <header class="desktop-navbar d-none d-lg-block">
     <div class="site-main-container h-100 d-flex align-items-center justify-content-between gap-3">
         
-        <a href="{{ url('/') }}" class="desktop-brand text-decoration-none d-flex align-items-center gap-2 flex-shrink-0" style="transform: translateY(-5px);">
-            <span class="desktop-brand-badge"><i class="fa-solid fa-heart-pulse"></i></span>
+        <a href="{{ url('/') }}" class="desktop-brand text-decoration-none d-flex align-items-center gap-1 flex-shrink-0" style="margin-top: -5px;">
+            <img src="{{ asset('icons/proyojon-web-logo.png') }}?v={{ @filemtime(public_path('icons/proyojon-web-logo.png')) }}" alt="Proyojon" class="desktop-brand-badge">
             <span class="desktop-brand-title lang" data-en="Proyojon" data-bn="প্রয়োজন">প্রয়োজন</span>
         </a>
 
