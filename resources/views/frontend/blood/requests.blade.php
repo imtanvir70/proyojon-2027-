@@ -500,6 +500,7 @@
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3" id="requestsDirectoryGrid">
         @forelse($requests as $req)
         <div class="col req-directory-item"
+             id="blood-req-{{ $req->id }}"
              data-group="{{ $req->blood_group }}"
              data-urgency="{{ $req->urgency ?? 'জরুরি' }}"
              data-hospital="{{ strtolower($req->hospital_name) }}"
@@ -679,6 +680,26 @@
             const hasFilters = activeGroup !== 'all' || activeUrgency !== 'all' || activeSearch !== '';
             if (resetBtn) resetBtn.style.display = hasFilters ? 'inline-flex' : 'none';
             if (floatingBtn) floatingBtn.classList.toggle('has-active-filters', hasFilters);
+        }
+
+        const highlightId = new URLSearchParams(window.location.search).get('highlight');
+        if (highlightId) {
+            const targetCard = document.getElementById('blood-req-' + highlightId);
+            if (targetCard) {
+                const innerCard = targetCard.querySelector('.common-blood-card');
+                setTimeout(function() {
+                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (innerCard) {
+                        innerCard.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease';
+                        innerCard.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.55)';
+                        innerCard.style.borderColor = '#dc2626';
+                        setTimeout(function() {
+                            innerCard.style.boxShadow = '';
+                            innerCard.style.borderColor = '';
+                        }, 4500);
+                    }
+                }, 250);
+            }
         }
 
         window.resetReqFilters = function() {

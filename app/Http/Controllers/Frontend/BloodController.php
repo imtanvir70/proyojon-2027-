@@ -6,8 +6,13 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
+use Kreait\Laravel\Firebase\Facades\Firebase;
+use Kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Messaging\Notification;
+use Kreait\Firebase\Messaging\AndroidConfig;
 
 class BloodController extends Controller
 {
@@ -195,12 +200,18 @@ class BloodController extends Controller
             'phone' => 'required|string|max:30',
         ]);
 
-        DB::table('blood_requests')->insert([
+        $bloodGroup = trim((string) $request->blood_group);
+        $bagsNeeded = (int) ($request->bags_needed ?: 1);
+        $urgency = $request->urgency ?: 'জরুরি প্রয়োজন';
+        $hospitalName = $request->hospital_name;
+        $requesterId = auth()->id() ?? session('user_id');
+
+        $requestId = DB::table('blood_requests')->insertGetId([
             'patient_name' => $request->patient_name,
-            'blood_group' => $request->blood_group,
-            'bags_needed' => (int) ($request->bags_needed ?: 1),
-            'urgency' => $request->urgency ?: 'জরুরি প্রয়োজন',
-            'hospital_name' => $request->hospital_name,
+            'blood_group' => $bloodGroup,
+            'bags_needed' => $bagsNeeded,
+            'urgency' => $urgency,
+            'hospital_name' => $hospitalName,
             'lat' => $request->lat,
             'lng' => $request->lng,
             'phone' => $request->phone,
@@ -211,6 +222,58 @@ class BloodController extends Controller
         ]);
 
         Cache::forget('blood:v1:index_data');
+
+        $targetUrl = url('/blood/requests?highlight=' . $requestId);
+        $title = "🩸 জরুরি {$bloodGroup} রক্তের প্রয়োজন!";
+        $body = "{$hospitalName} — {$bagsNeeded} ব্যাগ {$bloodGroup} রক্ত প্রয়োজন ({$urgency})।";
+
+        dispatch(function () use ($bloodGroup, $requesterId, $requestId, $targetUrl, $title, $body) {
+            try {
+                $userTokens = DB::table('users')
+                    ->where('blood_group', $bloodGroup)
+                    ->whereNotNull('fcm_token')
+                    ->where('fcm_token', '!=', '')
+                    ->when($requesterId, fn($q) => $q->where('id', '!=', $requesterId))
+                    ->pluck('fcm_token')
+                    ->toArray();
+
+                $donorTokens = DB::table('blood_donors')
+                    ->join('users', 'blood_donors.phone', '=', 'users.phone')
+                    ->where('blood_donors.blood_group', $bloodGroup)
+                    ->where('blood_donors.is_active', 1)
+                    ->whereNotNull('users.fcm_token')
+                    ->where('users.fcm_token', '!=', '')
+                    ->when($requesterId, fn($q) => $q->where('users.id', '!=', $requesterId))
+                    ->pluck('users.fcm_token')
+                    ->toArray();
+
+                $tokens = array_values(array_unique(array_merge($userTokens, $donorTokens)));
+                if (empty($tokens)) {
+                    return;
+                }
+
+                $message = CloudMessage::new()
+                    ->withNotification(Notification::create($title, $body))
+                    ->withData([
+                        'type' => 'URGENT_BLOOD_REQUEST',
+                        'request_id' => (string) $requestId,
+                        'blood_group' => $bloodGroup,
+                        'title' => $title,
+                        'message' => $body,
+                        'url' => $targetUrl,
+                    ])
+                    ->withAndroidConfig(AndroidConfig::fromArray([
+                        'priority' => 'high',
+                    ]));
+
+                $messaging = Firebase::messaging();
+                foreach (array_chunk($tokens, 500) as $chunk) {
+                    $messaging->sendMulticast($message, $chunk);
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Blood request FCM dispatch failed: ' . $e->getMessage());
+            }
+        })->afterResponse();
 
         return response()->json(['status' => 'success', 'message' => 'রক্তের রিকোয়েস্ট সফলভাবে পোস্ট করা হয়েছে!']);
     }

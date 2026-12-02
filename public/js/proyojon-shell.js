@@ -393,6 +393,37 @@
         }
     };
 
+    window.closeTopOverlayIfOpen = function() {
+        if (typeof Swal !== 'undefined' && typeof Swal.isVisible === 'function' && Swal.isVisible()) {
+            Swal.close();
+            if (window.triggerHaptic) window.triggerHaptic('light');
+            return true;
+        }
+        var openModals = document.querySelectorAll('.modal.show');
+        if (openModals.length > 0) {
+            var topModal = openModals[openModals.length - 1];
+            if (window.bootstrap && window.bootstrap.Modal) {
+                window.bootstrap.Modal.getOrCreateInstance(topModal).hide();
+            } else {
+                topModal.classList.remove('show');
+            }
+            if (window.triggerHaptic) window.triggerHaptic('light');
+            return true;
+        }
+        var openSheets = document.querySelectorAll('.offcanvas.show');
+        if (openSheets.length > 0) {
+            var topSheet = openSheets[openSheets.length - 1];
+            if (window.bootstrap && window.bootstrap.Offcanvas) {
+                window.bootstrap.Offcanvas.getOrCreateInstance(topSheet).hide();
+            } else {
+                window.hideAllBottomSheets(true);
+            }
+            if (window.triggerHaptic) window.triggerHaptic('light');
+            return true;
+        }
+        return false;
+    };
+
     window.updateSettingsUI = function() {
         var curLang = localStorage.getItem('app_lang') || 'bn';
         var curTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light';
