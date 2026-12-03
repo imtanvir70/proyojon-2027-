@@ -458,7 +458,7 @@
             .app-main-content>.site-main-container:not(:has(.mobile-main-frame)) {
                 position: fixed !important;
                 top: calc(48px + env(safe-area-inset-top, 0px)) !important;
-                bottom: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+                bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
                 left: 10px !important;
                 right: 10px !important;
                 background: #f1f5f9;
@@ -742,17 +742,18 @@
             left: 0;
             right: 0;
             width: 100%;
-            height: 52px;
+            height: calc(58px + env(safe-area-inset-bottom, 0px));
             background: transparent !important;
             border-top: none !important;
             border-radius: 0;
             margin: 0;
             z-index: 1030;
             display: flex;
-            justify-content: space-around;
+            justify-content: space-between;
             align-items: center;
-            padding: 0 6px;
-            padding-bottom: env(safe-area-inset-bottom, 0px);
+            gap: 4px;
+            padding: 5px 10px calc(5px + env(safe-area-inset-bottom, 0px));
+            box-sizing: border-box;
             box-shadow: none !important;
         }
 
@@ -770,15 +771,19 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            flex: 1;
+            flex: 1 1 0;
+            min-width: 0;
             height: 100%;
-            padding: 2px 0;
+            margin: 0 2px;
+            padding: 5px 6px;
+            border-radius: 14px;
             position: relative;
             background: transparent;
-            border: none;
+            border: 1px solid transparent;
             cursor: pointer;
-            gap: 2px;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            gap: 3px;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
@@ -788,57 +793,69 @@
         }
 
         .bottom-nav .nav-icon-wrap {
-            width: 44px;
-            height: 26px;
-            border-radius: 13px;
+            width: 24px;
+            height: 20px;
+            border-radius: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-            color: #64748b;
-        }
-
-        [data-theme="dark"] .bottom-nav .nav-icon-wrap {
-            color: #94a3b8;
+            background: transparent;
+            color: inherit;
+            flex-shrink: 0;
         }
 
         .bottom-nav .nav-item i {
-            font-size: 1.12rem;
+            font-size: 1.08rem;
             line-height: 1;
-            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+            transition: color 0.2s ease;
         }
 
         .bottom-nav .nav-item .nav-label {
             display: block !important;
-            font-size: 0.66rem;
+            max-width: 100%;
+            font-size: 0.67rem;
             font-weight: 600;
             color: #64748b;
-            line-height: 1.1;
-            letter-spacing: -0.15px;
-            transition: color 0.2s ease, font-weight 0.2s ease;
+            line-height: 1.2;
+            letter-spacing: -0.1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.2s ease;
         }
 
         [data-theme="dark"] .bottom-nav .nav-item .nav-label {
             color: #94a3b8;
         }
 
+        .bottom-nav .nav-item.active {
+            background: #FDECEC;
+            border-color: rgba(220, 38, 38, 0.12);
+            color: #dc2626 !important;
+        }
+
         .bottom-nav .nav-item.active .nav-icon-wrap {
-            background: rgba(220, 38, 38, 0.12);
+            background: transparent;
             color: #dc2626 !important;
         }
 
         .bottom-nav .nav-item.active i {
             color: #dc2626 !important;
-            transform: scale(1.05);
         }
 
         .bottom-nav .nav-item.active .nav-label {
             color: #dc2626 !important;
-            font-weight: 800 !important;
+            font-weight: 700 !important;
+        }
+
+        [data-theme="dark"] .bottom-nav .nav-item.active {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(248, 113, 113, 0.22);
+            color: #f87171 !important;
         }
 
         [data-theme="dark"] .bottom-nav .nav-item.active .nav-icon-wrap {
-            background: rgba(239, 68, 68, 0.2);
+            background: transparent;
             color: #f87171 !important;
         }
 
@@ -848,11 +865,11 @@
 
         [data-theme="dark"] .bottom-nav .nav-item.active .nav-label {
             color: #f87171 !important;
-            font-weight: 800 !important;
+            font-weight: 700 !important;
         }
 
         .bottom-nav .nav-item:active {
-            transform: scale(0.92);
+            transform: scale(0.95);
         }
 
         .bottom-nav .nav-profile-img {
@@ -1038,17 +1055,23 @@
             .bottom-nav,
             .mobile-app-dock {
                 width: 100%;
-                height: 52px;
-                padding: 0 4px;
-                padding-bottom: env(safe-area-inset-bottom, 4px);
+                height: calc(56px + env(safe-area-inset-bottom, 0px));
+                gap: 2px;
+                padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .bottom-nav .nav-item {
+                margin: 0 1px;
+                padding: 4px 4px;
+                border-radius: 12px;
             }
 
             .bottom-nav .nav-item i {
-                font-size: 1.05rem;
+                font-size: 1.02rem;
             }
 
             .bottom-nav .nav-item .nav-label {
-                font-size: 0.64rem;
+                font-size: 0.63rem;
             }
 
             .bottom-nav .nav-profile-img {
@@ -2363,7 +2386,7 @@
         @media (max-width: 991.98px) {
             #globalPageSkeleton {
                 top: calc(48px + env(safe-area-inset-top, 0px));
-                bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+                bottom: calc(58px + env(safe-area-inset-bottom, 0px));
                 left: 10px;
                 right: 10px;
                 z-index: 1038;
@@ -2517,7 +2540,7 @@
             top: calc(48px + env(safe-area-inset-top, 0px));
             left: 0;
             right: 0;
-            bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(58px + env(safe-area-inset-bottom, 0px));
             background: #f4f6f9;
             padding: 10px 14px 20px;
             opacity: 0;

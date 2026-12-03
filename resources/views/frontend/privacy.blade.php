@@ -1,6 +1,6 @@
 @extends('frontend.master')
 @section('title', 'Privacy Policy (গোপনীয়তা নীতি) | Proyojon')
-@section('meta_description', 'Privacy Policy & Data Safety for Proyojon (প্রয়োজন - বিপদের বন্ধু) Web & Android App: authentication, on-demand precise & approximate location, blood donor privacy, FCM notifications, and data deletion.')
+@section('meta_description', 'Privacy Policy & Google Play Data Safety for Proyojon (প্রয়োজন: রক্ত ও জরুরি সেবা) by Solve IT BD: foreground location transparency, voluntary blood donor directory, third-party services, and 30-day account & data deletion.')
 
 @section('css')
 <style>
@@ -14,11 +14,11 @@
         border-color: rgba(255, 255, 255, 0.08);
     }
     .policy-trust-pill {
-        background: rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.88);
         border: 1px solid rgba(15, 23, 42, 0.08);
         border-radius: 999px;
         padding: 7px 14px;
-        font-size: 0.78rem;
+        font-size: 0.8125rem;
         font-weight: 700;
         color: #0f172a;
         display: inline-flex;
@@ -26,7 +26,7 @@
         gap: 7px;
     }
     [data-theme="dark"] .policy-trust-pill {
-        background: rgba(21, 25, 34, 0.85);
+        background: rgba(21, 25, 34, 0.88);
         border-color: rgba(255, 255, 255, 0.09);
         color: #f1f5f9;
     }
@@ -34,8 +34,8 @@
         background: #ffffff;
         border: 1px solid rgba(15, 23, 42, 0.08);
         border-radius: 999px;
-        padding: 6px 14px;
-        font-size: 0.78rem;
+        padding: 7px 14px;
+        font-size: 0.8125rem;
         font-weight: 600;
         color: #475569;
         text-decoration: none;
@@ -79,23 +79,49 @@
         flex-shrink: 0;
         font-size: 1rem;
     }
+    .policy-body-text,
     .policy-list li {
-        margin-bottom: 9px;
-        line-height: 1.7;
+        font-size: 0.9375rem;
+        line-height: 1.72;
+    }
+    .policy-list li {
+        margin-bottom: 11px;
+    }
+    .policy-list li:last-child {
+        margin-bottom: 0;
+    }
+    .policy-callout {
+        background: rgba(239, 68, 68, 0.05);
+        border: 1px solid rgba(239, 68, 68, 0.16);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 0.9rem;
+        line-height: 1.68;
+    }
+    [data-theme="dark"] .policy-callout {
+        background: rgba(239, 68, 68, 0.1);
+        border-color: rgba(248, 113, 113, 0.22);
+    }
+    .policy-table {
+        min-width: 680px;
     }
     .policy-table th {
-        font-size: 0.78rem;
+        font-size: 0.8125rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.02em;
         color: #475569;
         background: #f8fafc;
         border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        padding: 12px 14px;
+        white-space: nowrap;
     }
     .policy-table td {
-        font-size: 0.83rem;
+        font-size: 0.875rem;
+        line-height: 1.55;
         vertical-align: middle;
         border-color: rgba(15, 23, 42, 0.06);
+        padding: 12px 14px;
     }
     [data-theme="dark"] .policy-table th {
         color: #cbd5e1;
@@ -123,128 +149,150 @@
 
 @section('content')
 <div class="site-main-container inner-page-container py-3 py-lg-4">
-    <div class="policy-hero-card p-4 p-lg-5 mb-3">
+    <div class="policy-hero-card p-3 p-sm-4 p-lg-5 mb-3">
         <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-danger bg-opacity-10 text-danger fw-bold small mb-3">
             <i class="fa-solid fa-shield-halved"></i>
-            <span class="lang" data-en="Data Safety & Transparency" data-bn="ডেটা নিরাপত্তা ও স্বচ্ছতা">ডেটা নিরাপত্তা ও স্বচ্ছতা</span>
+            <span class="lang" data-en="Google Play Data Safety & Transparency" data-bn="Google Play ডেটা নিরাপত্তা ও স্বচ্ছতা">Google Play ডেটা নিরাপত্তা ও স্বচ্ছতা</span>
         </div>
-        <h1 class="fw-bold text-main mb-2" style="font-size: clamp(1.5rem, 2.6vw, 2.15rem);">
-            <span class="lang" data-en="Privacy Policy — Proyojon" data-bn="গোপনীয়তা নীতি — প্রয়োজন (Proyojon)">গোপনীয়তা নীতি — প্রয়োজন (Proyojon)</span>
+        <h1 class="fw-bold text-main mb-2" style="font-size: clamp(1.45rem, 2.6vw, 2.15rem);">
+            <span class="lang" data-en="Privacy Policy — Proyojon (প্রয়োজন: রক্ত ও জরুরি সেবা)" data-bn="গোপনীয়তা নীতি — প্রয়োজন: রক্ত ও জরুরি সেবা (Proyojon)">গোপনীয়তা নীতি — প্রয়োজন: রক্ত ও জরুরি সেবা (Proyojon)</span>
         </h1>
-        <p class="text-sub mb-3" style="max-width: 820px; line-height: 1.68;">
+        <p class="text-sub policy-body-text mb-3" style="max-width: 880px;">
             <span class="lang"
-                  data-en="Last Updated: November 30, 2026 • Effective for Proyojon Web (proyojon.solveitbd.com) and the Proyojon Android App (proyojon.solveitbd.com), developed and operated by SolveIT BD."
-                  data-bn="সর্বশেষ হালনাগাদ: ৩০ নভেম্বর ২০২৬ • প্রয়োজন ওয়েব প্ল্যাটফর্ম (proyojon.solveitbd.com) এবং Android অ্যাপ (proyojon.solveitbd.com)-এর জন্য প্রযোজ্য (পরিচালনায়: SolveIT BD)।">
-                সর্বশেষ হালনাগাদ: ৩০ নভেম্বর ২০২৬ • প্রয়োজন ওয়েব প্ল্যাটফর্ম (proyojon.solveitbd.com) এবং Android অ্যাপ (proyojon.solveitbd.com)-এর জন্য প্রযোজ্য (পরিচালনায়: SolveIT BD)।
+                  data-en="Last Updated: December 3, 2026 • Effective for Proyojon Web (https://proyojon.solveitbd.com) and the Proyojon Android App, operated by Solve IT BD."
+                  data-bn="সর্বশেষ হালনাগাদ: ৩ ডিসেম্বর ২০২৬ • Proyojon ওয়েব (https://proyojon.solveitbd.com) এবং Proyojon Android অ্যাপের জন্য প্রযোজ্য (পরিচালনায়: Solve IT BD)।">
+                সর্বশেষ হালনাগাদ: ৩ ডিসেম্বর ২০২৬ • Proyojon ওয়েব (https://proyojon.solveitbd.com) এবং Proyojon Android অ্যাপের জন্য প্রযোজ্য (পরিচালনায়: Solve IT BD)।
             </span>
         </p>
 
+        <div class="policy-callout text-sub mb-3">
+            <strong class="text-main lang" data-en="Independent Citizen Directory & Non-Medical Disclaimer:" data-bn="স্বাধীন নাগরিক ডিরেক্টরি ও নন-মেডিকেল ডিসক্লেইমার:">স্বাধীন নাগরিক ডিরেক্টরি ও নন-মেডিকেল ডিসক্লেইমার:</strong>
+            <span class="lang"
+                  data-en="Proyojon is an independent citizen emergency directory and voluntary peer-to-peer blood donor listing platform. It does NOT provide medical diagnosis, clinical treatment, health tracking, or professional healthcare services, and is not affiliated with any government or law-enforcement agency (public helplines such as 999, 333, 109, and 16263 are public-domain numbers)."
+                  data-bn="Proyojon একটি স্বাধীন নাগরিক জরুরি সেবা ডিরেক্টরি এবং স্বেচ্ছাসেবী পিয়ার-টু-পিয়ার রক্তদাতা তালিকাভুক্তি প্ল্যাটফর্ম। এটি কোনো মেডিকেল রোগ নির্ণয়, ক্লিনিক্যাল চিকিৎসা, হেলথ ট্র্যাকিং বা পেশাদার স্বাস্থ্যসেবা প্রদান করে না এবং কোনো সরকারি বা আইনপ্রয়োগকারী সংস্থার সাথে যুক্ত নয় (৯৯৯, ৩৩৩, ১০৯ ও ১৬২৬৩ ইত্যাদি পাবলিক ডোমেইন নম্বর)।">
+                Proyojon একটি স্বাধীন নাগরিক জরুরি সেবা ডিরেক্টরি এবং স্বেচ্ছাসেবী পিয়ার-টু-পিয়ার রক্তদাতা তালিকাভুক্তি প্ল্যাটফর্ম। এটি কোনো মেডিকেল রোগ নির্ণয়, ক্লিনিক্যাল চিকিৎসা, হেলথ ট্র্যাকিং বা পেশাদার স্বাস্থ্যসেবা প্রদান করে না এবং কোনো সরকারি বা আইনপ্রয়োগকারী সংস্থার সাথে যুক্ত নয় (৯৯৯, ৩৩৩, ১০৯ ও ১৬২৬৩ ইত্যাদি পাবলিক ডোমেইন নম্বর)।
+            </span>
+        </div>
+
         <div class="d-flex flex-wrap gap-2">
-            <span class="policy-trust-pill"><i class="fa-solid fa-ban text-danger"></i><span class="lang" data-en="Zero Data Selling" data-bn="তথ্য বিক্রি নিষিদ্ধ">তথ্য বিক্রি নিষিদ্ধ</span></span>
-            <span class="policy-trust-pill"><i class="fa-solid fa-location-dot text-primary"></i><span class="lang" data-en="Precise & Approximate Location (On-Demand)" data-bn="নিখুঁত ও আনুমানিক লোকেশন (শুধুমাত্র প্রয়োজনে)">নিখুঁত ও আনুমানিক লোকেশন (শুধুমাত্র প্রয়োজনে)</span></span>
-            <span class="policy-trust-pill"><i class="fa-solid fa-lock text-success"></i><span class="lang" data-en="Encrypted HTTPS & Auth" data-bn="HTTPS ও এনক্রিপ্টেড সুরক্ষা">HTTPS ও এনক্রিপ্টেড সুরক্ষা</span></span>
-            <span class="policy-trust-pill"><i class="fa-solid fa-trash-can text-warning"></i><span class="lang" data-en="Easy Account Deletion" data-bn="সহজ অ্যাকাউন্ট ডিলিট সুবিধা">সহজ অ্যাকাউন্ট ডিলিট সুবিধা</span></span>
+            <span class="policy-trust-pill"><i class="fa-solid fa-ban text-danger"></i><span class="lang" data-en="Zero Data Selling or Ad Profiling" data-bn="তথ্য বিক্রি ও বিজ্ঞাপন প্রোফাইলিং নিষিদ্ধ">তথ্য বিক্রি ও বিজ্ঞাপন প্রোফাইলিং নিষিদ্ধ</span></span>
+            <span class="policy-trust-pill"><i class="fa-solid fa-location-dot text-primary"></i><span class="lang" data-en="Foreground Location Only (No Background)" data-bn="শুধু ফোরগ্রাউন্ড লোকেশন (ব্যাকগ্রাউন্ড নয়)">শুধু ফোরগ্রাউন্ড লোকেশন (ব্যাকগ্রাউন্ড নয়)</span></span>
+            <span class="policy-trust-pill"><i class="fa-solid fa-lock text-success"></i><span class="lang" data-en="HTTPS/TLS Encryption" data-bn="HTTPS/TLS এনক্রিপ্টেড সুরক্ষা">HTTPS/TLS এনক্রিপ্টেড সুরক্ষা</span></span>
+            <span class="policy-trust-pill"><i class="fa-solid fa-trash-can text-warning"></i><span class="lang" data-en="30-Day Permanent Deletion" data-bn="৩০ দিনের মধ্যে স্থায়ী ডেটা ডিলিট">৩০ দিনের মধ্যে স্থায়ী ডেটা ডিলিট</span></span>
         </div>
     </div>
 
     <div class="d-flex align-items-center gap-2 overflow-x-auto pb-2 mb-3">
-        <a href="#sec-collect" class="policy-toc-link lang" data-en="1. Data Collected" data-bn="১. সংগৃহীত তথ্য">১. সংগৃহীত তথ্য</a>
-        <a href="#sec-permissions" class="policy-toc-link lang" data-en="2. Permissions" data-bn="২. পারমিশন">২. পারমিশন</a>
-        <a href="#sec-security" class="policy-toc-link lang" data-en="3. Security & Usage" data-bn="৩. নিরাপত্তা ও ব্যবহার">৩. নিরাপত্তা ও ব্যবহার</a>
-        <a href="#sec-thirdparty" class="policy-toc-link lang" data-en="4. Third-Party Services" data-bn="৪. থার্ড-পার্টি">৪. থার্ড-পার্টি</a>
+        <a href="#sec-collect" class="policy-toc-link lang" data-en="1. Stored vs. Ephemeral Data" data-bn="১. সংরক্ষিত বনাম তাৎক্ষণিক তথ্য">১. সংরক্ষিত বনাম তাৎক্ষণিক তথ্য</a>
+        <a href="#sec-permissions" class="policy-toc-link lang" data-en="2. Location & Permissions" data-bn="২. লোকেশন ও পারমিশন">২. লোকেশন ও পারমিশন</a>
+        <a href="#sec-security" class="policy-toc-link lang" data-en="3. Security & Age Policy" data-bn="৩. নিরাপত্তা ও বয়সসীমা">৩. নিরাপত্তা ও বয়সসীমা</a>
+        <a href="#sec-thirdparty" class="policy-toc-link lang" data-en="4. Third-Party Services" data-bn="৪. থার্ড-পার্টি সেবা">৪. থার্ড-পার্টি সেবা</a>
         <a href="#sec-safety-table" class="policy-toc-link lang" data-en="5. Data Safety Table" data-bn="৫. ডেটা সেফটি সারাংশ">৫. ডেটা সেফটি সারাংশ</a>
-        <a href="#sec-deletion" class="policy-toc-link lang" data-en="6. Deletion & Contact" data-bn="৬. ডিলিট ও যোগাযোগ">৬. ডিলিট ও যোগাযোগ</a>
+        <a href="#account-deletion" class="policy-toc-link lang" data-en="6. Deletion & Retention" data-bn="৬. ডিলিট ও সংরক্ষণকাল">৬. ডিলিট ও সংরক্ষণকাল</a>
     </div>
 
     <div class="row g-3 g-lg-4">
         <div class="col-12 col-lg-6" id="sec-collect">
-            <div class="policy-section-card p-4 h-100">
+            <div class="policy-section-card p-3 p-sm-4 h-100">
                 <div class="d-flex align-items-center gap-3 mb-3">
                     <span class="policy-icon-badge bg-primary-subtle text-primary"><i class="fa-solid fa-user-shield"></i></span>
-                    <h5 class="fw-bold text-main mb-0 lang" data-en="1. Information We Collect" data-bn="১. আমরা যে তথ্য সংগ্রহ করি">১. আমরা যে তথ্য সংগ্রহ করি</h5>
+                    <h5 class="fw-bold text-main mb-0 lang" data-en="1. Stored Data vs. Ephemeral Processing" data-bn="১. সংরক্ষিত তথ্য বনাম তাৎক্ষণিক প্রক্রিয়াকরণ">১. সংরক্ষিত তথ্য বনাম তাৎক্ষণিক প্রক্রিয়াকরণ</h5>
                 </div>
-                <ul class="text-sub small policy-list ps-3 mb-0">
+                <ul class="text-sub policy-list ps-3 mb-0">
                     <li>
-                        <strong class="text-main lang" data-en="Personal Info (Name, Email, Phone, User IDs, Address):" data-bn="ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, ইউজার আইডি, ঠিকানা):">ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, ইউজার আইডি, ঠিকানা):</strong>
-                        <span class="lang" data-en="Name, email address, phone number, Firebase UID, and district/area address when you register manually, sign in with Google, join Family Circle, or submit community listings." data-bn="ম্যানুয়াল নিবন্ধন বা Google লগইনের সময় নাম, ইমেইল, মোবাইল নম্বর, Firebase UID এবং রক্তদাতা বা কমিউনিটি পোস্টের জন্য জেলা/এলাকার ঠিকানা।">ম্যানুয়াল নিবন্ধন বা Google লগইনের সময় নাম, ইমেইল, মোবাইল নম্বর, Firebase UID এবং রক্তদাতা বা কমিউনিটি পোস্টের জন্য জেলা/এলাকার ঠিকানা।</span>
+                        <strong class="text-main lang" data-en="Stored Account & Profile Data:" data-bn="সংরক্ষিত অ্যাকাউন্ট ও প্রোফাইল তথ্য:">সংরক্ষিত অ্যাকাউন্ট ও প্রোফাইল তথ্য:</strong>
+                        <span class="lang" data-en="Name, Email Address, Phone Number, Firebase UID, and District/Area when you register manually, sign in with Google, or join a Family Circle." data-bn="ম্যানুয়াল নিবন্ধন, Google সাইন-ইন বা Family Circle ব্যবহারের সময় আপনার নাম, ইমেইল, ফোন নম্বর, Firebase UID এবং জেলা/এলাকার তথ্য সার্ভারে সংরক্ষিত হয়।">ম্যানুয়াল নিবন্ধন, Google সাইন-ইন বা Family Circle ব্যবহারের সময় আপনার নাম, ইমেইল, ফোন নম্বর, Firebase UID এবং জেলা/এলাকার তথ্য সার্ভারে সংরক্ষিত হয়।</span>
                     </li>
                     <li>
-                        <strong class="text-main lang" data-en="Health Info (Voluntary Blood Group):" data-bn="স্বাস্থ্য তথ্য (স্বেচ্ছাসেবী রক্তের গ্রুপ):">স্বাস্থ্য তথ্য (স্বেচ্ছাসেবী রক্তের গ্রুপ):</strong>
-                        <span class="lang" data-en="Voluntary blood group (A+, B+, O+, AB+, etc.) and donor availability status for peer-to-peer blood donation matching only. Proyojon does not provide medical diagnosis or clinical treatment." data-bn="রক্তদান সমন্বয়ের জন্য স্বেচ্ছায় প্রদত্ত রক্তের গ্রুপ (A+, B+, O+, AB+ ইত্যাদি) ও প্রাপ্যতা তথ্য। প্রয়োজন কোনো মেডিকেল রোগ নির্ণয় বা চিকিৎসা সেবা প্রদান করে না।">রক্তদান সমন্বয়ের জন্য স্বেচ্ছায় প্রদত্ত রক্তের গ্রুপ (A+, B+, O+, AB+ ইত্যাদি) ও প্রাপ্যতা তথ্য। প্রয়োজন কোনো মেডিকেল রোগ নির্ণয় বা চিকিৎসা সেবা প্রদান করে না।</span>
+                        <strong class="text-main lang" data-en="Stored Voluntary Blood Donor & Community Posts:" data-bn="সংরক্ষিত স্বেচ্ছাসেবী রক্তদাতা ও কমিউনিটি পোস্ট:">সংরক্ষিত স্বেচ্ছাসেবী রক্তদাতা ও কমিউনিটি পোস্ট:</strong>
+                        <span class="lang" data-en="Voluntary blood group (A+, B+, O+, AB+, etc.) and donor availability status, user-generated blood requests, traffic updates, missing alerts, and voluntarily uploaded photos (profile avatar or missing alert images)." data-bn="রক্তদান সমন্বয়ের জন্য স্বেচ্ছায় প্রদত্ত রক্তের গ্রুপ ও প্রাপ্যতা তথ্য, রক্তের আবেদন, ট্রাফিক আপডেট, নিখোঁজ সংবাদ এবং স্বেচ্ছায় আপলোড করা ছবি (প্রোফাইল বা নিখোঁজ সংবাদের ছবি)।">রক্তদান সমন্বয়ের জন্য স্বেচ্ছায় প্রদত্ত রক্তের গ্রুপ ও প্রাপ্যতা তথ্য, রক্তের আবেদন, ট্রাফিক আপডেট, নিখোঁজ সংবাদ এবং স্বেচ্ছায় আপলোড করা ছবি (প্রোফাইল বা নিখোঁজ সংবাদের ছবি)।</span>
                     </li>
                     <li>
-                        <strong class="text-main lang" data-en="App Activity (User-Generated Content):" data-bn="অ্যাপ অ্যাক্টিভিটি (ইউজার-জেনারেটেড কনটেন্ট):">অ্যাপ অ্যাক্টিভিটি (ইউজার-জেনারেটেড কনটেন্ট):</strong>
-                        <span class="lang" data-en="Voluntary blood requests, donor profiles, traffic updates, missing alerts, and directory submissions." data-bn="স্বেচ্ছায় প্রদত্ত রক্তের আবেদন, রক্তদাতা প্রোফাইল, ট্রাফিক আপডেট, নিখোঁজ সংবাদ এবং জরুরি সেবা সংযোজন।">স্বেচ্ছায় প্রদত্ত রক্তের আবেদন, রক্তদাতা প্রোফাইল, ট্রাফিক আপডেট, নিখোঁজ সংবাদ এবং জরুরি সেবা সংযোজন।</span>
+                        <strong class="text-main lang" data-en="Stored Device Notification Token (FCM):" data-bn="সংরক্ষিত ডিভাইস নোটিফিকেশন টোকেন (FCM):">সংরক্ষিত ডিভাইস নোটিফিকেশন টোকেন (FCM):</strong>
+                        <span class="lang" data-en="Firebase Cloud Messaging (FCM) token stored to deliver real-time SOS alerts, urgent blood requests, and emergency notifications." data-bn="তাৎক্ষণিক SOS অ্যালার্ট, জরুরি রক্তের আবেদন ও সতর্কবার্তা পাঠানোর জন্য Firebase Cloud Messaging (FCM) টোকেন সংরক্ষণ করা হয়।">তাৎক্ষণিক SOS অ্যালার্ট, জরুরি রক্তের আবেদন ও সতর্কবার্তা পাঠানোর জন্য Firebase Cloud Messaging (FCM) টোকেন সংরক্ষণ করা হয়।</span>
                     </li>
                     <li>
-                        <strong class="text-main lang" data-en="Device or Other IDs (FCM Token):" data-bn="ডিভাইস ও নোটিফিকেশন টোকেন (FCM):">ডিভাইস ও নোটিফিকেশন টোকেন (FCM):</strong>
-                        <span class="lang" data-en="Firebase Cloud Messaging (FCM) token to deliver real-time SOS, blood request, and emergency alerts." data-bn="জরুরি SOS, রক্তের আবেদন ও সতর্কবার্তা পাঠানোর জন্য Firebase Cloud Messaging (FCM) টোকেন।">জরুরি SOS, রক্তের আবেদন ও সতর্কবার্তা পাঠানোর জন্য Firebase Cloud Messaging (FCM) টোকেন।</span>
+                        <strong class="text-main lang" data-en="On-Demand / Ephemeral Location Processing:" data-bn="তাৎক্ষণিক / অস্থায়ী লোকেশন প্রক্রিয়াকরণ (Ephemeral):">তাৎক্ষণিক / অস্থায়ী লোকেশন প্রক্রিয়াকরণ (Ephemeral):</strong>
+                        <span class="lang" data-en="When you search nearby services or open the Live Map, your coordinates are processed ephemerally in real time to calculate distances and routes and are NOT stored as location history. Only when you explicitly trigger Family SOS is your active SOS location shared with your linked Family Circle members." data-bn="নিকটস্থ সেবা খোঁজা বা লাইভ ম্যাপ খোলার সময় আপনার অবস্থান কেবল তাৎক্ষণিকভাবে দূরত্ব ও রুট দেখাতে ব্যবহৃত হয় এবং লোকেশন হিস্ট্রি হিসেবে সংরক্ষণ করা হয় না। কেবল আপনি নিজে Family SOS ট্রিগার করলেই আপনার SOS অবস্থান আপনার যুক্ত Family Circle সদস্যদের সাথে শেয়ার হয়।">নিকটস্থ সেবা খোঁজা বা লাইভ ম্যাপ খোলার সময় আপনার অবস্থান কেবল তাৎক্ষণিকভাবে দূরত্ব ও রুট দেখাতে ব্যবহৃত হয় এবং লোকেশন হিস্ট্রি হিসেবে সংরক্ষণ করা হয় না। কেবল আপনি নিজে Family SOS ট্রিগার করলেই আপনার SOS অবস্থান আপনার যুক্ত Family Circle সদস্যদের সাথে শেয়ার হয়।</span>
                     </li>
                 </ul>
             </div>
         </div>
 
         <div class="col-12 col-lg-6" id="sec-permissions">
-            <div class="policy-section-card p-4 h-100">
+            <div class="policy-section-card p-3 p-sm-4 h-100">
                 <div class="d-flex align-items-center gap-3 mb-3">
                     <span class="policy-icon-badge bg-danger-subtle text-danger"><i class="fa-solid fa-location-crosshairs"></i></span>
                     <h5 class="fw-bold text-main mb-0 lang" data-en="2. Location & Device Permissions" data-bn="২. লোকেশন ও ডিভাইস পারমিশন">২. লোকেশন ও ডিভাইস পারমিশন</h5>
                 </div>
-                <ul class="text-sub small policy-list ps-3 mb-0">
+                <ul class="text-sub policy-list ps-3 mb-0">
                     <li>
-                        <strong class="text-main lang" data-en="Precise & Approximate Location:" data-bn="নিখুঁত ও আনুমানিক লোকেশন (Precise & Approximate Location):">নিখুঁত ও আনুমানিক লোকেশন (Precise & Approximate Location):</strong>
-                        <span class="lang" data-en="Accessed only while using the app when you search for nearby emergency services, open the Live Map and route directions, or trigger Family SOS to show nearby hospitals, ambulances, police stations, or share your emergency location with your Family Circle. You can disable or change this anytime in your device settings." data-bn="আপনি নিকটস্থ জরুরি সেবা খুঁজলে, লাইভ ম্যাপ ও রুট দিকনির্দেশনা দেখলে বা Family SOS ট্রিগার করলেই কেবল নিকটস্থ হাসপাতাল, অ্যাম্বুলেন্স, থানা দেখতে ও আপনার Family Circle-এর সাথে জরুরি অবস্থান শেয়ার করতে ব্যবহৃত হয়। ডিভাইস সেটিংস থেকে যেকোনো সময় এটি বন্ধ বা পরিবর্তন করা যায়।">আপনি নিকটস্থ জরুরি সেবা খুঁজলে, লাইভ ম্যাপ ও রুট দিকনির্দেশনা দেখলে বা Family SOS ট্রিগার করলেই কেবল নিকটস্থ হাসপাতাল, অ্যাম্বুলেন্স, থানা দেখতে ও আপনার Family Circle-এর সাথে জরুরি অবস্থান শেয়ার করতে ব্যবহৃত হয়। ডিভাইস সেটিংস থেকে যেকোনো সময় এটি বন্ধ বা পরিবর্তন করা যায়।</span>
+                        <strong class="text-main lang" data-en="Foreground Location (ACCESS_FINE_LOCATION & ACCESS_COARSE_LOCATION):" data-bn="ফোরগ্রাউন্ড লোকেশন (ACCESS_FINE_LOCATION ও ACCESS_COARSE_LOCATION):">ফোরগ্রাউন্ড লোকেশন (ACCESS_FINE_LOCATION ও ACCESS_COARSE_LOCATION):</strong>
+                        <span class="lang" data-en="Accessed strictly while the app is open in the foreground and only for user-initiated actions: finding nearby hospitals, ambulances, fire stations, police stations, and blood banks; viewing Live Map route directions; and triggering Family SOS location sharing. You can revoke or adjust this permission anytime in Android device settings." data-bn="অ্যাপটি খোলা থাকা অবস্থায় (Foreground) শুধুমাত্র ইউজারের অনুরোধে নিকটস্থ হাসপাতাল, অ্যাম্বুলেন্স, ফায়ার স্টেশন, থানা ও ব্লাড ব্যাংক খুঁজতে, লাইভ ম্যাপের রুট দেখতে এবং Family SOS শেয়ার করতে ব্যবহৃত হয়। Android ডিভাইস সেটিংস থেকে যেকোনো সময় এটি বন্ধ বা পরিবর্তন করা যায়।">অ্যাপটি খোলা থাকা অবস্থায় (Foreground) শুধুমাত্র ইউজারের অনুরোধে নিকটস্থ হাসপাতাল, অ্যাম্বুলেন্স, ফায়ার স্টেশন, থানা ও ব্লাড ব্যাংক খুঁজতে, লাইভ ম্যাপের রুট দেখতে এবং Family SOS শেয়ার করতে ব্যবহৃত হয়। Android ডিভাইস সেটিংস থেকে যেকোনো সময় এটি বন্ধ বা পরিবর্তন করা যায়।</span>
                     </li>
                     <li>
-                        <strong class="text-main lang" data-en="Media / File Upload:" data-bn="ছবি ও ফাইল আপলোড:">ছবি ও ফাইল আপলোড:</strong>
-                        <span class="lang" data-en="Used solely when you choose an image to attach to a Missing Alert or update your profile." data-bn="নিখোঁজ সংবাদের ছবি বা প্রোফাইল ছবি আপলোডের সময় আপনার সম্মতিতে ব্যবহৃত হয়।">নিখোঁজ সংবাদের ছবি বা প্রোফাইল ছবি আপলোডের সময় আপনার সম্মতিতে ব্যবহৃত হয়।</span>
+                        <strong class="text-main lang" data-en="Zero Background Location Tracking:" data-bn="ব্যাকগ্রাউন্ড লোকেশন ট্র্যাকিং সম্পূর্ণ অনুপস্থিত:">ব্যাকগ্রাউন্ড লোকেশন ট্র্যাকিং সম্পূর্ণ অনুপস্থিত:</strong>
+                        <span class="lang" data-en="Proyojon does NOT request or use ACCESS_BACKGROUND_LOCATION. We never collect continuous background location, never sell location data, and never use location for advertising or user profiling." data-bn="Proyojon কখনোই ACCESS_BACKGROUND_LOCATION ব্যবহার করে না। আমরা ব্যাকগ্রাউন্ডে অবস্থান ট্র্যাক করি না, লোকেশন ডেটা বিক্রি করি না এবং বিজ্ঞাপন বা প্রোফাইলিংয়ের কাজে ব্যবহার করি না।">Proyojon কখনোই ACCESS_BACKGROUND_LOCATION ব্যবহার করে না। আমরা ব্যাকগ্রাউন্ডে অবস্থান ট্র্যাক করি না, লোকেশন ডেটা বিক্রি করি না এবং বিজ্ঞাপন বা প্রোফাইলিংয়ের কাজে ব্যবহার করি না।</span>
                     </li>
                     <li>
-                        <strong class="text-main lang" data-en="No Background Tracking:" data-bn="ব্যাকগ্রাউন্ড ট্র্যাকিং নয়:">ব্যাকগ্রাউন্ড ট্র্যাকিং নয়:</strong>
-                        <span class="lang" data-en="We never track or sell your continuous background location for advertising or profiling." data-bn="বিজ্ঞাপনের উদ্দেশ্যে আপনার ব্যাকগ্রাউন্ড লোকেশন কখনোই ট্র্যাক বা বিক্রি করা হয় না।">বিজ্ঞাপনের উদ্দেশ্যে আপনার ব্যাকগ্রাউন্ড লোকেশন কখনোই ট্র্যাক বা বিক্রি করা হয় না।</span>
+                        <strong class="text-main lang" data-en="Media / Photo Picker:" data-bn="ছবি ও ফাইল নির্বাচন:">ছবি ও ফাইল নির্বাচন:</strong>
+                        <span class="lang" data-en="Used solely when you voluntarily choose a photo to upload for a Missing Alert or your profile avatar." data-bn="নিখোঁজ সংবাদের ছবি বা প্রোফাইল অ্যাভাটার আপলোডের সময় আপনার সম্মতিতে ব্যবহৃত হয়।">নিখোঁজ সংবাদের ছবি বা প্রোফাইল অ্যাভাটার আপলোডের সময় আপনার সম্মতিতে ব্যবহৃত হয়।</span>
                     </li>
                 </ul>
             </div>
         </div>
 
         <div class="col-12 col-lg-6" id="sec-security">
-            <div class="policy-section-card p-4 h-100">
+            <div class="policy-section-card p-3 p-sm-4 h-100">
                 <div class="d-flex align-items-center gap-3 mb-3">
                     <span class="policy-icon-badge bg-info-subtle text-info"><i class="fa-solid fa-shield-check"></i></span>
-                    <h5 class="fw-bold text-main mb-0 lang" data-en="3. Data Usage & Security" data-bn="৩. তথ্যের ব্যবহার ও নিরাপত্তা">৩. তথ্যের ব্যবহার ও নিরাপত্তা</h5>
+                    <h5 class="fw-bold text-main mb-0 lang" data-en="3. Security, Children & Blood Donation Age" data-bn="৩. নিরাপত্তা, শিশু গোপনীয়তা ও বয়সসীমা">৩. নিরাপত্তা, শিশু গোপনীয়তা ও বয়সসীমা</h5>
                 </div>
-                <ul class="text-sub small policy-list ps-3 mb-0">
+                <ul class="text-sub policy-list ps-3 mb-0">
                     <li>
-                        <strong class="text-main lang" data-en="Core Emergency Functionality:" data-bn="মূল জরুরি সেবা:">মূল জরুরি সেবা:</strong>
-                        <span class="lang" data-en="Your data is used strictly to connect citizens with nearby emergency services, coordinate voluntary blood donations, and alert Family Circle members." data-bn="নিকটস্থ জরুরি সেবা খুঁজে পাওয়া, স্বেচ্ছাসেবী রক্তদান সমন্বয় এবং Family Circle সদস্যদের সতর্ক করার কাজেই আপনার তথ্য ব্যবহৃত হয়।">নিকটস্থ জরুরি সেবা খুঁজে পাওয়া, স্বেচ্ছাসেবী রক্তদান সমন্বয় এবং Family Circle সদস্যদের সতর্ক করার কাজেই আপনার তথ্য ব্যবহৃত হয়।</span>
+                        <strong class="text-main lang" data-en="Encryption in Transit & Access Controls:" data-bn="ট্রানজিটে এনক্রিপশন ও অ্যাক্সেস কন্ট্রোল:">ট্রানজিটে এনক্রিপশন ও অ্যাক্সেস কন্ট্রোল:</strong>
+                        <span class="lang" data-en="All network communication between the app and our servers is encrypted using HTTPS/TLS. Google Sign-In is secured through Firebase Authentication, manual login passwords are protected with strong one-way bcrypt hashing, and authenticated endpoints enforce strict server-side access controls." data-bn="অ্যাপ ও সার্ভারের মধ্যকার সকল যোগাযোগ HTTPS/TLS দ্বারা এনক্রিপ্টেড। Google Sign-In নিরাপদ Firebase Authentication-এর মাধ্যমে পরিচালিত হয়, ম্যানুয়াল লগইনের পাসওয়ার্ড শক্তিশালী bcrypt হ্যাশিংয়ে সংরক্ষিত থাকে এবং প্রতিটি অথেনটিকেটেড এন্ডপয়েন্টে কঠোর অ্যাক্সেস কন্ট্রোল রয়েছে।">অ্যাপ ও সার্ভারের মধ্যকার সকল যোগাযোগ HTTPS/TLS দ্বারা এনক্রিপ্টেড। Google Sign-In নিরাপদ Firebase Authentication-এর মাধ্যমে পরিচালিত হয়, ম্যানুয়াল লগইনের পাসওয়ার্ড শক্তিশালী bcrypt হ্যাশিংয়ে সংরক্ষিত থাকে এবং প্রতিটি অথেনটিকেটেড এন্ডপয়েন্টে কঠোর অ্যাক্সেস কন্ট্রোল রয়েছে।</span>
                     </li>
                     <li>
-                        <strong class="text-main lang" data-en="Encryption & Access Control:" data-bn="এনক্রিপশন ও অ্যাক্সেস সুরক্ষা:">এনক্রিপশন ও অ্যাক্সেস সুরক্ষা:</strong>
-                        <span class="lang" data-en="All traffic between your device and our servers is encrypted over HTTPS/TLS. Passwords are stored using strong one-way hashing (bcrypt)." data-bn="সার্ভার ও অ্যাপের মধ্যকার সকল যোগাযোগ HTTPS/TLS দিয়ে এনক্রিপ্টেড এবং পাসওয়ার্ড নিরাপদ bcrypt হ্যাশিংয়ে সংরক্ষিত থাকে।">সার্ভার ও অ্যাপের মধ্যকার সকল যোগাযোগ HTTPS/TLS দিয়ে এনক্রিপ্টেড এবং পাসওয়ার্ড নিরাপদ bcrypt হ্যাশিংয়ে সংরক্ষিত থাকে।</span>
+                        <strong class="text-main lang" data-en="Children's Privacy (13+ App Use / 18+ Blood Donation):" data-bn="শিশুদের গোপনীয়তা (অ্যাপ ব্যবহার ১৩+ / রক্তদান ১৮+):">শিশুদের গোপনীয়তা (অ্যাপ ব্যবহার ১৩+ / রক্তদান ১৮+):</strong>
+                        <span class="lang" data-en="Proyojon accounts are intended for users aged 13 and older; we do not knowingly collect personal data from children under 13. Voluntary blood donor registration is strictly restricted to individuals aged 18 and older." data-bn="Proyojon অ্যাকাউন্ট ১৩ বছর ও তার বেশি বয়সীদের জন্য প্রযোজ্য; ১৩ বছরের কম বয়সী শিশুদের তথ্য জেনেশুনে সংগ্রহ করা হয় না। স্বেচ্ছাসেবী রক্তদাতা নিবন্ধন শুধুমাত্র ১৮ বছর ও তার বেশি বয়সীদের জন্য নির্ধারিত।">Proyojon অ্যাকাউন্ট ১৩ বছর ও তার বেশি বয়সীদের জন্য প্রযোজ্য; ১৩ বছরের কম বয়সী শিশুদের তথ্য জেনেশুনে সংগ্রহ করা হয় না। স্বেচ্ছাসেবী রক্তদাতা নিবন্ধন শুধুমাত্র ১৮ বছর ও তার বেশি বয়সীদের জন্য নির্ধারিত।</span>
+                    </li>
+                    <li>
+                        <strong class="text-main lang" data-en="Support & Privacy Inquiries:" data-bn="সাপোর্ট ও গোপনীয়তা সংক্রান্ত যোগাযোগ:">সাপোর্ট ও গোপনীয়তা সংক্রান্ত যোগাযোগ:</strong>
+                        <span class="lang" data-en="For any privacy question, data correction, or abuse report, contact Solve IT BD at tanvirhossain50@gmail.com." data-bn="যেকোনো গোপনীয়তা প্রশ্ন, তথ্য সংশোধন বা অভিযোগের জন্য Solve IT BD-এর সাথে tanvirhossain50@gmail.com ঠিকানায় যোগাযোগ করুন।">যেকোনো গোপনীয়তা প্রশ্ন, তথ্য সংশোধন বা অভিযোগের জন্য Solve IT BD-এর সাথে tanvirhossain50@gmail.com ঠিকানায় যোগাযোগ করুন।</span>
                     </li>
                 </ul>
             </div>
         </div>
 
         <div class="col-12 col-lg-6" id="sec-thirdparty">
-            <div class="policy-section-card p-4 h-100">
+            <div class="policy-section-card p-3 p-sm-4 h-100">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    <span class="policy-icon-badge bg-success-subtle text-success"><i class="fa-solid fa-lock"></i></span>
-                    <h5 class="fw-bold text-main mb-0 lang" data-en="4. Third-Party Services & Children" data-bn="৪. থার্ড-পার্টি সেবা ও শিশু নিরাপত্তা">৪. থার্ড-পার্টি সেবা ও শিশু নিরাপত্তা</h5>
+                    <span class="policy-icon-badge bg-success-subtle text-success"><i class="fa-solid fa-cubes"></i></span>
+                    <h5 class="fw-bold text-main mb-0 lang" data-en="4. Third-Party Services Disclosure" data-bn="৪. থার্ড-পার্টি সেবার বিবরণ">৪. থার্ড-পার্টি সেবার বিবরণ</h5>
                 </div>
-                <ul class="text-sub small policy-list ps-3 mb-0">
-                    <li><strong class="text-main">Google Firebase:</strong> <span class="lang" data-en="Used strictly for secure Google Sign-In authentication and Push Notifications (FCM)." data-bn="নিরাপদ Google Sign-In লগইন ও পুশ নোটিফিকেশন (FCM) পাঠানোর জন্য ব্যবহৃত হয়।">নিরাপদ Google Sign-In লগইন ও পুশ নোটিফিকেশন (FCM) পাঠানোর জন্য ব্যবহৃত হয়।</span></li>
-                    <li><strong class="text-main">OpenStreetMap / Leaflet:</strong> <span class="lang" data-en="Used to display interactive emergency service locations on the Live Map." data-bn="লাইভ ম্যাপে জরুরি সেবার অবস্থান দেখানোর জন্য ব্যবহৃত হয়।">লাইভ ম্যাপে জরুরি সেবার অবস্থান দেখানোর জন্য ব্যবহৃত হয়।</span></li>
+                <ul class="text-sub policy-list ps-3 mb-0">
                     <li>
-                        <strong class="text-main lang" data-en="Children's Privacy:" data-bn="শিশুদের গোপনীয়তা:">শিশুদের গোপনীয়তা:</strong>
-                        <span class="lang" data-en="Account registration is intended for users aged 13 and above. We do not knowingly collect personal data from children under 13." data-bn="অ্যাকাউন্ট নিবন্ধন ১৩ বছর ও তার বেশি বয়সীদের জন্য প্রযোজ্য। ১৩ বছরের কম বয়সী শিশুদের তথ্য জেনেশুনে সংগ্রহ করা হয় না।">অ্যাকাউন্ট নিবন্ধন ১৩ বছর ও তার বেশি বয়সীদের জন্য প্রযোজ্য। ১৩ বছরের কম বয়সী শিশুদের তথ্য জেনেশুনে সংগ্রহ করা হয় না।</span>
+                        <strong class="text-main">Google Firebase (Authentication &amp; FCM):</strong>
+                        <span class="lang" data-en="Used strictly for secure Google Sign-In authentication and Push Notifications (FCM)." data-bn="নিরাপদ Google Sign-In অথেনটিকেশন এবং পুশ নোটিফিকেশন (FCM) পাঠানোর জন্য ব্যবহৃত হয়।">নিরাপদ Google Sign-In অথেনটিকেশন এবং পুশ নোটিফিকেশন (FCM) পাঠানোর জন্য ব্যবহৃত হয়।</span>
+                        <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" class="text-danger text-decoration-none fw-semibold">Firebase Privacy Policy</a>
+                    </li>
+                    <li>
+                        <strong class="text-main">Google Play Services (Credentials &amp; Location):</strong>
+                        <span class="lang" data-en="Used for Android Google Sign-In credentials and foreground device location resolution." data-bn="Android ডিভাইসে Google Sign-In ক্রেডেনশিয়াল ও ফোরগ্রাউন্ড লোকেশন নির্ণয়ের জন্য ব্যবহৃত হয়।">Android ডিভাইসে Google Sign-In ক্রেডেনশিয়াল ও ফোরগ্রাউন্ড লোকেশন নির্ণয়ের জন্য ব্যবহৃত হয়।</span>
+                        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-danger text-decoration-none fw-semibold">Google Privacy Policy</a>
+                    </li>
+                    <li>
+                        <strong class="text-main">OpenStreetMap / Leaflet Map Tiles:</strong>
+                        <span class="lang" data-en="Used to render interactive emergency service locations and route directions on the Live Map." data-bn="লাইভ ম্যাপে জরুরি সেবার অবস্থান ও রুট দিকনির্দেশনা প্রদর্শনের জন্য ব্যবহৃত হয়।">লাইভ ম্যাপে জরুরি সেবার অবস্থান ও রুট দিকনির্দেশনা প্রদর্শনের জন্য ব্যবহৃত হয়।</span>
+                        <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer" class="text-danger text-decoration-none fw-semibold">OSM Privacy Policy</a>
                     </li>
                 </ul>
             </div>
         </div>
 
         <div class="col-12" id="sec-safety-table">
-            <div class="policy-section-card p-4">
+            <div class="policy-section-card p-3 p-sm-4">
                 <div class="d-flex align-items-center gap-3 mb-3">
                     <span class="policy-icon-badge bg-primary-subtle text-primary"><i class="fa-solid fa-table-list"></i></span>
                     <h5 class="fw-bold text-main mb-0 lang" data-en="5. Google Play Data Safety Summary" data-bn="৫. Google Play ডেটা সেফটি সারাংশ">৫. Google Play ডেটা সেফটি সারাংশ</h5>
@@ -253,48 +301,55 @@
                     <table class="table policy-table mb-0">
                         <thead>
                             <tr>
-                                <th class="lang" data-en="Data Type" data-bn="তথ্যের ধরন">তথ্যের ধরন</th>
+                                <th class="lang" data-en="Data Category & Type" data-bn="তথ্যের শ্রেণি ও ধরন">তথ্যের শ্রেণি ও ধরন</th>
+                                <th class="lang" data-en="Processing & Storage" data-bn="সংরক্ষণ পদ্ধতি">সংরক্ষণ পদ্ধতি</th>
                                 <th class="lang" data-en="Purpose" data-bn="ব্যবহারের উদ্দেশ্য">ব্যবহারের উদ্দেশ্য</th>
-                                <th class="lang" data-en="Sold / Shared for Ads?" data-bn="বিজ্ঞাপনের জন্য বিক্রি/শেয়ার?">বিজ্ঞাপনের জন্য বিক্রি/শেয়ার?</th>
-                                <th class="lang" data-en="Optional / User Control" data-bn="ইউজার কন্ট্রোল">ইউজার কন্ট্রোল</th>
+                                <th class="lang" data-en="Sold / Ads?" data-bn="বিক্রি / বিজ্ঞাপন?">বিক্রি / বিজ্ঞাপন?</th>
+                                <th class="lang" data-en="User Control" data-bn="ইউজার কন্ট্রোল">ইউজার কন্ট্রোল</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="Personal Info (Name, Email, Phone, User IDs, Address)" data-bn="ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, ইউজার আইডি, ঠিকানা)">ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, ইউজার আইডি, ঠিকানা)</td>
-                                <td class="lang" data-en="Account login (Firebase UID), donor/post district & area, Family Circle" data-bn="অ্যাকাউন্ট লগইন (Firebase UID), ডোনার/পোস্ট এলাকা ও Family Circle">অ্যাকাউন্ট লগইন (Firebase UID), ডোনার/পোস্ট এলাকা ও Family Circle</td>
-                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
-                                <td class="lang" data-en="Deletable anytime" data-bn="যেকোনো সময় মুছে ফেলা যায়">যেকোনো সময় মুছে ফেলা যায়</td>
+                                <td class="fw-semibold text-main lang" data-en="Personal Info (Name, Email, Phone, Firebase UID, District/Area)" data-bn="ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, Firebase UID, জেলা/এলাকা)">ব্যক্তিগত তথ্য (নাম, ইমেইল, ফোন, Firebase UID, জেলা/এলাকা)</td>
+                                <td class="lang" data-en="Stored (Account)" data-bn="সংরক্ষিত (অ্যাকাউন্ট)">সংরক্ষিত (অ্যাকাউন্ট)</td>
+                                <td class="lang" data-en="Account authentication, donor/post area display, Family Circle" data-bn="অ্যাকাউন্ট লগইন, ডোনার/পোস্ট এলাকা ও Family Circle">অ্যাকাউন্ট লগইন, ডোনার/পোস্ট এলাকা ও Family Circle</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2 py-1 lang" data-en="No" data-bn="না">না</span></td>
+                                <td class="lang" data-en="Editable & deletable anytime" data-bn="যেকোনো সময় সংশোধন ও ডিলিটযোগ্য">যেকোনো সময় সংশোধন ও ডিলিটযোগ্য</td>
                             </tr>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="Health Info (Blood Group)" data-bn="স্বাস্থ্য তথ্য (রক্তের গ্রুপ)">স্বাস্থ্য তথ্য (রক্তের গ্রুপ)</td>
-                                <td class="lang" data-en="Voluntary blood group & donor status for donation matching (no medical diagnosis)" data-bn="রক্তদান সমন্বয়ের জন্য রক্তের গ্রুপ ও প্রাপ্যতা (কোনো চিকিৎসা সেবা নয়)">রক্তদান সমন্বয়ের জন্য রক্তের গ্রুপ ও প্রাপ্যতা (কোনো চিকিৎসা সেবা নয়)</td>
-                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
-                                <td class="lang" data-en="Optional & deletable" data-bn="ঐচ্ছিক ও মুছে ফেলা যায়">ঐচ্ছিক ও মুছে ফেলা যায়</td>
+                                <td class="fw-semibold text-main lang" data-en="Health Info (Voluntary Blood Group & Availability)" data-bn="স্বাস্থ্য তথ্য (স্বেচ্ছাসেবী রক্তের গ্রুপ ও প্রাপ্যতা)">স্বাস্থ্য তথ্য (স্বেচ্ছাসেবী রক্তের গ্রুপ ও প্রাপ্যতা)</td>
+                                <td class="lang" data-en="Stored (Optional)" data-bn="সংরক্ষিত (ঐচ্ছিক)">সংরক্ষিত (ঐচ্ছিক)</td>
+                                <td class="lang" data-en="Peer-to-peer voluntary blood donor matching only (non-medical)" data-bn="স্বেচ্ছাসেবী রক্তদাতা সমন্বয় (চিকিৎসা সেবা নয়)">স্বেচ্ছাসেবী রক্তদাতা সমন্বয় (চিকিৎসা সেবা নয়)</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2 py-1 lang" data-en="No" data-bn="না">না</span></td>
+                                <td class="lang" data-en="Optional; donor profile deletable" data-bn="ঐচ্ছিক; ডোনার প্রোফাইল ডিলিটযোগ্য">ঐচ্ছিক; ডোনার প্রোফাইল ডিলিটযোগ্য</td>
                             </tr>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="Precise & Approximate Location" data-bn="নিখুঁত ও আনুমানিক লোকেশন (Precise & Approximate)">নিখুঁত ও আনুমানিক লোকেশন (Precise & Approximate)</td>
-                                <td class="lang" data-en="Nearby emergency services, route directions & Family SOS (while using the app only, no background tracking)" data-bn="নিকটস্থ জরুরি সেবা, রুট দিকনির্দেশনা ও Family SOS (শুধুমাত্র অ্যাপ ব্যবহারকালে, ব্যাকগ্রাউন্ড ট্র্যাকিং নয়)">নিকটস্থ জরুরি সেবা, রুট দিকনির্দেশনা ও Family SOS (শুধুমাত্র অ্যাপ ব্যবহারকালে, ব্যাকগ্রাউন্ড ট্র্যাকিং নয়)</td>
-                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
-                                <td class="lang" data-en="Optional; prompt on action" data-bn="ঐচ্ছিক; শুধু প্রয়োজনে অনুমোদন">ঐচ্ছিক; শুধু প্রয়োজনে অনুমোদন</td>
+                                <td class="fw-semibold text-main lang" data-en="Location (Precise & Approximate — Foreground Only)" data-bn="লোকেশন (নিখুঁত ও আনুমানিক — শুধু ফোরগ্রাউন্ড)">লোকেশন (নিখুঁত ও আনুমানিক — শুধু ফোরগ্রাউন্ড)</td>
+                                <td class="lang" data-en="Ephemeral (On-Demand); SOS shared only on trigger" data-bn="তাৎক্ষণিক (Ephemeral); SOS শুধু ট্রিগারে শেয়ার">তাৎক্ষণিক (Ephemeral); SOS শুধু ট্রিগারে শেয়ার</td>
+                                <td class="lang" data-en="Nearby services, Live Map routes, user-triggered Family SOS" data-bn="নিকটস্থ সেবা, লাইভ ম্যাপ রুট ও Family SOS">নিকটস্থ সেবা, লাইভ ম্যাপ রুট ও Family SOS</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2 py-1 lang" data-en="No" data-bn="না">না</span></td>
+                                <td class="lang" data-en="Optional; disable anytime in OS settings" data-bn="ঐচ্ছিক; ডিভাইস সেটিংস থেকে বন্ধযোগ্য">ঐচ্ছিক; ডিভাইস সেটিংস থেকে বন্ধযোগ্য</td>
                             </tr>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="Photos" data-bn="ছবি">ছবি</td>
-                                <td class="lang" data-en="Missing alert identification images & profile avatar" data-bn="নিখোঁজ শনাক্তকরণ ছবি ও প্রোফাইল অ্যাভাটার">নিখোঁজ শনাক্তকরণ ছবি ও প্রোফাইল অ্যাভাটার</td>
-                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
-                                <td class="lang" data-en="Voluntary upload only" data-bn="সম্পূর্ণ ঐচ্ছিক আপলোড">সম্পূর্ণ ঐচ্ছিক আপলোড</td>
+                                <td class="fw-semibold text-main lang" data-en="Photos (Missing Alerts & Profile Avatar)" data-bn="ছবি (নিখোঁজ সংবাদ ও প্রোফাইল অ্যাভাটার)">ছবি (নিখোঁজ সংবাদ ও প্রোফাইল অ্যাভাটার)</td>
+                                <td class="lang" data-en="Stored (Optional)" data-bn="সংরক্ষিত (ঐচ্ছিক)">সংরক্ষিত (ঐচ্ছিক)</td>
+                                <td class="lang" data-en="Missing person identification & profile avatar" data-bn="নিখোঁজ শনাক্তকরণ ও প্রোফাইল ছবি">নিখোঁজ শনাক্তকরণ ও প্রোফাইল ছবি</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2 py-1 lang" data-en="No" data-bn="না">না</span></td>
+                                <td class="lang" data-en="Voluntary upload; individually removable" data-bn="ঐচ্ছিক আপলোড; আলাদাভাবে ডিলিটযোগ্য">ঐচ্ছিক আপলোড; আলাদাভাবে ডিলিটযোগ্য</td>
                             </tr>
                             <tr>
-                                <td class="fw-semibold text-main lang" data-en="App Activity (User-Generated Content)" data-bn="অ্যাপ অ্যাক্টিভিটি (ইউজার-জেনারেটেড কনটেন্ট)">অ্যাপ অ্যাক্টিভিটি (ইউজার-জেনারেটেড কনটেন্ট)</td>
-                                <td class="lang" data-en="Voluntary blood requests, donor profiles, traffic/missing alerts & directory posts" data-bn="রক্তের আবেদন, ডোনার প্রোফাইল, ট্রাফিক/নিখোঁজ সংবাদ ও ডিরেক্টরি পোস্ট">রক্তের আবেদন, ডোনার প্রোফাইল, ট্রাফিক/নিখোঁজ সংবাদ ও ডিরেক্টরি পোস্ট</td>
-                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
-                                <td class="lang" data-en="Voluntary & removable" data-bn="ঐচ্ছিক ও অপসারণযোগ্য">ঐচ্ছিক ও অপসারণযোগ্য</td>
+                                <td class="fw-semibold text-main lang" data-en="App Activity (Blood, Traffic & Missing Posts)" data-bn="অ্যাপ অ্যাক্টিভিটি (রক্ত, ট্রাফিক ও নিখোঁজ পোস্ট)">অ্যাপ অ্যাক্টিভিটি (রক্ত, ট্রাফিক ও নিখোঁজ পোস্ট)</td>
+                                <td class="lang" data-en="Stored (User-Generated)" data-bn="সংরক্ষিত (ইউজার-জেনারেটেড)">সংরক্ষিত (ইউজার-জেনারেটেড)</td>
+                                <td class="lang" data-en="Community blood requests, traffic & missing alerts" data-bn="কমিউনিটি রক্তের আবেদন, ট্রাফিক ও নিখোঁজ সতর্কতা">কমিউনিটি রক্তের আবেদন, ট্রাফিক ও নিখোঁজ সতর্কতা</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2 py-1 lang" data-en="No" data-bn="না">না</span></td>
+                                <td class="lang" data-en="Individual posts removable anytime" data-bn="যেকোনো পোস্ট আলাদাভাবে মুছে ফেলা যায়">যেকোনো পোস্ট আলাদাভাবে মুছে ফেলা যায়</td>
                             </tr>
                             <tr>
                                 <td class="fw-semibold text-main lang" data-en="Device or Other IDs (FCM Token)" data-bn="ডিভাইস ও অন্যান্য আইডি (FCM টোকেন)">ডিভাইস ও অন্যান্য আইডি (FCM টোকেন)</td>
-                                <td class="lang" data-en="Push notifications for SOS, blood requests & emergency alerts" data-bn="SOS, রক্তের আবেদন ও জরুরি পুশ নোটিফিকেশন">SOS, রক্তের আবেদন ও জরুরি পুশ নোটিফিকেশন</td>
-                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 lang" data-en="No" data-bn="না">না</span></td>
-                                <td class="lang" data-en="Opt-out in device settings" data-bn="ডিভাইস সেটিংস থেকে বন্ধ করা যায়">ডিভাইস সেটিংস থেকে বন্ধ করা যায়</td>
+                                <td class="lang" data-en="Stored (Session/Device)" data-bn="সংরক্ষিত (ডিভাইস)">সংরক্ষিত (ডিভাইস)</td>
+                                <td class="lang" data-en="Push notifications for SOS, blood requests & alerts" data-bn="SOS, রক্তের আবেদন ও জরুরি পুশ নোটিফিকেশন">SOS, রক্তের আবেদন ও জরুরি পুশ নোটিফিকেশন</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-2 py-1 lang" data-en="No" data-bn="না">না</span></td>
+                                <td class="lang" data-en="Opt-out in device settings; purged on delete" data-bn="সেটিংস থেকে বন্ধযোগ্য; ডিলিটে মুছে যায়">সেটিংস থেকে বন্ধযোগ্য; ডিলিটে মুছে যায়</td>
                             </tr>
                         </tbody>
                     </table>
@@ -302,29 +357,37 @@
             </div>
         </div>
 
-        <div class="col-12" id="sec-deletion">
-            <div class="policy-section-card p-4">
+        <div class="col-12" id="account-deletion">
+            <div class="policy-section-card p-3 p-sm-4" id="sec-deletion">
                 <div class="row align-items-center g-3">
                     <div class="col-12 col-lg-8">
-                        <div class="d-flex align-items-center gap-3 mb-2">
-                            <span class="policy-icon-badge bg-warning-subtle text-warning"><i class="fa-solid fa-circle-info"></i></span>
-                            <h5 class="fw-bold text-main mb-0 lang" data-en="6. Public Directory Notice & Account Deletion" data-bn="৬. ডিরেক্টরি ডিসক্লেইমার ও অ্যাকাউন্ট ডিলিট">৬. ডিরেক্টরি ডিসক্লেইমার ও অ্যাকাউন্ট ডিলিট</h5>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="policy-icon-badge bg-warning-subtle text-warning"><i class="fa-solid fa-user-xmark"></i></span>
+                            <h5 class="fw-bold text-main mb-0 lang" data-en="6. Data Retention, Full Account Deletion & Partial Deletion" data-bn="৬. তথ্য সংরক্ষণকাল, সম্পূর্ণ অ্যাকাউন্ট ডিলিট ও আংশিক তথ্য মুছে ফেলা">৬. তথ্য সংরক্ষণকাল, সম্পূর্ণ অ্যাকাউন্ট ডিলিট ও আংশিক তথ্য মুছে ফেলা</h5>
                         </div>
-                        <p class="text-sub small mb-2" style="line-height: 1.7;">
-                            <strong class="text-main lang" data-en="Non-Government Disclaimer:" data-bn="বেসরকারি নাগরিক প্ল্যাটফর্ম:">বেসরকারি নাগরিক প্ল্যাটফর্ম:</strong>
-                            <span class="lang" data-en="Proyojon is an independent citizen emergency directory and voluntary blood network. All national helplines (999, 333, 109, 16263) are public domain numbers; this platform is not affiliated with any government or law enforcement agency." data-bn="প্রয়োজন একটি স্বাধীন নাগরিক জরুরি সেবা ডিরেক্টরি ও স্বেচ্ছাসেবী ব্লাড নেটওয়ার্ক। ৯৯৯, ৩৩৩, ১০৯ ও ১৬২৬৩ সহ সকল হটলাইন নম্বর পাবলিক ডোমেইনের অন্তর্ভুক্ত; এটি কোনো সরকারি বা আইনপ্রয়োগকারী সংস্থা নয়।">প্রয়োজন একটি স্বাধীন নাগরিক জরুরি সেবা ডিরেক্টরি ও স্বেচ্ছাসেবী ব্লাড নেটওয়ার্ক। ৯৯৯, ৩৩৩, ১০৯ ও ১৬২৬৩ সহ সকল হটলাইন নম্বর পাবলিক ডোমেইনের অন্তর্ভুক্ত; এটি কোনো সরকারি বা আইনপ্রয়োগকারী সংস্থা নয়।</span>
-                        </p>
-                        <p class="text-sub small mb-0" style="line-height: 1.7;">
-                            <strong class="text-main lang" data-en="Account Deletion (In-App & Web):" data-bn="অ্যাকাউন্ট ডিলিট (অ্যাপ ও ওয়েব):">অ্যাকাউন্ট ডিলিট (অ্যাপ ও ওয়েব):</strong>
-                            <span class="lang" data-en="You can permanently delete your account, blood donor profile, Family Circle links, SOS alerts, and FCM token anytime from your Profile / App Settings. If you uninstalled the app, submit a deletion request via our Account Deletion page or email tanvirhosseain50@gmail.com." data-bn="আপনি যেকোনো সময় প্রোফাইল বা অ্যাপ সেটিংস থেকে আপনার অ্যাকাউন্ট, রক্তদাতা প্রোফাইল, Family Circle সংযোগ, SOS অ্যালার্ট ও FCM টোকেন স্থায়ীভাবে মুছে ফেলতে পারবেন। অ্যাপ আনইনস্টল করলে আমাদের অ্যাকাউন্ট ডিলিট পেজ অথবা tanvirhosseain50@gmail.com ইমেইলের মাধ্যমে অনুরোধ পাঠাতে পারবেন।">আপনি যেকোনো সময় প্রোফাইল বা অ্যাপ সেটিংস থেকে আপনার অ্যাকাউন্ট, রক্তদাতা প্রোফাইল, Family Circle সংযোগ, SOS অ্যালার্ট ও FCM টোকেন স্থায়ীভাবে মুছে ফেলতে পারবেন। অ্যাপ আনইনস্টল করলে আমাদের অ্যাকাউন্ট ডিলিট পেজ অথবা tanvirhosseain50@gmail.com ইমেইলের মাধ্যমে অনুরোধ পাঠাতে পারবেন।</span>
-                        </p>
+                        <ul class="text-sub policy-list ps-3 mb-0">
+                            <li>
+                                <strong class="text-main lang" data-en="Retention & 30-Day Permanent Purge:" data-bn="সংরক্ষণকাল ও ৩০ দিনের মধ্যে স্থায়ীভাবে মুছে ফেলা:">সংরক্ষণকাল ও ৩০ দিনের মধ্যে স্থায়ীভাবে মুছে ফেলা:</strong>
+                                <span class="lang" data-en="We retain your account and user-generated data only while your account remains active. Once you delete your account or submit a deletion request, all associated personal data, donor profile, Family Circle links, SOS records, uploaded photos, and FCM tokens are permanently purged within 30 days." data-bn="আপনার অ্যাকাউন্ট সক্রিয় থাকা পর্যন্তই তথ্য সংরক্ষিত থাকে। অ্যাকাউন্ট ডিলিট বা ডিলিটের অনুরোধ করার পর সর্বোচ্চ ৩০ দিনের মধ্যে আপনার সকল ব্যক্তিগত তথ্য, ডোনার প্রোফাইল, Family Circle সংযোগ, SOS রেকর্ড, আপলোড করা ছবি ও FCM টোকেন স্থায়ীভাবে মুছে ফেলা হয়।">আপনার অ্যাকাউন্ট সক্রিয় থাকা পর্যন্তই তথ্য সংরক্ষিত থাকে। অ্যাকাউন্ট ডিলিট বা ডিলিটের অনুরোধ করার পর সর্বোচ্চ ৩০ দিনের মধ্যে আপনার সকল ব্যক্তিগত তথ্য, ডোনার প্রোফাইল, Family Circle সংযোগ, SOS রেকর্ড, আপলোড করা ছবি ও FCM টোকেন স্থায়ীভাবে মুছে ফেলা হয়।</span>
+                            </li>
+                            <li>
+                                <strong class="text-main lang" data-en="Full Account Deletion (In-App & Web):" data-bn="সম্পূর্ণ অ্যাকাউন্ট ডিলিট (অ্যাপ ও ওয়েব):">সম্পূর্ণ অ্যাকাউন্ট ডিলিট (অ্যাপ ও ওয়েব):</strong>
+                                <span class="lang" data-en="You can permanently delete your entire account anytime directly from Profile / App Settings. If you have uninstalled the app, you can submit a deletion request without logging in on our public Account Deletion page or by emailing tanvirhossain50@gmail.com." data-bn="আপনি যেকোনো সময় প্রোফাইল বা অ্যাপ সেটিংস থেকে সরাসরি আপনার সম্পূর্ণ অ্যাকাউন্ট ডিলিট করতে পারবেন। অ্যাপ আনইনস্টল করলে লগইন ছাড়াই আমাদের পাবলিক অ্যাকাউন্ট ডিলিট পেজ থেকে অথবা tanvirhossain50@gmail.com ইমেইলে অনুরোধ পাঠাতে পারবেন।">আপনি যেকোনো সময় প্রোফাইল বা অ্যাপ সেটিংস থেকে সরাসরি আপনার সম্পূর্ণ অ্যাকাউন্ট ডিলিট করতে পারবেন। অ্যাপ আনইনস্টল করলে লগইন ছাড়াই আমাদের পাবলিক অ্যাকাউন্ট ডিলিট পেজ থেকে অথবা tanvirhossain50@gmail.com ইমেইলে অনুরোধ পাঠাতে পারবেন।</span>
+                            </li>
+                            <li>
+                                <strong class="text-main lang" data-en="Partial Data Deletion (Without Deleting Account):" data-bn="আংশিক তথ্য মুছে ফেলা (অ্যাকাউন্ট ডিলিট না করেই):">আংশিক তথ্য মুছে ফেলা (অ্যাকাউন্ট ডিলিট না করেই):</strong>
+                                <span class="lang" data-en="You may remove individual items—such as your voluntary blood donor listing, blood request posts, traffic/missing alerts, uploaded photos, or Family Circle member links—anytime from your Profile or post controls, or by emailing tanvirhossain50@gmail.com, while keeping your main account active." data-bn="মূল অ্যাকাউন্ট সচল রেখেও আপনি যেকোনো সময় প্রোফাইল বা পোস্ট ম্যানেজমেন্ট থেকে আপনার রক্তদাতা প্রোফাইল, রক্তের আবেদন, ট্রাফিক/নিখোঁজ পোস্ট, আপলোড করা ছবি বা Family Circle সংযোগ আলাদাভাবে মুছে ফেলতে পারবেন অথবা tanvirhossain50@gmail.com-এ ইমেইল করতে পারবেন।">মূল অ্যাকাউন্ট সচল রেখেও আপনি যেকোনো সময় প্রোফাইল বা পোস্ট ম্যানেজমেন্ট থেকে আপনার রক্তদাতা প্রোফাইল, রক্তের আবেদন, ট্রাফিক/নিখোঁজ পোস্ট, আপলোড করা ছবি বা Family Circle সংযোগ আলাদাভাবে মুছে ফেলতে পারবেন অথবা tanvirhossain50@gmail.com-এ ইমেইল করতে পারবেন।</span>
+                            </li>
+                        </ul>
                     </div>
                     <div class="col-12 col-lg-4 d-flex flex-column gap-2 align-items-lg-end">
-                        <a href="{{ route('delete.account') }}" class="btn btn-danger rounded-pill px-4 py-2.5 fw-bold d-inline-flex align-items-center gap-2">
+                        <a href="{{ route('delete.account') }}" class="btn btn-danger rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
                             <i class="fa-solid fa-user-xmark"></i>
                             <span class="lang" data-en="Account Deletion Page" data-bn="অ্যাকাউন্ট ডিলিট পেজ">অ্যাকাউন্ট ডিলিট পেজ</span>
                         </a>
-                        <span class="small text-sub">Support: <a href="mailto:tanvirhosseain50@gmail.com" class="text-decoration-none text-sub">tanvirhosseain50@gmail.com</a> • SolveIT BD</span>
+                        <span class="text-sub" style="font-size: 0.875rem;">
+                            Support: <a href="mailto:tanvirhossain50@gmail.com" class="text-decoration-none text-main fw-semibold">tanvirhossain50@gmail.com</a> • Solve IT BD
+                        </span>
                     </div>
                 </div>
             </div>
