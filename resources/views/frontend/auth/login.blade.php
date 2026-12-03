@@ -5,7 +5,6 @@
 @section('css')
 <link rel="preconnect" href="https://www.gstatic.com">
 <style>
-    
     :root {
         --auth-primary: #ef4444;
         --auth-primary-hover: #dc2626;
@@ -32,7 +31,6 @@
         --auth-input-border: #27272a;
     }
 
-    
     .auth-wrapper {
         min-height: calc(100vh - 170px);
         display: flex;
@@ -41,7 +39,6 @@
         padding: 10px 0 40px;
     }
 
-    
     .top-back-btn {
         width: 40px;
         height: 40px;
@@ -63,7 +60,6 @@
         box-shadow: none;
     }
 
-    
     .auth-hero-card {
         background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
         border-radius: 28px;
@@ -139,7 +135,6 @@
         flex-shrink: 0;
     }
 
-    
     @media (max-width: 991.98px) {
         .auth-wrapper {
             min-height: auto;
@@ -177,7 +172,6 @@
         }
     }
 
-    
     .auth-segmented-pill {
         background: var(--auth-input-bg);
         border: 1px solid var(--auth-input-border);
@@ -213,7 +207,6 @@
         color: #ffffff;
     }
 
-    
     .auth-field {
         margin-bottom: 18px;
     }
@@ -276,7 +269,6 @@
         color: var(--auth-text-main);
     }
 
-    
     .btn-auth-submit {
         width: 100%;
         background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
@@ -335,7 +327,6 @@
         transform: scale(0.98);
     }
 
-    
     .auth-divider {
         display: flex;
         align-items: center;
@@ -356,7 +347,6 @@
         padding: 0 14px;
     }
 
-    
     .auth-security-notice {
         display: flex;
         align-items: center;
@@ -368,7 +358,6 @@
         text-align: center;
     }
 
-    
     .mobile-brand-icon {
         width: 58px;
         height: 58px;
@@ -396,18 +385,17 @@
         <a href="{{ url('/') }}" class="top-back-btn" data-turbo="false" title="Back">
             <i class="fa-solid fa-arrow-left"></i>
         </a>
-        <h6 class="mb-0 fw-bold text-truncate lang" data-en="Proyojon" data-bn="প্রয়োজন" style="max-width: 180px;">প্রয়োজন</h6>
+        <h6 class="mb-0 fw-bold text-truncate lang" data-en="Proyojon" data-bn="প্রয়োজন" style="max-width: 180px;">প্রয়োজন</h6>
     </div>
     <div class="d-flex align-items-center gap-2">
-        <button class="top-back-btn fw-bold" onclick="changeLang(localStorage.getItem('app_lang') === 'en' ? 'bn' : 'en')" id="currentLang" style="font-size: 0.8rem;">BN</button>
-        <button class="top-back-btn" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+        <button type="button" class="top-back-btn fw-bold" id="authLangToggle" style="font-size: 0.8rem;">BN</button>
+        <button type="button" class="top-back-btn" id="authThemeToggle"><i class="fa-solid fa-moon"></i></button>
     </div>
 </div>
 @endsection
 
 @section('content')
 <div class="site-main-container inner-page-container auth-page-container py-2 py-lg-4">
-    
     <div class="d-none d-lg-flex justify-content-between align-items-center mb-4">
         <div>
             <nav aria-label="breadcrumb">
@@ -426,31 +414,27 @@
         </div>
     </div>
 
-    
     <div class="auth-wrapper">
         <div class="container-fluid px-0">
             <div class="row g-4 align-items-stretch justify-content-center">
-                
-                
                 <div class="col-lg-6 col-xl-5 d-none d-lg-block">
                     <div class="auth-hero-card">
                         <div class="auth-hero-glow"></div>
                         <div class="auth-hero-glow-2"></div>
-                        
+
                         <div class="position-relative z-1">
                             <div class="brand-badge mb-3">
                                 <i class="fa-solid fa-shield-heart text-danger"></i>
-                                <span class="lang" data-en="PROYOJON COMMUNITY NETWORK" data-bn="প্রয়োজন কমিউনিটি নেটওয়ার্ক">প্রয়োজন কমিউনিটি নেটওয়ার্ক</span>
+                                <span class="lang" data-en="PROYOJON COMMUNITY NETWORK" data-bn="প্রয়োজন কমিউনিটি নেটওয়ার্ক">প্রয়োজন কমিউনিটি নেটওয়ার্ক</span>
                             </div>
-                            
+
                             <h2 class="fw-900 mb-3 text-white" style="font-size: 2.1rem; line-height: 1.25;">
-                                <span class="lang" data-en="Your All-in-One Lifeline for Emergency Citizen Care." data-bn="জরুরি নাগরিক সেবা ও রক্তদাতা সমন্বয়ের বিশ্বস্ত প্ল্যাটফর্ম।">জরুরি নাগরিক সেবা ও রক্তদাতা সমন্বয়ের বিশ্বস্ত প্ল্যাটফর্ম।</span>
+                                <span class="lang" data-en="Your All-in-One Lifeline for Emergency Citizen Care." data-bn="জরুরি নাগরিক সেবা ও রক্তদাতা সমন্বয়ের বিশ্বস্ত প্ল্যাটফর্ম।">জরুরি নাগরিক সেবা ও রক্তদাতা সমন্বয়ের বিশ্বস্ত প্ল্যাটফর্ম।</span>
                             </h2>
                             <p class="text-white-50 small mb-4" style="line-height: 1.6;">
                                 <span class="lang" data-en="Login to access emergency ambulance contacts, verified blood donors, community traffic updates, and report missing persons in real-time." data-bn="লগইন করে রক্তদাতা খুঁজুন, অ্যাম্বুলেন্স ও জরুরি সেবা নিন, লাইভ ট্রাফিক অবস্থা জানুন এবং জরুরি সন্ধান রিপোর্ট দাখিল করুন।">লগইন করে রক্তদাতা খুঁজুন, অ্যাম্বুলেন্স ও জরুরি সেবা নিন, লাইভ ট্রাফিক অবস্থা জানুন এবং জরুরি সন্ধান রিপোর্ট দাখিল করুন।</span>
                             </p>
 
-                            
                             <div class="d-flex flex-column gap-3 mb-4">
                                 <div class="auth-bento-item">
                                     <div class="auth-bento-icon bg-danger-subtle text-danger">
@@ -458,7 +442,7 @@
                                     </div>
                                     <div>
                                         <h6 class="fw-bold mb-1 text-white lang" data-en="Verified Blood Bank" data-bn="লাইভ ব্লাড ডোনার ব্যাংক">লাইভ ব্লাড ডোনার ব্যাংক</h6>
-                                        <p class="mb-0 text-white-50 small lang" data-en="Find voluntary donors by blood group & district within minutes." data-bn="গ্রুপ ও জেলা অনুযায়ী স্বেচ্ছাসেবী রক্তদাতাদের সরাসরি সন্ধান।">গ্রুপ ও জেলা অনুযায়ী স্বেচ্ছাসেবী রক্তদাতাদের সরাসরি সন্ধান।</p>
+                                        <p class="mb-0 text-white-50 small lang" data-en="Find voluntary donors by blood group & district within minutes." data-bn="গ্রুপ ও জেলা অনুযায়ী স্বেচ্ছাসেবী রক্তদাতাদের সরাসরি সন্ধান।">গ্রুপ ও জেলা অনুযায়ী স্বেচ্ছাসেবী রক্তদাতাদের সরাসরি সন্ধান।</p>
                                     </div>
                                 </div>
 
@@ -468,7 +452,7 @@
                                     </div>
                                     <div>
                                         <h6 class="fw-bold mb-1 text-white lang" data-en="Community Traffic Radar" data-bn="কমিউনিটি ট্রাফিক আপডেট">কমিউনিটি ট্রাফিক আপডেট</h6>
-                                        <p class="mb-0 text-white-50 small lang" data-en="Real-time roadblock, protest & gridlock reports from citizens." data-bn="নাগরিকদের সরাসরি শেয়ার করা জ্যাম ও বিকল্প পথের তথ্য।">নাগরিকদের সরাসরি শেয়ার করা জ্যাম ও বিকল্প পথের তথ্য।</p>
+                                        <p class="mb-0 text-white-50 small lang" data-en="Real-time roadblock, protest & gridlock reports from citizens." data-bn="নাগরিকদের সরাসরি শেয়ার করা জ্যাম ও বিকল্প পথের তথ্য।">নাগরিকদের সরাসরি শেয়ার করা জ্যাম ও বিকল্প পথের তথ্য।</p>
                                     </div>
                                 </div>
 
@@ -484,7 +468,6 @@
                             </div>
                         </div>
 
-                        
                         <div class="position-relative z-1 pt-3 border-top border-white border-opacity-10 d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="fa-solid fa-circle-check text-success fs-5"></i>
@@ -497,32 +480,27 @@
                     </div>
                 </div>
 
-                
                 <div class="col-12 col-md-9 col-lg-6 col-xl-5">
                     <div class="auth-card">
-                        
-                        
                         <div class="d-lg-none text-center mb-3">
                             <img src="{{ asset('icons/proyojon-web-logo.png') }}?v={{ @filemtime(public_path('icons/proyojon-web-logo.png')) }}" alt="Proyojon" class="mx-auto mb-2 d-block shadow-sm" style="width: 56px; height: 56px; border-radius: 16px; object-fit: cover;">
-                            <h4 class="fw-bold mb-1 lang" data-en="Welcome to Proyojon" data-bn="প্রয়োজনে স্বাগতম">প্রয়োজনে স্বাগতম</h4>
-                            <p class="text-sub small mb-3 lang" data-en="Login to access emergency tools & save lives." data-bn="জরুরি সেবা ও ডোনার নেটওয়ার্কে যুক্ত হতে প্রবেশ করুন।">জরুরি সেবা ও ডোনার নেটওয়ার্কে যুক্ত হতে প্রবেশ করুন।</p>
+                            <h4 class="fw-bold mb-1 lang" data-en="Welcome to Proyojon" data-bn="প্রয়োজনে স্বাগতম">প্রয়োজনে স্বাগতম</h4>
+                            <p class="text-sub small mb-3 lang" data-en="Login to access emergency tools & save lives." data-bn="জরুরি সেবা ও ডোনার নেটওয়ার্কে যুক্ত হতে প্রবেশ করুন।">জরুরি সেবা ও ডোনার নেটওয়ার্কে যুক্ত হতে প্রবেশ করুন।</p>
                         </div>
 
-                        
                         <div class="auth-segmented-pill">
-                            <button type="button" class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">
+                            <button type="button" class="auth-tab-btn active" id="tabLoginBtn" data-auth-tab="login">
                                 <i class="fa-solid fa-right-to-bracket"></i>
                                 <span class="lang" data-en="Sign In" data-bn="লগইন">লগইন</span>
                             </button>
-                            <button type="button" class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">
+                            <button type="button" class="auth-tab-btn" id="tabRegisterBtn" data-auth-tab="register">
                                 <i class="fa-solid fa-user-plus"></i>
                                 <span class="lang" data-en="Create Account" data-bn="নতুন অ্যাকাউন্ট">নতুন অ্যাকাউন্ট</span>
                             </button>
                         </div>
 
-                        
                         <div id="loginSection">
-                            <form id="manualLoginForm">
+                            <form id="manualLoginForm" data-endpoint="{{ route('login.manual') }}" data-loading-text="অপেক্ষা করুন..." data-fail-title="লগইন ব্যর্থ">
                                 @csrf
                                 <div class="auth-field">
                                     <label class="auth-field-label lang" data-en="Phone Number" data-bn="মোবাইল নম্বর">মোবাইল নম্বর</label>
@@ -534,12 +512,12 @@
 
                                 <div class="auth-field">
                                     <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <label class="auth-field-label mb-0 lang" data-en="Password" data-bn="পাসওয়ার্ড">পাসওয়ার্ড</label>
+                                        <label class="auth-field-label mb-0 lang" data-en="Password" data-bn="পাসওয়ার্ড">পাসওয়ার্ড</label>
                                     </div>
                                     <div class="auth-input-box">
                                         <input type="password" name="password" id="loginPassword" class="auth-input" placeholder="••••••••" required autocomplete="current-password">
                                         <i class="fa-solid fa-lock auth-input-icon"></i>
-                                        <button type="button" class="auth-password-toggle" onclick="togglePasswordVisibility('loginPassword', 'loginEyeIcon')" title="Show/Hide Password">
+                                        <button type="button" class="auth-password-toggle" data-toggle-password="loginPassword" data-eye-icon="loginEyeIcon" title="Show/Hide Password">
                                             <i class="fa-regular fa-eye" id="loginEyeIcon"></i>
                                         </button>
                                     </div>
@@ -552,9 +530,8 @@
                             </form>
                         </div>
 
-                        
                         <div id="registerSection" style="display: none;">
-                            <form id="manualRegisterForm">
+                            <form id="manualRegisterForm" data-endpoint="{{ route('register.manual') }}" data-loading-text="তৈরি হচ্ছে..." data-fail-title="নিবন্ধন ব্যর্থ">
                                 @csrf
                                 <div class="auth-field">
                                     <label class="auth-field-label lang" data-en="Full Name" data-bn="আপনার পূর্ণ নাম">আপনার পূর্ণ নাম</label>
@@ -573,11 +550,11 @@
                                 </div>
 
                                 <div class="auth-field">
-                                    <label class="auth-field-label lang" data-en="Create Password" data-bn="পাসওয়ার্ড নির্ধারণ করুন">পাসওয়ার্ড নির্ধারণ করুন</label>
+                                    <label class="auth-field-label lang" data-en="Create Password" data-bn="পাসওয়ার্ড নির্ধারণ করুন">পাসওয়ার্ড নির্ধারণ করুন</label>
                                     <div class="auth-input-box">
                                         <input type="password" name="password" id="regPassword" class="auth-input" placeholder="কমপক্ষে ৬ অক্ষর বা সংখ্যা" required autocomplete="new-password">
                                         <i class="fa-solid fa-lock auth-input-icon"></i>
-                                        <button type="button" class="auth-password-toggle" onclick="togglePasswordVisibility('regPassword', 'regEyeIcon')" title="Show/Hide Password">
+                                        <button type="button" class="auth-password-toggle" data-toggle-password="regPassword" data-eye-icon="regEyeIcon" title="Show/Hide Password">
                                             <i class="fa-regular fa-eye" id="regEyeIcon"></i>
                                         </button>
                                     </div>
@@ -590,28 +567,23 @@
                             </form>
                         </div>
 
-                        
                         <div class="auth-divider">
                             <span class="lang" data-en="or continue with" data-bn="অথবা বিকল্প মাধ্যমে">অথবা বিকল্প মাধ্যমে</span>
                         </div>
 
-                        
                         <div>
                             <button type="button" class="btn-auth-google" id="googleLoginBtn">
                                 <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" height="20" alt="Google">
-                                <span class="lang" data-en="Continue with Google" data-bn="গুগল দিয়ে প্রবেশ করুন">গুগল দিয়ে প্রবেশ করুন</span>
+                                <span class="lang" data-en="Continue with Google" data-bn="গুগল দিয়ে প্রবেশ করুন">গুগল দিয়ে প্রবেশ করুন</span>
                             </button>
                         </div>
 
-                        
                         <div class="auth-security-notice">
                             <i class="fa-solid fa-shield-halved text-success"></i>
                             <span class="lang" data-en="Your personal credentials are 100% encrypted & secure." data-bn="আপনার ব্যক্তিগত তথ্য ১০০% এনক্রিপ্ট করা ও সুরক্ষিত।">আপনার ব্যক্তিগত তথ্য ১০০% এনক্রিপ্ট করা ও সুরক্ষিত।</span>
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -655,33 +627,112 @@
         }
     }
 
-    function toggleAuth() {
-        const loginSec = document.getElementById('loginSection');
-        if (loginSec && loginSec.style.display !== 'none') {
-            switchAuthTab('register');
-        } else {
-            switchAuthTab('login');
+    function extractAxiosErrorMessage(err, fallbackMsg) {
+        const errors = err.response?.data?.errors;
+        if (errors && typeof errors === 'object') {
+            const firstKey = Object.keys(errors)[0];
+            if (firstKey && Array.isArray(errors[firstKey]) && errors[firstKey][0]) {
+                return errors[firstKey][0];
+            }
         }
+        return err.response?.data?.message || fallbackMsg;
+    }
+
+    function bindFormSubmit(form, submitBtn) {
+        if (!form || form.dataset.bound === 'true') return;
+        form.dataset.bound = 'true';
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+            const loadingText = form.dataset.loadingText || 'অপেক্ষা করুন...';
+            const failTitle = form.dataset.failTitle || 'ত্রুটি';
+
+            if (submitBtn) {
+                submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-2"></i> ${loadingText}`;
+                submitBtn.disabled = true;
+            }
+
+            axios.post(form.dataset.endpoint, new FormData(form))
+                .then(res => {
+                    if (res.data && res.data.status === 'success') {
+                        window.location.replace(res.data.redirect);
+                        return;
+                    }
+                    if (submitBtn) {
+                        submitBtn.innerHTML = originalHtml;
+                        submitBtn.disabled = false;
+                    }
+                    Swal.fire({
+                        icon: 'error',
+                        title: failTitle,
+                        text: res.data?.message || 'অনুগ্রহ করে আবার চেষ্টা করুন।',
+                        confirmButtonColor: '#ef4444'
+                    });
+                })
+                .catch(err => {
+                    if (submitBtn) {
+                        submitBtn.innerHTML = originalHtml;
+                        submitBtn.disabled = false;
+                    }
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'সার্ভার সমস্যা',
+                        text: extractAxiosErrorMessage(err, 'অনুগ্রহ করে আবার চেষ্টা করুন।'),
+                        confirmButtonColor: '#ef4444'
+                    });
+                });
+        });
     }
 
     function initAuthHandlers() {
         const googleBtn = document.getElementById('googleLoginBtn');
         const defaultGoogleBtnHtml = googleBtn ? googleBtn.innerHTML : '';
 
+        if (googleBtn) {
+            googleBtn.innerHTML = defaultGoogleBtnHtml;
+            googleBtn.disabled = false;
+        }
+
+        document.querySelectorAll('[data-auth-tab]').forEach(btn => {
+            if (btn.dataset.bound === 'true') return;
+            btn.dataset.bound = 'true';
+            btn.addEventListener('click', () => switchAuthTab(btn.dataset.authTab));
+        });
+
+        document.querySelectorAll('[data-toggle-password]').forEach(btn => {
+            if (btn.dataset.bound === 'true') return;
+            btn.dataset.bound = 'true';
+            btn.addEventListener('click', () => togglePasswordVisibility(btn.dataset.togglePassword, btn.dataset.eyeIcon));
+        });
+
+        const langBtn = document.getElementById('authLangToggle');
+        if (langBtn && langBtn.dataset.bound !== 'true' && typeof changeLang === 'function') {
+            langBtn.dataset.bound = 'true';
+            langBtn.addEventListener('click', () => {
+                changeLang(localStorage.getItem('app_lang') === 'en' ? 'bn' : 'en');
+            });
+        }
+
+        const themeBtn = document.getElementById('authThemeToggle');
+        if (themeBtn && themeBtn.dataset.bound !== 'true' && typeof toggleTheme === 'function') {
+            themeBtn.dataset.bound = 'true';
+            themeBtn.addEventListener('click', () => toggleTheme());
+        }
+
         function submitFirebaseToken(idToken, btn, originalContent) {
             axios.post("{{ route('login.google.callback') }}", { firebase_token: idToken })
                 .then(res => {
-                    if (res.data.status === 'success') {
+                    if (res.data && res.data.status === 'success') {
                         window.location.replace(res.data.redirect);
                     } else {
                         if (btn) { btn.innerHTML = originalContent; btn.disabled = false; }
-                        Swal.fire({ icon: 'error', title: 'ত্রুটি', text: res.data.message || 'Login failed.' });
+                        Swal.fire({ icon: 'error', title: 'ত্রুটি', text: res.data?.message || 'Login failed.' });
                     }
                 })
                 .catch(err => {
                     if (btn) { btn.innerHTML = originalContent; btn.disabled = false; }
-                    const errorMsg = err.response?.data?.message || 'Backend authentication failed!';
-                    Swal.fire({ icon: 'error', title: 'ত্রুটি', text: errorMsg });
+                    Swal.fire({ icon: 'error', title: 'ত্রুটি', text: extractAxiosErrorMessage(err, 'Backend authentication failed!') });
                 });
         }
 
@@ -703,7 +754,7 @@
             }
         };
 
-        if (googleBtn && !googleBtn.dataset.bound) {
+        if (googleBtn && googleBtn.dataset.bound !== 'true') {
             googleBtn.dataset.bound = 'true';
             googleBtn.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -753,97 +804,8 @@
             });
         }
 
-        const loginForm = document.getElementById('manualLoginForm');
-        if (loginForm && !loginForm.dataset.bound) {
-            loginForm.dataset.bound = 'true';
-            loginForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const btn = document.getElementById('loginBtn');
-                const originalContent = btn ? btn.innerHTML : '';
-                if (btn) {
-                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> অপেক্ষা করুন...';
-                    btn.disabled = true;
-                }
-
-                const formData = new FormData(loginForm);
-                axios.post("{{ route('login.manual') }}", formData)
-                    .then(res => {
-                        if (res.data.status === 'success') {
-                            window.location.replace(res.data.redirect);
-                        } else {
-                            if (btn) {
-                                btn.innerHTML = originalContent;
-                                btn.disabled = false;
-                            }
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'লগইন ব্যর্থ',
-                                text: res.data.message,
-                                confirmButtonColor: '#ef4444'
-                            });
-                        }
-                    })
-                    .catch(err => {
-                        if (btn) {
-                            btn.innerHTML = originalContent;
-                            btn.disabled = false;
-                        }
-                        const msg = err.response?.data?.message || 'অনুগ্রহ করে আবার চেষ্টা করুন।';
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'সার্ভার সমস্যা',
-                            text: msg,
-                            confirmButtonColor: '#ef4444'
-                        });
-                    });
-            });
-        }
-
-        const regForm = document.getElementById('manualRegisterForm');
-        if (regForm && !regForm.dataset.bound) {
-            regForm.dataset.bound = 'true';
-            regForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const btn = document.getElementById('regBtn');
-                const originalContent = btn ? btn.innerHTML : '';
-                if (btn) {
-                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> তৈরি হচ্ছে...';
-                    btn.disabled = true;
-                }
-
-                const formData = new FormData(regForm);
-                axios.post("{{ route('register.manual') }}", formData)
-                    .then(res => {
-                        if (res.data.status === 'success') {
-                            window.location.replace(res.data.redirect);
-                        } else {
-                            if (btn) {
-                                btn.innerHTML = originalContent;
-                                btn.disabled = false;
-                            }
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'নিবন্ধন ব্যর্থ',
-                                text: res.data.message,
-                                confirmButtonColor: '#ef4444'
-                            });
-                        }
-                    })
-                    .catch(err => {
-                        if (btn) {
-                            btn.innerHTML = originalContent;
-                            btn.disabled = false;
-                        }
-                        const msg = err.response?.data?.message || 'অনুগ্রহ করে আবার চেষ্টা করুন।';
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'সার্ভার সমস্যা',
-                            text: msg,
-                            confirmButtonColor: '#ef4444'
-                        });
-                    });
-            });
-        }
+        bindFormSubmit(document.getElementById('manualLoginForm'), document.getElementById('loginBtn'));
+        bindFormSubmit(document.getElementById('manualRegisterForm'), document.getElementById('regBtn'));
     }
 
     document.removeEventListener('turbo:load', initAuthHandlers);
