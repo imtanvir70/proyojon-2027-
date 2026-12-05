@@ -4,17 +4,48 @@
 @section('css')
 <style>
     .traffic-hero-header {
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #fffbeb 100%);
-        border: 1px solid rgba(15, 23, 42, 0.07);
+        background: linear-gradient(135deg, #ffffff 0%, #fffbeb 55%, #fef2f2 100%);
+        border: 1px solid rgba(245, 158, 11, 0.22);
         border-radius: 20px;
         padding: 16px 20px;
-        box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.07);
+        box-shadow: 0 8px 26px -10px rgba(245, 158, 11, 0.16);
+        position: relative;
+        overflow: hidden;
+    }
+    .traffic-hero-header::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);
     }
     [data-theme="dark"] .traffic-hero-header {
-        background: linear-gradient(135deg, #151922 0%, #191e29 65%, #231e14 100%);
-        border-color: rgba(255, 255, 255, 0.07);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        background: linear-gradient(135deg, #151922 0%, #1d1b16 60%, #1f1618 100%);
+        border-color: rgba(245, 158, 11, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
+    .traffic-lights-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(15, 23, 42, 0.06);
+        padding: 4px 9px;
+        border-radius: 999px;
+    }
+    [data-theme="dark"] .traffic-lights-dots {
+        background: rgba(255, 255, 255, 0.08);
+    }
+    .traffic-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+    .traffic-dot.red { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.6); }
+    .traffic-dot.amber { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.6); }
+    .traffic-dot.green { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.6); }
     .traffic-hero-icon {
         width: 46px;
         height: 46px;
@@ -316,6 +347,14 @@
                     <i class="fa-solid fa-traffic-light"></i>
                 </div>
                 <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="traffic-lights-dots" aria-hidden="true">
+                            <span class="traffic-dot red"></span>
+                            <span class="traffic-dot amber"></span>
+                            <span class="traffic-dot green"></span>
+                        </span>
+                        <span class="small fw-bold text-warning">LIVE</span>
+                    </div>
                     <h2 class="fw-bold mb-0 lang traffic-page-title d-none d-lg-block" data-en="Community Traffic Updates" data-bn="কমিউনিটি ট্রাফিক আপডেট">কমিউনিটি ট্রাফিক আপডেট</h2>
                     <h2 class="fw-bold mb-0 lang traffic-page-title d-lg-none" data-en="Traffic Updates" data-bn="ট্রাফিক আপডেট">ট্রাফিক আপডেট</h2>
                     <p class="text-sub small mb-0 mt-1 d-none d-md-block lang" style="font-size: 0.8rem;" data-en="Citizen-reported road congestion, accidents, and disruptions in real time" data-bn="নাগরিকদের সরাসরি দেওয়া জ্যাম, দুর্ঘটনা, জলাবদ্ধতা ও সড়ক অবরোধের রিয়েল-টাইম তথ্য">নাগরিকদের সরাসরি দেওয়া জ্যাম, দুর্ঘটনা, জলাবদ্ধতা ও সড়ক অবরোধের রিয়েল-টাইম তথ্য</p>

@@ -28,7 +28,18 @@ class FamilyCircleController extends Controller
     {
         $user = $this->resolveUser();
         if (!$user) {
-            return response()->json(['success' => false, 'message' => 'অননুমোদিত'], 401);
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'অননুমোদিত'], 401);
+            }
+            return redirect()->route('login');
+        }
+
+        if (!$request->expectsJson() && !$request->ajax()) {
+            return view('frontend.family.index', [
+                'user' => $user,
+                'titleEn' => 'Family Circle & SOS',
+                'titleBn' => 'ফ্যামিলি সার্কেল ও SOS',
+            ]);
         }
 
         $accepted = FamilyConnection::with(['requester', 'receiver'])
@@ -47,7 +58,7 @@ class FamilyCircleController extends Controller
                     'phone' => $member ? $member->phone : 'প্রযোজ্য নয়',
                     'email' => $member ? $member->email : '',
                     'avatar' => $member ? $member->avatar : null,
-                    'connected_at' => $conn->updated_at->diffForHumans(),
+                    'connected_at' => $conn->updated_at ? $conn->updated_at->diffForHumans() : '',
                 ];
             });
 

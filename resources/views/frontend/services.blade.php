@@ -2,7 +2,66 @@
 @section('title', $titleEn . ' - Proyojon')
 
 @section('css')
+@php
+    $svcThemeMap = [
+        'police' => [
+            'accent' => '#2563eb',
+            'accentEnd' => '#1e40af',
+            'lightTint' => '#eff6ff',
+            'darkTint' => '#141d2e',
+            'shadow' => 'rgba(37, 99, 235, 0.36)',
+            'icon' => 'fa-shield-halved',
+        ],
+        'hospital' => [
+            'accent' => '#0891b2',
+            'accentEnd' => '#0e7490',
+            'lightTint' => '#ecfeff',
+            'darkTint' => '#12232b',
+            'shadow' => 'rgba(8, 145, 178, 0.36)',
+            'icon' => 'fa-hospital',
+        ],
+        'ambulance' => [
+            'accent' => '#0284c7',
+            'accentEnd' => '#0369a1',
+            'lightTint' => '#f0f9ff',
+            'darkTint' => '#11202c',
+            'shadow' => 'rgba(2, 132, 199, 0.36)',
+            'icon' => 'fa-truck-medical',
+        ],
+        'fire_service' => [
+            'accent' => '#dc2626',
+            'accentEnd' => '#b91c1c',
+            'lightTint' => '#fff5f5',
+            'darkTint' => '#261519',
+            'shadow' => 'rgba(220, 38, 38, 0.36)',
+            'icon' => 'fa-fire-extinguisher',
+        ],
+        'pharmacy' => [
+            'accent' => '#059669',
+            'accentEnd' => '#047857',
+            'lightTint' => '#ecfdf5',
+            'darkTint' => '#11241e',
+            'shadow' => 'rgba(5, 150, 105, 0.36)',
+            'icon' => 'fa-prescription-bottle-medical',
+        ],
+    ];
+    $svcTheme = $svcThemeMap[$type ?? ''] ?? [
+        'accent' => '#ef4444',
+        'accentEnd' => '#dc2626',
+        'lightTint' => '#fff5f5',
+        'darkTint' => '#23161b',
+        'shadow' => 'rgba(239, 68, 68, 0.36)',
+        'icon' => 'fa-kit-medical',
+    ];
+@endphp
 <style>
+    :root {
+        --svc-accent: {{ $svcTheme['accent'] }};
+        --svc-accent-end: {{ $svcTheme['accentEnd'] }};
+        --svc-light-tint: {{ $svcTheme['lightTint'] }};
+        --svc-dark-tint: {{ $svcTheme['darkTint'] }};
+        --svc-shadow: {{ $svcTheme['shadow'] }};
+    }
     .top-back-btn {
         width: 42px; height: 42px; border-radius: 50%; background: #ffffff; border: 1px solid rgba(0,0,0,0.06);
         display: flex; justify-content: center; align-items: center; color: #0f172a; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
@@ -279,7 +338,7 @@
         100% { background-position: -200% 0; }
     }
     .services-hero-header {
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #fff5f5 100%);
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 58%, var(--svc-light-tint) 100%);
         border: 1px solid rgba(15, 23, 42, 0.07);
         border-radius: 20px;
         padding: 16px 20px;
@@ -288,22 +347,39 @@
         overflow: hidden;
     }
     [data-theme="dark"] .services-hero-header {
-        background: linear-gradient(135deg, #151922 0%, #191e29 65%, #23161b 100%);
-        border-color: rgba(255, 255, 255, 0.07);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        background: linear-gradient(135deg, #151922 0%, #191e29 60%, var(--svc-dark-tint) 100%);
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
     }
     .services-hero-icon {
         width: 46px;
         height: 46px;
         border-radius: 14px;
-        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        background: linear-gradient(135deg, var(--svc-accent) 0%, var(--svc-accent-end) 100%);
         color: #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         font-size: 1.2rem;
-        box-shadow: 0 8px 18px -4px rgba(239, 68, 68, 0.42);
+        box-shadow: 0 8px 18px -4px var(--svc-shadow);
         flex-shrink: 0;
+    }
+    .services-add-btn {
+        background: linear-gradient(135deg, var(--svc-accent) 0%, var(--svc-accent-end) 100%) !important;
+        border: none !important;
+        color: #ffffff !important;
+        box-shadow: 0 6px 16px -4px var(--svc-shadow) !important;
+    }
+    .view-mode-btn.active {
+        background: linear-gradient(135deg, var(--svc-accent) 0%, var(--svc-accent-end) 100%) !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 12px -2px var(--svc-shadow) !important;
+    }
+    .service-cat-link.active,
+    .service-chip.active {
+        border-color: var(--svc-accent) !important;
+        background: linear-gradient(135deg, var(--svc-accent) 0%, var(--svc-accent-end) 100%) !important;
+        color: #ffffff !important;
     }
     .services-sticky-header {
         position: sticky;
@@ -1688,7 +1764,7 @@
         <div class="d-flex align-items-center justify-content-between gap-2">
             <div class="d-flex align-items-center gap-3">
                 <div class="services-hero-icon d-none d-sm-inline-flex">
-                    <i class="fa-solid fa-kit-medical"></i>
+                    <i class="fa-solid {{ $svcTheme['icon'] }}"></i>
                 </div>
                 <div>
                     <h2 class="fw-bold mb-0 lang services-page-title" id="servicesPageTitle" style="line-height: 1.3; letter-spacing: -0.01em;" data-en="{{ $titleEn }}" data-bn="{{ $titleBn }}">{{ $titleBn }}</h2>
@@ -1698,12 +1774,12 @@
 
             <div class="d-lg-none flex-shrink-0">
                 @auth
-                    <button type="button" onclick="openAddServiceModal()" class="btn btn-danger btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1 shadow-sm" style="height: 34px; font-size: 0.78rem;">
+                    <button type="button" onclick="openAddServiceModal()" class="btn services-add-btn btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1 shadow-sm" style="height: 34px; font-size: 0.78rem;">
                         <i class="fa-solid fa-plus-circle"></i>
                         <span class="lang" data-en="Add Service" data-bn="সেবা যোগ করুন">সেবা যোগ করুন</span>
                     </button>
                 @else
-                    <a href="{{ route('login') }}" class="btn btn-danger btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1 shadow-sm" style="height: 34px; font-size: 0.78rem;">
+                    <a href="{{ route('login') }}" class="btn services-add-btn btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1 shadow-sm" style="height: 34px; font-size: 0.78rem;">
                         <i class="fa-solid fa-plus-circle"></i>
                         <span class="lang" data-en="Login to Add" data-bn="সেবা যোগ করুন">সেবা যোগ করুন</span>
                     </a>
@@ -1725,12 +1801,12 @@
 
             <div class="d-none d-lg-inline-flex align-items-center gap-2">
                 @auth
-                    <button type="button" onclick="openAddServiceModal()" class="btn btn-danger btn-sm rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm" style="height: 38px;">
+                    <button type="button" onclick="openAddServiceModal()" class="btn services-add-btn btn-sm rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm" style="height: 38px;">
                         <i class="fa-solid fa-plus-circle"></i>
                         <span class="lang" data-en="Add Service" data-bn="নতুন সেবা যোগ করুন">নতুন সেবা যোগ করুন</span>
                     </button>
                 @else
-                    <a href="{{ route('login') }}" class="btn btn-danger btn-sm rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm" style="height: 38px;">
+                    <a href="{{ route('login') }}" class="btn services-add-btn btn-sm rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm" style="height: 38px;">
                         <i class="fa-solid fa-plus-circle"></i>
                         <span class="lang" data-en="Login to Add" data-bn="সেবা যোগ করুন">সেবা যোগ করুন</span>
                     </a>
@@ -3263,59 +3339,37 @@
             return;
         }
 
-        navigator.geolocation.getCurrentPosition(async function(position) {
-            var userLat = position.coords.latitude;
-            var userLng = position.coords.longitude;
-            window.currentUserCoords = { lat: userLat, lng: userLng };
+        var gpsPromise = typeof window.getSmartLocation === 'function'
+            ? window.getSmartLocation(true)
+            : new Promise(function(resolve) {
+                navigator.geolocation.getCurrentPosition(
+                    function(p) { resolve({ lat: p.coords.latitude, lng: p.coords.longitude }); },
+                    function() { resolve(null); },
+                    { enableHighAccuracy: true, timeout: 7500, maximumAge: 30000 }
+                );
+            });
 
-            try {
-                var coordStr = JSON.stringify(window.currentUserCoords);
-                sessionStorage.setItem('user_coords', coordStr);
-                localStorage.setItem('user_coords', coordStr);
-            } catch(e) {}
+        gpsPromise.then(function(coords) {
+            if (coords && typeof coords.lat === 'number' && typeof coords.lng === 'number' && !coords.stale) {
+                window.currentUserCoords = { lat: coords.lat, lng: coords.lng };
+                if (autoBtn) autoBtn.classList.add('active-gps');
+                if (btnText) btnText.textContent = isBn ? 'কাছাকাছি সাজানো' : 'Nearest First';
+                isDistanceSorted = true;
+                applyServiceFilters();
 
-            var detectedDiv = 'all';
-            var detectedDist = 'all';
-
-            if (typeof axios !== 'undefined') {
-                try {
-                    var locRes = await axios.get('/services', {
-                        params: { detect_location: 1, lat: userLat, lng: userLng },
+                if (typeof axios !== 'undefined') {
+                    axios.get('/services', {
+                        params: { detect_location: 1, lat: coords.lat, lng: coords.lng },
                         headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
-                    });
-                    if (locRes.data && locRes.data.division && locRes.data.division !== 'all') {
-                        detectedDiv = locRes.data.division;
-                        detectedDist = locRes.data.district || 'all';
-                    }
-                } catch (e) {}
-            }
-
-            currentDivisionFilter = detectedDiv;
-            currentDistrictFilter = detectedDist;
-
-            var divSelect = document.getElementById('divisionFilterSelect');
-            if (divSelect) {
-                divSelect.value = detectedDiv;
-                if (typeof divSelect._rawSelect2Sync === 'function') {
-                    divSelect._rawSelect2Sync();
+                    }).then(function(locRes) {
+                        if (locRes.data && locRes.data.division && locRes.data.division !== 'all' && window.saveSmartLocationRegion) {
+                            window.saveSmartLocationRegion(locRes.data.division, locRes.data.district || 'all');
+                        }
+                    }).catch(function() {});
                 }
-            }
-            updateDistrictDropdown(detectedDiv);
-
-            var distSelect = document.getElementById('districtFilterSelect');
-            if (distSelect && detectedDist !== 'all') {
-                distSelect.value = detectedDist;
-                if (typeof distSelect._rawSelect2Sync === 'function') {
-                    distSelect._rawSelect2Sync();
-                }
+                return;
             }
 
-            if (autoBtn) autoBtn.classList.add('active-gps');
-            if (btnText) btnText.textContent = isBn ? 'কাছাকাছি সাজানো' : 'Nearest First';
-            isDistanceSorted = true;
-
-            applyServiceFilters();
-        }, function() {
             var progressTrackEl = document.getElementById('servicesProgressTrack');
             var skeletonGridEl = document.getElementById('servicesSkeletonGrid');
             var listEl = document.getElementById('serviceListContainer');
@@ -3336,20 +3390,14 @@
                 }
             } catch (e) {}
 
-            if (userTriggered) {
-                if (window.showAppLocationToast) {
-                    window.showAppLocationToast(
-                        isBn ? 'লোকেশন পাওয়া যায়নি' : 'Location Not Found',
-                        isBn ? 'লোকেশন অ্যাক্সেস পাওয়া যায়নি। অনুগ্রহ করে অ্যাপ সেটিংসে লোকেশন পারমিশন দিন।' : 'Location permission denied. Please allow location access in app settings.',
-                        'warning'
-                    );
-                }
+            if (userTriggered && window.showAppLocationToast) {
+                window.showAppLocationToast(
+                    isBn ? 'লোকেশন পাওয়া যায়নি' : 'Location Not Found',
+                    isBn ? 'লোকেশন অ্যাক্সেস পাওয়া যায়নি। অনুগ্রহ করে অ্যাপ সেটিংসে লোকেশন পারমিশন দিন।' : 'Location permission denied. Please allow location access in app settings.',
+                    'warning'
+                );
             }
             if (btnText) btnText.textContent = isBn ? 'আমার এলাকা (নিকটস্থ)' : 'Auto Detect (Nearest)';
-        }, {
-            enableHighAccuracy: true,
-            timeout: 10000,
-            maximumAge: 0
         });
     }
 
@@ -3810,7 +3858,7 @@
             }
         }
 
-        async function applyResolvedCoordsAndFetch(coords) {
+        function applyResolvedCoordsAndFetch(coords) {
             window.currentUserCoords = { lat: coords.lat, lng: coords.lng };
             var autoBtn = document.getElementById('autoDetectLocationBtn');
             var btnText = document.getElementById('autoDetectBtnText');
@@ -3818,52 +3866,23 @@
             if (btnText) btnText.textContent = isBn ? 'কাছাকাছি সাজানো' : 'Nearest First';
             isDistanceSorted = true;
 
-            if (currentDivisionFilter === 'all' && currentDistrictFilter === 'all') {
-                if (coords.division && coords.division !== 'all') {
-                    currentDivisionFilter = coords.division;
-                    currentDistrictFilter = coords.district || 'all';
-                    var divSelect = document.getElementById('divisionFilterSelect');
-                    if (divSelect) {
-                        divSelect.value = currentDivisionFilter;
-                        if (typeof divSelect._rawSelect2Sync === 'function') divSelect._rawSelect2Sync();
-                    }
-                    updateDistrictDropdown(currentDivisionFilter);
-                    var distSelect = document.getElementById('districtFilterSelect');
-                    if (distSelect && currentDistrictFilter !== 'all') {
-                        distSelect.value = currentDistrictFilter;
-                        if (typeof distSelect._rawSelect2Sync === 'function') distSelect._rawSelect2Sync();
-                    }
-                } else if (typeof axios !== 'undefined') {
-                    try {
-                        var locRes = await axios.get('/services', {
-                            params: { detect_location: 1, lat: coords.lat, lng: coords.lng },
-                            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
-                        });
-                        if (locRes.data && locRes.data.division && locRes.data.division !== 'all') {
-                            currentDivisionFilter = locRes.data.division;
-                            currentDistrictFilter = locRes.data.district || 'all';
-                            if (window.saveSmartLocationRegion) {
-                                window.saveSmartLocationRegion(currentDivisionFilter, currentDistrictFilter);
-                            }
-                            var divSelect2 = document.getElementById('divisionFilterSelect');
-                            if (divSelect2) {
-                                divSelect2.value = currentDivisionFilter;
-                                if (typeof divSelect2._rawSelect2Sync === 'function') divSelect2._rawSelect2Sync();
-                            }
-                            updateDistrictDropdown(currentDivisionFilter);
-                            var distSelect2 = document.getElementById('districtFilterSelect');
-                            if (distSelect2 && currentDistrictFilter !== 'all') {
-                                distSelect2.value = currentDistrictFilter;
-                                if (typeof distSelect2._rawSelect2Sync === 'function') distSelect2._rawSelect2Sync();
-                            }
-                        }
-                    } catch (e) {}
+            if (currentDivisionFilter === 'all' && currentDistrictFilter === 'all' && coords.division && coords.division !== 'all') {
+                currentDivisionFilter = coords.division;
+                currentDistrictFilter = coords.district || 'all';
+                var divSelect = document.getElementById('divisionFilterSelect');
+                if (divSelect) {
+                    divSelect.value = currentDivisionFilter;
+                    if (typeof divSelect._rawSelect2Sync === 'function') divSelect._rawSelect2Sync();
+                }
+                updateDistrictDropdown(currentDivisionFilter);
+                var distSelect = document.getElementById('districtFilterSelect');
+                if (distSelect && currentDistrictFilter !== 'all') {
+                    distSelect.value = currentDistrictFilter;
+                    if (typeof distSelect._rawSelect2Sync === 'function') distSelect._rawSelect2Sync();
                 }
             }
             fetchServicesFromServer(1, false);
         }
-
-        showInitialSkeleton();
 
         var smartLocPromise = typeof window.getSmartLocation === 'function'
             ? window.getSmartLocation(false)
@@ -3872,9 +3891,6 @@
         smartLocPromise.then(function(coords) {
             if (coords && typeof coords.lat === 'number' && typeof coords.lng === 'number') {
                 applyResolvedCoordsAndFetch(coords);
-            } else {
-                updateFilterUiState();
-                fetchServicesFromServer(1, false);
             }
         });
 

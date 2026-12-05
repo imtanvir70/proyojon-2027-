@@ -209,6 +209,7 @@
 
         return new Promise(function(resolve) {
             var settled = false;
+            var timeoutMs = shouldForce ? 10000 : 3500;
             var timer = setTimeout(function() {
                 if (settled) return;
                 settled = true;
@@ -220,91 +221,110 @@
                     fromCache: true,
                     stale: true
                 } : null);
-            }, 2500);
+            }, timeoutMs);
 
-            navigator.geolocation.getCurrentPosition(
-                function(pos) {
-                    var nLat = pos.coords.latitude;
-                    var nLng = pos.coords.longitude;
-                    if (!window.isValidGeoCoords(nLat, nLng)) {
-                        if (!settled) {
-                            settled = true;
-                            clearTimeout(timer);
-                            resolve(cached ? {
-                                lat: cached.lat,
-                                lng: cached.lng,
-                                division: cached.division || null,
-                                district: cached.district || null,
-                                fromCache: true,
-                                stale: true
-                            } : null);
-                        }
-                        return;
+            function handlePositionSuccess(pos) {
+                var nLat = pos.coords.latitude;
+                var nLng = pos.coords.longitude;
+                if (!window.isValidGeoCoords(nLat, nLng)) {
+                    if (!settled) {
+                        settled = true;
+                        clearTimeout(timer);
+                        resolve(cached ? {
+                            lat: cached.lat,
+                            lng: cached.lng,
+                            division: cached.division || null,
+                            district: cached.district || null,
+                            fromCache: true,
+                            stale: true
+                        } : null);
                     }
-                    var movedMeters = cached ? calcMetersBetween(cached.lat, cached.lng, nLat, nLng) : 999999;
+                    return;
+                }
+                var movedMeters = cached ? calcMetersBetween(cached.lat, cached.lng, nLat, nLng) : 999999;
 
-                    if (cached && movedMeters <= 150 && !shouldForce) {
-                        cached.timestamp = Date.now();
-                        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cached)); } catch (e) {}
-                        if (!settled) {
-                            settled = true;
-                            clearTimeout(timer);
-                            resolve({
-                                lat: cached.lat,
-                                lng: cached.lng,
-                                division: cached.division || null,
-                                district: cached.district || null,
-                                fromCache: true
-                            });
-                        }
-                        return;
-                    }
-
-                    var fresh = {
-                        lat: nLat,
-                        lng: nLng,
-                        division: (cached && movedMeters <= 150) ? (cached.division || null) : null,
-                        district: (cached && movedMeters <= 150) ? (cached.district || null) : null,
-                        timestamp: Date.now()
-                    };
-                    try {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-                        var legacyStr = JSON.stringify({ lat: fresh.lat, lng: fresh.lng });
-                        sessionStorage.setItem('user_coords', legacyStr);
-                        localStorage.setItem('user_coords', legacyStr);
-                    } catch (e) {}
-
+                if (cached && movedMeters <= 150 && !shouldForce) {
+                    cached.timestamp = Date.now();
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cached)); } catch (e) {}
                     if (!settled) {
                         settled = true;
                         clearTimeout(timer);
                         resolve({
-                            lat: fresh.lat,
-                            lng: fresh.lng,
-                            division: fresh.division,
-                            district: fresh.district,
-                            fromCache: false
+                            lat: cached.lat,
+                            lng: cached.lng,
+                            division: cached.division || null,
+                            district: cached.district || null,
+                            fromCache: true
                         });
-                    } else if (movedMeters > 150) {
-                        document.dispatchEvent(new CustomEvent('proyojon:gps-updated', { detail: fresh }));
                     }
-                },
-                function() {
-                    if (settled) return;
+                    return;
+                }
+
+                var fresh = {
+                    lat: nLat,
+                    lng: nLng,
+                    division: (cached && movedMeters <= 150) ? (cached.division || null) : null,
+                    district: (cached && movedMeters <= 150) ? (cached.district || null) : null,
+                    timestamp: Date.now()
+                };
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+                    var legacyStr = JSON.stringify({ lat: fresh.lat, lng: fresh.lng });
+                    sessionStorage.setItem('user_coords', legacyStr);
+                    localStorage.setItem('user_coords', legacyStr);
+                } catch (e) {}
+
+                if (!settled) {
                     settled = true;
                     clearTimeout(timer);
-                    resolve(cached ? {
-                        lat: cached.lat,
-                        lng: cached.lng,
-                        division: cached.division || null,
-                        district: cached.district || null,
-                        fromCache: true,
-                        stale: true
-                    } : null);
+                    resolve({
+                        lat: fresh.lat,
+                        lng: fresh.lng,
+                        division: fresh.division,
+                        district: fresh.district,
+                        fromCache: false
+                    });
+                } else if (movedMeters > 150) {
+                    document.dispatchEvent(new CustomEvent('proyojon:gps-updated', { detail: fresh }));
+                }
+            }
+
+            function handleFinalError() {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                resolve(cached ? {
+                    lat: cached.lat,
+                    lng: cached.lng,
+                    division: cached.division || null,
+                    district: cached.district || null,
+                    fromCache: true,
+                    stale: true
+                } : null);
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                handlePositionSuccess,
+                function(err) {
+                    if (settled) return;
+                    if (err && err.code === 1) {
+                        handleFinalError();
+                        return;
+                    }
+                    navigator.geolocation.getCurrentPosition(
+                        handlePositionSuccess,
+                        handleFinalError,
+                        {
+                            enableHighAccuracy: false,
+                            timeout: 5000,
+                            maximumAge: 60000
+                        }
+                    );
                 },
                 {
                     enableHighAccuracy: true,
-                    timeout: 10000,
-                    maximumAge: 0
+                    timeout: shouldForce ? 7500 : 3000,
+                    maximumAge: shouldForce ? 30000 : 60000
                 }
             );
         });

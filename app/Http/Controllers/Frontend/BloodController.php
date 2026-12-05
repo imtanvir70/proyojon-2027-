@@ -325,4 +325,146 @@ class BloodController extends Controller
             'message' => 'যোগাযোগের তথ্য প্রস্তুত।'
         ]);
     }
+
+    public function donorProfile()
+    {
+        $userId = auth()->id() ?? session('user_id');
+        if (!$userId) {
+            session(['url.intended' => url()->current()]);
+            return redirect()->route('login');
+        }
+
+        $user = DB::table('users')->where('id', $userId)->first();
+        if (!$user) {
+            session()->forget('user_id');
+            return redirect()->route('login');
+        }
+
+        $donor = !empty($user->phone)
+            ? DB::table('blood_donors')->where('phone', $user->phone)->first()
+            : null;
+
+        $daysSinceLastDonation = null;
+        $isEligible = true;
+        if ($donor && !empty($donor->last_donation_date)) {
+            $daysSinceLastDonation = Carbon::parse($donor->last_donation_date)->diffInDays(Carbon::now());
+            $isEligible = $daysSinceLastDonation >= 90;
+        }
+
+        $districts = $this->districts;
+        $titleEn = 'Donor Profile';
+        $titleBn = 'আমার ডোনার প্রোফাইল';
+
+        return view('frontend.blood.donor_profile', compact(
+            'user',
+            'donor',
+            'districts',
+            'daysSinceLastDonation',
+            'isEligible',
+            'titleEn',
+            'titleBn'
+        ));
+    }
+
+    public function saveDonorProfile(Request $request)
+    {
+        $userId = auth()->id() ?? session('user_id');
+        if (!$userId) {
+            return response()->json([
+                'status' => 'auth_required',
+                'message' => 'ডোনার প্রোফাইল সেভ করতে লগইন করুন।',
+                'redirect' => route('login')
+            ], 401);
+        }
+
+        $user = DB::table('users')->where('id', $userId)->first();
+        if (!$user) {
+            return response()->json(['status' => 'error', 'message' => 'ইউজার অ্যাকাউন্ট পাওয়া যায়নি!'], 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'blood_group' => 'required|in:A+,A-,B+,B-,AB+,AB-,O+,O-',
+            'phone' => 'required|string|max:30',
+            'address' => 'required|string|max:255',
+            'last_donation_date' => 'nullable|date|before_or_equal:today',
+            'diseases' => 'nullable|string|max:500',
+            'is_active' => 'nullable|boolean',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $validator->errors()->first() ?: 'সকল তথ্য সঠিকভাবে পূরণ করুন!'
+            ], 422);
+        }
+
+        $phone = trim($request->phone);
+        $existingByUserPhone = !empty($user->phone)
+            ? DB::table('blood_donors')->where('phone', $user->phone)->first()
+            : null;
+        $existingByNewPhone = DB::table('blood_donors')->where('phone', $phone)->first();
+
+        if ($existingByNewPhone && (!$existingByUserPhone || $existingByNewPhone->id !== $existingByUserPhone->id)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'এই মোবাইল নম্বরটি ইতিমধ্যে অন্য একটি ডোনার প্রোফাইলে ব্যবহৃত হয়েছে!'
+            ], 422);
+        }
+
+        $payload = [
+            'name' => trim($request->name),
+            'blood_group' => $request->blood_group,
+            'phone' => $phone,
+            'address' => trim($request->address),
+            'last_donation_date' => $request->filled('last_donation_date') ? $request->last_donation_date : null,
+            'diseases' => $request->filled('diseases') ? trim($request->diseases) : null,
+            'is_active' => $request->boolean('is_active', true) ? 1 : 0,
+            'updated_at' => now(),
+        ];
+
+        if ($existingByUserPhone) {
+            DB::table('blood_donors')->where('id', $existingByUserPhone->id)->update($payload);
+        } else {
+            $payload['created_at'] = now();
+            DB::table('blood_donors')->insert($payload);
+        }
+
+        $userUpdate = [
+            'blood_group' => $request->blood_group,
+            'updated_at' => now(),
+        ];
+        if (empty($user->phone)) {
+            $userUpdate['phone'] = $phone;
+        }
+        DB::table('users')->where('id', $userId)->update($userUpdate);
+
+        Cache::forget('blood:v1:index_data');
+
+        return response()->json([
+            'status' => 'success',
+            'message' => $existingByUserPhone
+                ? 'আপনার ডোনার প্রোফাইল সফলভাবে আপডেট হয়েছে!'
+                : 'রক্তদাতা হিসেবে আপনার প্রোফাইল সফলভাবে যুক্ত হয়েছে!'
+        ]);
+    }
+
+    public function deleteDonorProfile()
+    {
+        $userId = auth()->id() ?? session('user_id');
+        if (!$userId) {
+            return response()->json(['status' => 'error', 'message' => 'Unauthenticated!'], 401);
+        }
+
+        $user = DB::table('users')->where('id', $userId)->first();
+        if ($user && !empty($user->phone)) {
+            DB::table('blood_donors')->where('phone', $user->phone)->delete();
+            Cache::forget('blood:v1:index_data');
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'আপনার ডোনার তালিকাভুক্তি মুছে ফেলা হয়েছে।'
+        ]);
+    }
 }

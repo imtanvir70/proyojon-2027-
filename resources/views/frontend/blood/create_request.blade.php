@@ -61,7 +61,7 @@
     #interactiveMap { height: 260px; z-index: 1; width: 100%; }
     [data-theme="dark"] #interactiveMap { filter: invert(90%) hue-rotate(180deg) contrast(85%); }
 
-    .current-location-btn { position: absolute; bottom: 15px; right: 15px; z-index: 1000; width: 45px; height: 45px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(5px); border: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: center; align-items: center; box-shadow: 0 6px 15px rgba(0,0,0,0.15); color: #3b82f6; font-size: 1.3rem; cursor: pointer; transition: 0.2s; }
+    .current-location-btn { position: absolute; bottom: 62px; right: 12px; z-index: 1000; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(5px); border: 1px solid rgba(0,0,0,0.08); display: flex; justify-content: center; align-items: center; box-shadow: 0 6px 15px rgba(0,0,0,0.15); color: #3b82f6; font-size: 1.2rem; cursor: pointer; transition: 0.2s; }
     .current-location-btn:active { transform: scale(0.9); }
     [data-theme="dark"] .current-location-btn { background: rgba(28, 28, 30, 0.9); border-color: rgba(255,255,255,0.1); color: #60a5fa; box-shadow: 0 6px 15px rgba(0,0,0,0.5); }
 
@@ -71,6 +71,143 @@
     .submit-btn-glossy { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); border: none; color: white; border-radius: 20px; box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35); position: relative; overflow: hidden; transition: 0.3s; }
     .submit-btn-glossy::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%); border-radius: 20px 20px 0 0; }
     .submit-btn-glossy:active { transform: scale(0.96); box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3); }
+
+    .request-hero-preview {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        border-radius: 22px;
+        padding: 18px 20px;
+        color: #ffffff;
+        box-shadow: 0 12px 28px rgba(220, 38, 38, 0.22);
+    }
+    .request-hero-preview::before {
+        content: '';
+        position: absolute;
+        top: -45px;
+        right: -35px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        pointer-events: none;
+    }
+    [data-theme="dark"] .request-hero-preview {
+        background: linear-gradient(135deg, #b91c1c 0%, #450a0a 100%);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .req-section-card {
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+        border-radius: 20px;
+        padding: 16px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+    }
+    [data-theme="dark"] .req-section-card {
+        background: #151922;
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .req-step-title {
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+    [data-theme="dark"] .req-step-title {
+        color: #f1f5f9;
+    }
+    .req-step-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: rgba(220, 38, 38, 0.1);
+        color: #dc2626;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+    }
+    [data-theme="dark"] .req-step-icon {
+        background: rgba(239, 68, 68, 0.18);
+        color: #f87171;
+    }
+
+    .urgency-pills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .urgency-pill-btn {
+        background: #f8fafc;
+        border: 1.5px solid rgba(15, 23, 42, 0.08);
+        border-radius: 12px;
+        padding: 9px 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #475569;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+    .urgency-pill-btn.active {
+        background: #FDECEC;
+        border-color: rgba(220, 38, 38, 0.35);
+        color: #dc2626;
+    }
+    [data-theme="dark"] .urgency-pill-btn {
+        background: #1d222e;
+        border-color: rgba(255, 255, 255, 0.08);
+        color: #cbd5e1;
+    }
+    [data-theme="dark"] .urgency-pill-btn.active {
+        background: rgba(239, 68, 68, 0.18);
+        border-color: rgba(248, 113, 113, 0.35);
+        color: #f87171;
+    }
+
+    .req-input-wrap {
+        position: relative;
+    }
+    .req-input-wrap .req-leading-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        font-size: 0.88rem;
+        pointer-events: none;
+    }
+    .req-input-wrap .glass-input {
+        padding-left: 38px;
+    }
+
+    @media (min-width: 992px) {
+        .req-section-card {
+            padding: 22px;
+        }
+        .request-sidebar-sticky {
+            position: sticky;
+            top: 86px;
+        }
+        .request-tips-card {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+        }
+        [data-theme="dark"] .request-tips-card {
+            background: #151922;
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+    }
 </style>
 @endsection
 
@@ -110,95 +247,159 @@
         </div>
     </div>
 
-<div class="row justify-content-center pb-5 mt-1">
-    <div class="col-12 col-lg-8 col-xl-7">
-        <div class="app-card p-3 p-md-4">
-            <form id="requestBloodForm">
-                @csrf
-                <div class="mb-4">
-                    <label class="form-label lang" data-en="Patient Name" data-bn="রোগীর নাম">Patient Name</label>
-                    <input type="text" name="patient_name" class="glass-input" placeholder="Enter patient's name" required>
+<div class="row g-3 g-lg-4 pb-5 mt-1 align-items-start">
+    <div class="col-12 col-lg-4 request-sidebar-sticky">
+        <div class="request-hero-preview mb-lg-3">
+            <div class="d-flex align-items-center justify-content-between mb-2 position-relative" style="z-index: 1;">
+                <span class="badge rounded-pill px-3 py-1 fw-bold" style="background: rgba(255,255,255,0.2); font-size: 0.7rem;">
+                    <i class="fa-solid fa-heart-pulse me-1"></i> জরুরি রক্তের আবেদন
+                </span>
+                <span class="badge rounded-3 px-3 py-1 fw-black bg-white text-danger fs-5" id="desktopPreviewGroup">?</span>
+            </div>
+            <h5 class="fw-bold text-white mb-1 position-relative text-truncate" id="desktopPreviewPatient" style="z-index: 1;">রোগীর নাম</h5>
+            <p class="small opacity-75 mb-2 position-relative" id="desktopPreviewUrgency" style="z-index: 1;">জরুরি (তাৎক্ষণিক)</p>
+            <div class="pt-2 border-top border-white border-opacity-25 d-flex justify-content-between small fw-semibold position-relative" style="z-index: 1;">
+                <span>প্রয়োজনীয় ব্যাগ:</span>
+                <span id="desktopPreviewBags">১ ব্যাগ</span>
+            </div>
+        </div>
+
+        <div class="request-tips-card d-none d-lg-block">
+            <h6 class="fw-bold text-main mb-2"><i class="fa-solid fa-circle-info text-danger me-1"></i> দ্রুত রক্ত পাওয়ার টিপস</h6>
+            <ul class="text-sub small ps-3 mb-0" style="line-height: 1.7;">
+                <li>সঠিক হাসপাতালের নাম ও ওয়ার্ড/রুম নম্বর উল্লেখ করুন।</li>
+                <li>সচল মোবাইল নম্বর দিন যাতে ডোনার সরাসরি কল করতে পারেন।</li>
+                <li>পোস্ট করার সাথে সাথে নিকটস্থ রক্তদাতাদের কাছে নোটিফিকেশন পৌঁছে যাবে।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-8">
+        <form id="requestBloodForm">
+            @csrf
+
+            <div class="req-section-card mb-3">
+                <div class="req-step-title">
+                    <span class="req-step-icon"><i class="fa-solid fa-droplet"></i></span>
+                    <span class="lang" data-en="1. Blood Group & Urgency" data-bn="১. রক্তের গ্রুপ ও পরিমাণ">১. রক্তের গ্রুপ ও পরিমাণ</span>
                 </div>
-        
-        <div class="mb-4">
-            <label class="form-label d-flex justify-content-between" id="bloodGroupLabel">
-                <span class="lang" data-en="Select Blood Group" data-bn="রক্তের গ্রুপ বেছে নিন">Select Blood Group</span>
-                <span id="selectedGroupText" class="text-danger fw-900 lang" data-en="Not Selected" data-bn="সিলেক্ট করা হয়নি">Not Selected</span>
-            </label>
-            <input type="hidden" name="blood_group" id="bloodGroupInput" value="">
-            <div class="blood-group-grid" id="bloodGroupGrid">
-                <div class="blood-btn" data-group="A+">A+ <i class="fa-solid fa-check check-indicator"></i></div>
-                <div class="blood-btn" data-group="A-">A- <i class="fa-solid fa-check check-indicator"></i></div>
-                <div class="blood-btn" data-group="B+">B+ <i class="fa-solid fa-check check-indicator"></i></div>
-                <div class="blood-btn" data-group="B-">B- <i class="fa-solid fa-check check-indicator"></i></div>
-                <div class="blood-btn" data-group="O+">O+ <i class="fa-solid fa-check check-indicator"></i></div>
-                <div class="blood-btn" data-group="O-">O- <i class="fa-solid fa-check check-indicator"></i></div>
-                <div class="blood-btn" data-group="AB+">AB+ <i class="fa-solid fa-check check-indicator"></i></div>
-                <div class="blood-btn" data-group="AB-">AB- <i class="fa-solid fa-check check-indicator"></i></div>
+
+                <div class="mb-3">
+                    <label class="form-label d-flex justify-content-between" id="bloodGroupLabel">
+                        <span class="lang" data-en="Select Blood Group *" data-bn="রক্তের গ্রুপ বেছে নিন *">রক্তের গ্রুপ বেছে নিন *</span>
+                        <span id="selectedGroupText" class="text-danger fw-bold lang" data-en="Not Selected" data-bn="সিলেক্ট করা হয়নি">সিলেক্ট করা হয়নি</span>
+                    </label>
+                    <input type="hidden" name="blood_group" id="bloodGroupInput" value="">
+                    <div class="blood-group-grid" id="bloodGroupGrid">
+                        <div class="blood-btn" data-group="A+">A+ <i class="fa-solid fa-check check-indicator"></i></div>
+                        <div class="blood-btn" data-group="A-">A- <i class="fa-solid fa-check check-indicator"></i></div>
+                        <div class="blood-btn" data-group="B+">B+ <i class="fa-solid fa-check check-indicator"></i></div>
+                        <div class="blood-btn" data-group="B-">B- <i class="fa-solid fa-check check-indicator"></i></div>
+                        <div class="blood-btn" data-group="O+">O+ <i class="fa-solid fa-check check-indicator"></i></div>
+                        <div class="blood-btn" data-group="O-">O- <i class="fa-solid fa-check check-indicator"></i></div>
+                        <div class="blood-btn" data-group="AB+">AB+ <i class="fa-solid fa-check check-indicator"></i></div>
+                        <div class="blood-btn" data-group="AB-">AB- <i class="fa-solid fa-check check-indicator"></i></div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-lg-5">
+                        <label class="form-label lang" data-en="Bags Needed" data-bn="কয় ব্যাগ লাগবে">কয় ব্যাগ লাগবে</label>
+                        <div class="quantity-selector">
+                            <button type="button" class="qty-btn" id="btnMinus"><i class="fa-solid fa-minus"></i></button>
+                            <input type="number" name="bags_needed" id="bagsInput" class="qty-input-box" value="1" min="1" max="15" readonly>
+                            <button type="button" class="qty-btn" id="btnPlus"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-7">
+                        <label class="form-label lang" data-en="Urgency / Deadline" data-bn="জরুরি সময়সীমা">জরুরি সময়সীমা</label>
+                        <input type="hidden" name="urgency" id="urgencySelect" value="জরুরি (তাৎক্ষণিক)">
+                        <div class="urgency-pills-grid">
+                            <button type="button" class="urgency-pill-btn active" data-urgency="জরুরি (তাৎক্ষণিক)">জরুরি (তাৎক্ষণিক)</button>
+                            <button type="button" class="urgency-pill-btn" data-urgency="আজকের মধ্যে">আজকের মধ্যে</button>
+                            <button type="button" class="urgency-pill-btn" data-urgency="আগামীকাল সকালের মধ্যে">আগামীকাল সকাল</button>
+                            <button type="button" class="urgency-pill-btn" data-urgency="পরিকল্পিত অপারেশন (২-৩ দিন)">২-৩ দিনের মধ্যে</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <div class="mb-4">
-            <label class="form-label lang" data-en="Bags Needed" data-bn="কয় ব্যাগ লাগবে">Bags Needed</label>
-            <div class="quantity-selector">
-                <button type="button" class="qty-btn" id="btnMinus"><i class="fa-solid fa-minus"></i></button>
-                <input type="number" name="bags_needed" id="bagsInput" class="qty-input-box" value="1" min="1" max="15" readonly>
-                <button type="button" class="qty-btn" id="btnPlus"><i class="fa-solid fa-plus"></i></button>
+            <div class="req-section-card mb-3">
+                <div class="req-step-title">
+                    <span class="req-step-icon"><i class="fa-solid fa-hospital"></i></span>
+                    <span class="lang" data-en="2. Patient & Hospital Details" data-bn="২. রোগী ও হাসপাতালের তথ্য">২. রোগী ও হাসপাতালের তথ্য</span>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-lg-6">
+                        <label class="form-label lang" data-en="Patient Name *" data-bn="রোগীর নাম *">রোগীর নাম *</label>
+                        <div class="req-input-wrap">
+                            <i class="fa-solid fa-user req-leading-icon"></i>
+                            <input type="text" name="patient_name" id="patientNameInput" class="glass-input" placeholder="রোগীর পূর্ণ নাম লিখুন" required>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <label class="form-label lang" data-en="Contact Number *" data-bn="যোগাযোগের নাম্বার *">যোগাযোগের নাম্বার *</label>
+                        <div class="req-input-wrap">
+                            <i class="fa-solid fa-phone req-leading-icon"></i>
+                            <input type="number" name="phone" class="glass-input" placeholder="01XXXXXXXXX" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label lang" data-en="Hospital Name & Address *" data-bn="হাসপাতালের নাম ও বিস্তারিত ঠিকানা *">হাসপাতালের নাম ও বিস্তারিত ঠিকানা *</label>
+                    <textarea name="hospital_name" class="glass-input" rows="2" placeholder="যেমন: ঢাকা মেডিকেল কলেজ, ওয়ার্ড/রুম নম্বর..." required></textarea>
+                </div>
+
+                <div>
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                        <div>
+                            <label class="form-label mb-0 lang" data-en="Map Location (Optional)" data-bn="ম্যাপ লোকেশন (ঐচ্ছিক)">ম্যাপ লোকেশন (ঐচ্ছিক)</label>
+                            <span id="mapConfirmedBadge" class="badge bg-success-subtle text-success rounded-pill px-2 py-1 ms-1 d-none" style="font-size: 0.7rem;">
+                                <i class="fa-solid fa-circle-check me-1"></i>লোকেশন কনফার্ম হয়েছে
+                            </span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill fw-bold flex-shrink-0" id="toggleMapBtn">
+                            <i class="fa-solid fa-map-location-dot"></i> <span id="toggleMapBtnText" class="lang" data-en="Add Map" data-bn="ম্যাপ যুক্ত করুন">ম্যাপ যুক্ত করুন</span>
+                        </button>
+                    </div>
+
+                    <div class="map-wrapper" id="mapSection">
+                        <div id="interactiveMap"></div>
+                        <button type="button" class="current-location-btn" id="currentLocationBtn" title="Get Current Location">
+                            <i class="fa-solid fa-location-crosshairs"></i>
+                        </button>
+                        <div class="d-flex align-items-center justify-content-between gap-2 p-2 px-3 border-top bg-white">
+                            <small id="mapPinStatusText" class="text-sub fw-semibold text-truncate" style="font-size: 0.74rem;">
+                                <i class="fa-solid fa-location-dot text-danger me-1"></i> ম্যাপে ট্যাপ বা পিন টেনে লোকেশন দিন
+                            </small>
+                            <button type="button" id="confirmMapLocationBtn" class="btn btn-success btn-sm rounded-pill px-3 py-1 fw-bold text-nowrap flex-shrink-0" style="font-size: 0.74rem;">
+                                <i class="fa-solid fa-check me-1"></i> কনফার্ম করুন
+                            </button>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="lat" id="reqLat">
+                    <input type="hidden" name="lng" id="reqLng">
+                </div>
             </div>
-        </div>
 
-        <div class="mb-4">
-            <label class="form-label lang" data-en="Urgency / Deadline" data-bn="জরুরি সময়সীমা">Urgency / Deadline</label>
-            <select name="urgency" class="glass-input" required>
-                <option value="জরুরি (তাৎক্ষণিক)" selected>জরুরি (তাৎক্ষণিক)</option>
-                <option value="আজকের মধ্যে">আজকের মধ্যে</option>
-                <option value="আগামীকাল সকালের মধ্যে">আগামীকাল সকালের মধ্যে</option>
-                <option value="পরিকল্পিত অপারেশন (২-৩ দিন)">পরিকল্পিত অপারেশন (২-৩ দিন)</option>
-            </select>
-        </div>
-        
-        <div class="mb-4">
-            <label class="form-label lang" data-en="Hospital Name & Address" data-bn="হাসপাতালের নাম ও বিস্তারিত ঠিকানা">Hospital Name & Address</label>
-            <textarea name="hospital_name" class="glass-input" rows="2" placeholder="Dhaka Medical College, Room 202..." required></textarea>
-        </div>
+            <div class="req-section-card">
+                <div class="req-step-title">
+                    <span class="req-step-icon"><i class="fa-solid fa-note-sticky"></i></span>
+                    <span class="lang" data-en="3. Additional Note & Submit" data-bn="৩. অতিরিক্ত নোট ও সাবমিট">৩. অতিরিক্ত নোট ও সাবমিট</span>
+                </div>
 
-        <div class="mb-4">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-                <label class="form-label mb-0 lang" data-en="Map Location (Optional)" data-bn="ম্যাপ লোকেশন (ঐচ্ছিক)">Map Location (Optional)</label>
-                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" id="toggleMapBtn">
-                    <i class="fa-solid fa-map-location-dot"></i> <span class="lang" data-en="Add Map" data-bn="ম্যাপ যুক্ত করুন">Add Map</span>
+                <div class="mb-3">
+                    <textarea name="note" class="glass-input" rows="2" placeholder="রোগীর অবস্থা বা কোনো বিশেষ নির্দেশনা থাকলে লিখুন (ঐচ্ছিক)..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn-glossy w-100 py-3 fw-bold fs-6" id="reqBtn">
+                    <i class="fa-solid fa-paper-plane me-2"></i> <span class="lang" data-en="Post Blood Request" data-bn="জরুরি আবেদন পোস্ট করুন">জরুরি আবেদন পোস্ট করুন</span>
                 </button>
             </div>
-            
-            <div class="map-wrapper" id="mapSection">
-                <div id="interactiveMap"></div>
-                <button type="button" class="current-location-btn" id="currentLocationBtn" title="Get Current Location">
-                    <i class="fa-solid fa-location-crosshairs"></i>
-                </button>
-                <div class="text-center bg-white dark:bg-dark p-2 border-top">
-                    <small class="text-danger fw-bold"><i class="fa-solid fa-circle-info"></i> <span class="lang" data-en="Drag the map pin to exact location" data-bn="সঠিক লোকেশনে পিনটি টেনে নিয়ে বসান">Drag the map pin to exact location</span></small>
-                </div>
-            </div>
-            
-            <input type="hidden" name="lat" id="reqLat">
-            <input type="hidden" name="lng" id="reqLng">
-        </div>
-        
-        <div class="mb-4">
-            <label class="form-label lang" data-en="Contact Number" data-bn="যোগাযোগের নাম্বার">Contact Number</label>
-            <input type="number" name="phone" class="glass-input" placeholder="01XXXXXXXXX" required>
-        </div>
-        
-        <div class="mb-5">
-            <label class="form-label lang" data-en="Additional Note (Optional)" data-bn="অতিরিক্ত তথ্য (ঐচ্ছিক)">Additional Note (Optional)</label>
-            <textarea name="note" class="glass-input" rows="3" placeholder="Condition, urgency..."></textarea>
-        </div>
-        
-        <button type="submit" class="submit-btn-glossy w-100 py-3 fw-900 fs-5" id="reqBtn">
-            <i class="fa-solid fa-paper-plane me-2"></i> <span class="lang" data-en="Post Request" data-bn="রিকোয়েস্ট সাবমিট করুন">Post Request</span>
-        </button>
-    </form>
-        </div>
+        </form>
     </div>
 </div>
 </div>
@@ -234,7 +435,25 @@
                     const text = document.getElementById('selectedGroupText');
                     if (input) input.value = group;
                     if (text) text.textContent = group;
+                    const dGroup = document.getElementById('desktopPreviewGroup');
+                    if (dGroup) dGroup.textContent = group;
                 }
+            });
+
+            document.getElementById('patientNameInput')?.addEventListener('input', function() {
+                const el = document.getElementById('desktopPreviewPatient');
+                if (el) el.textContent = this.value.trim() || 'রোগীর নাম';
+            });
+            document.querySelectorAll('.urgency-pill-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.urgency-pill-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const val = this.dataset.urgency;
+                    const hid = document.getElementById('urgencySelect');
+                    const prev = document.getElementById('desktopPreviewUrgency');
+                    if (hid) hid.value = val;
+                    if (prev) prev.textContent = val;
+                });
             });
 
             document.getElementById('btnPlus')?.addEventListener('click', function() {
@@ -242,6 +461,8 @@
                 if (input) {
                     let val = parseInt(input.value) || 1;
                     if (val < 15) input.value = val + 1;
+                    const bagsEl = document.getElementById('desktopPreviewBags');
+                    if (bagsEl) bagsEl.textContent = input.value + ' ব্যাগ';
                 }
             });
 
@@ -250,6 +471,8 @@
                 if (input) {
                     let val = parseInt(input.value) || 1;
                     if (val > 1) input.value = val - 1;
+                    const bagsEl = document.getElementById('desktopPreviewBags');
+                    if (bagsEl) bagsEl.textContent = input.value + ' ব্যাগ';
                 }
             });
 
@@ -272,10 +495,23 @@
                         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(bloodMap);
                         bloodMarker = L.marker([23.8041, 90.4152], { draggable: true }).addTo(bloodMap);
 
+                        function setPinCoords(lat, lng) {
+                            document.getElementById('reqLat').value = lat;
+                            document.getElementById('reqLng').value = lng;
+                            const statusEl = document.getElementById('mapPinStatusText');
+                            if (statusEl) {
+                                statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-success me-1"></i> পিন: ${Number(lat).toFixed(4)}, ${Number(lng).toFixed(4)}`;
+                            }
+                        }
+
                         bloodMarker.on('dragend', function(ev) {
                             const pos = ev.target.getLatLng();
-                            document.getElementById('reqLat').value = pos.lat;
-                            document.getElementById('reqLng').value = pos.lng;
+                            setPinCoords(pos.lat, pos.lng);
+                        });
+
+                        bloodMap.on('click', function(ev) {
+                            bloodMarker.setLatLng(ev.latlng);
+                            setPinCoords(ev.latlng.lat, ev.latlng.lng);
                         });
 
                         if (navigator.geolocation) {
@@ -284,8 +520,7 @@
                                 const lng = pos.coords.longitude;
                                 bloodMap.setView([lat, lng], 14);
                                 bloodMarker.setLatLng([lat, lng]);
-                                document.getElementById('reqLat').value = lat;
-                                document.getElementById('reqLng').value = lng;
+                                setPinCoords(lat, lng);
                             }, function() {
                                 try {
                                     const raw = localStorage.getItem('proyojon_user_location') || localStorage.getItem('user_coords');
@@ -293,20 +528,40 @@
                                     if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
                                         bloodMap.setView([cached.lat, cached.lng], 14);
                                         bloodMarker.setLatLng([cached.lat, cached.lng]);
-                                        document.getElementById('reqLat').value = cached.lat;
-                                        document.getElementById('reqLng').value = cached.lng;
+                                        setPinCoords(cached.lat, cached.lng);
                                     }
                                 } catch (e) {}
                             }, {
                                 enableHighAccuracy: true,
                                 timeout: 10000,
-                                maximumAge: 0
+                                maximumAge: 30000
                             });
                         }
                     } else {
                         setTimeout(() => bloodMap.invalidateSize(), 200);
                     }
                 }
+            });
+
+            document.getElementById('confirmMapLocationBtn')?.addEventListener('click', function() {
+                const latInput = document.getElementById('reqLat');
+                const lngInput = document.getElementById('reqLng');
+                if ((!latInput.value || !lngInput.value) && bloodMarker) {
+                    const pos = bloodMarker.getLatLng();
+                    latInput.value = pos.lat;
+                    lngInput.value = pos.lng;
+                }
+                const section = document.getElementById('mapSection');
+                const badge = document.getElementById('mapConfirmedBadge');
+                const toggleBtn = document.getElementById('toggleMapBtn');
+                const toggleTxt = document.getElementById('toggleMapBtnText');
+                if (section) section.style.display = 'none';
+                if (badge) badge.classList.remove('d-none');
+                if (toggleBtn) {
+                    toggleBtn.classList.remove('btn-danger', 'text-white');
+                    toggleBtn.classList.add('btn-outline-success');
+                }
+                if (toggleTxt) toggleTxt.textContent = 'পরিবর্তন করুন';
             });
 
             document.getElementById('currentLocationBtn')?.addEventListener('click', function() {

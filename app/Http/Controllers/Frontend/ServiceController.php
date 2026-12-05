@@ -253,8 +253,11 @@ class ServiceController extends Controller
         $services = $query->paginate($perPage)->withQueryString();
 
         $cacheVer = Cache::get('services_cache_version', 1);
+        $canCacheCounts = ($searchQuery === '');
         $canCache = ($searchQuery === '' && $userLat === null && $userLng === null);
+        $coordKey = ($userLat !== null && $userLng !== null) ? round($userLat, 3) . ':' . round($userLng, 3) : 'nocoord';
         $cacheTtl = now()->addMinutes(15);
+        $gpsCacheTtl = now()->addMinutes(5);
 
         $catCountsKey = "svc:v{$cacheVer}:cat_counts:{$selectedDivision}:{$selectedDistrict}";
         $computeCatCounts = function () use ($selectedDivision, $selectedDistrict, $searchQuery) {
@@ -280,7 +283,7 @@ class ServiceController extends Controller
                 ->pluck('total', 'type')
                 ->toArray();
         };
-        $categoryCounts = $canCache ? Cache::remember($catCountsKey, $cacheTtl, $computeCatCounts) : $computeCatCounts();
+        $categoryCounts = $canCacheCounts ? Cache::remember($catCountsKey, $cacheTtl, $computeCatCounts) : $computeCatCounts();
         $totalAllServices = array_sum($categoryCounts);
 
         if ($request->ajax() || $request->wantsJson()) {
@@ -315,7 +318,7 @@ class ServiceController extends Controller
             }
 
             $pageNum = max(1, $request->integer('page', 1));
-            $ajaxKey = "svc:v{$cacheVer}:ajax:{$type}:{$selectedDivision}:{$selectedDistrict}:{$selectedSector}:p{$pageNum}:pp{$perPage}";
+            $ajaxKey = "svc:v{$cacheVer}:ajax:{$type}:{$selectedDivision}:{$selectedDistrict}:{$selectedSector}:{$coordKey}:p{$pageNum}:pp{$perPage}";
             $computeAjaxPayload = function () use ($services, $divisionsData, $type, $sectorCounts, $categoryCounts, $totalAllServices) {
                 $html = view('frontend.partials.service_cards', compact('services', 'divisionsData', 'type'))->render();
                 $markers = $services->getCollection()->filter(function ($s) {
@@ -348,7 +351,9 @@ class ServiceController extends Controller
                 ];
             };
 
-            $payload = $canCache ? Cache::remember($ajaxKey, $cacheTtl, $computeAjaxPayload) : $computeAjaxPayload();
+            $payload = $canCacheCounts
+                ? Cache::remember($ajaxKey, $coordKey === 'nocoord' ? $cacheTtl : $gpsCacheTtl, $computeAjaxPayload)
+                : $computeAjaxPayload();
             return response()->json($payload);
         }
 

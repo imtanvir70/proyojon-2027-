@@ -88,6 +88,16 @@
                 </a>
                 <ul class="dropdown-menu desktop-dropdown-menu p-2 shadow-lg">
                     <li>
+                        <a class="dropdown-item" href="{{ route('blood.donor.profile') }}">
+                            <span class="dd-icon-pill dd-red"><i class="fa-solid fa-hand-holding-droplet"></i></span>
+                            <span>
+                                <span class="dd-title d-block lang" data-en="I am a Donor" data-bn="আমি ডোনার">আমি ডোনার</span>
+                                <span class="dd-sub d-block lang" data-en="Blood group, history & health" data-bn="ব্লাড গ্রুপ, শেষ রক্তদান ও স্বাস্থ্য">ব্লাড গ্রুপ, শেষ রক্তদান ও স্বাস্থ্য</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider my-1 opacity-25"></li>
+                    <li>
                         <a class="dropdown-item" href="{{ url('/blood') }}">
                             <span class="dd-icon-pill dd-red"><i class="fa-solid fa-heart-pulse"></i></span>
                             <span>

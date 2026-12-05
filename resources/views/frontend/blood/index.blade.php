@@ -226,12 +226,18 @@
     }
     @media (max-width: 767.98px) {
         .blood-section-panel {
-            padding: 14px;
-            border-radius: 18px;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
         }
         .blood-section-header {
-            padding-bottom: 12px;
-            margin-bottom: 14px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .inner-page-container.has-mobile-sheet {
+            padding-bottom: 84px !important;
         }
     }
     .donor-card-name {
@@ -274,6 +280,8 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
     [data-theme="dark"] .blood-bag-pill {
         background: rgba(255, 255, 255, 0.08);
@@ -679,7 +687,7 @@
             <h5 class="fw-bold text-main mb-0 text-truncate" style="line-height: 1.35; font-size: 1rem;">
                 <i class="fa-solid fa-truck-medical text-danger me-2"></i><span class="d-none d-lg-inline">জরুরি লাইভ </span>রক্তের আবেদন
             </h5>
-            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-1.5 fw-bold flex-shrink-0" id="visibleRequestsCount">{{ $totalRequestsCount }}টি সক্রিয়</span>
+            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-1 fw-bold flex-shrink-0" id="visibleRequestsCount">{{ $totalRequestsCount }}টি সক্রিয়</span>
         </div>
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3" id="requestsGridContainer">
@@ -690,30 +698,28 @@
                  data-patient="{{ strtolower($req->patient_name) }}"
                  data-phone="{{ $req->phone }}">
                 <div class="common-blood-card h-100 d-flex flex-column p-3 p-md-4">
-                    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-danger text-white rounded-pill px-2.5 py-1 fw-bold d-inline-flex align-items-center gap-1" style="font-size: 0.76rem;">
-                                <i class="fa-solid fa-droplet" style="font-size: 0.68rem;"></i>{{ $req->blood_group }}
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <div class="d-flex align-items-center gap-2 flex-wrap min-w-0">
+                            <span class="badge bg-danger text-white rounded-pill px-2 py-1 fw-bold d-inline-flex align-items-center gap-1 flex-shrink-0" style="font-size: 0.74rem;">
+                                <i class="fa-solid fa-droplet" style="font-size: 0.66rem;"></i>{{ $req->blood_group }}
                             </span>
-                            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-2.5 py-1 fw-bold" style="font-size: 0.7rem;">{{ $req->urgency ?? 'জরুরি' }}</span>
-                        </div>
-                        <div class="ms-auto d-flex align-items-center gap-2">
                             <span class="blood-bag-pill">{{ $req->bags_needed }} ব্যাগ</span>
-                            <span class="small text-sub text-nowrap" style="font-size: 0.72rem;"><i class="fa-regular fa-clock me-1"></i>{{ \Carbon\Carbon::parse($req->created_at)->diffForHumans() }}</span>
+                            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-2 py-1 fw-bold" style="font-size: 0.68rem;">{{ $req->urgency ?? 'জরুরি' }}</span>
                         </div>
+                        <span class="small text-sub text-nowrap flex-shrink-0 mt-1" style="font-size: 0.7rem;"><i class="fa-regular fa-clock me-1"></i>{{ \Carbon\Carbon::parse($req->created_at)->diffForHumans() }}</span>
                     </div>
 
-                    <h5 class="blood-card-title text-main mb-2">{{ $req->hospital_name }}</h5>
+                    <h5 class="blood-card-title text-main mb-1">{{ $req->hospital_name }}</h5>
 
-                    <div class="small text-sub mb-2.5" style="font-size: 0.8rem;">
+                    <div class="small text-sub mb-2" style="font-size: 0.8rem;">
                         <i class="fa-solid fa-user text-danger me-1"></i> রোগী: <strong class="text-main">{{ $req->patient_name }}</strong>
                     </div>
 
-                    <p class="blood-card-note mb-3 pb-1">
-                        {{ !empty($req->note) ? $req->note : 'রক্তদানের পূর্বে রোগীর স্বজনের সাথে কথা বলে নিশ্চিত হোন' }}
-                    </p>
+                    @if(!empty($req->note))
+                        <p class="blood-card-note mb-2">{{ $req->note }}</p>
+                    @endif
 
-                    <div class="d-flex align-items-center gap-2 mt-auto pt-3 border-top" style="border-color: rgba(148, 163, 184, 0.14) !important;">
+                    <div class="d-flex align-items-center gap-2 mt-auto pt-2 border-top" style="border-color: rgba(148, 163, 184, 0.14) !important;">
                         <a href="tel:{{ $req->phone }}" class="card-call-pill flex-grow-1">
                             <i class="fa-solid fa-phone"></i>
                             <span>কল করুন</span>
@@ -727,6 +733,11 @@
                         <a href="https://wa.me/?text={{ urlencode('রক্তের জরুরি আবেদন: ' . $req->blood_group . ' রক্ত প্রয়োজন ' . $req->hospital_name . '-এ। রোগী: ' . $req->patient_name . '। যোগাযোগ: ' . $req->phone) }}" target="_blank" rel="noopener noreferrer" class="card-icon-circle" title="হোয়াটসঅ্যাপ">
                             <i class="fa-brands fa-whatsapp text-success"></i>
                         </a>
+                        @if($req->lat && $req->lng)
+                        <a href="https://maps.google.com/maps?q={{ $req->lat }},{{ $req->lng }}" target="_blank" rel="noopener noreferrer" class="card-icon-circle text-danger" title="গুগল ম্যাপ">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </a>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -1006,12 +1017,12 @@
                 Swal.fire({
                     icon: 'info',
                     title: 'ইতিমধ্যে নিবন্ধিত!',
-                    text: 'আপনি ইতিমধ্যে রক্তদাতা তালিকায় নিবন্ধিত আছেন। আপনার তথ্য পরিবর্তন করতে প্রোফাইলে যান।',
+                    text: 'আপনি ইতিমধ্যে রক্তদাতা তালিকায় নিবন্ধিত আছেন। আপনার তথ্য পরিবর্তন করতে ডোনার প্রোফাইলে যান।',
                     confirmButtonColor: '#dc2626',
-                    confirmButtonText: 'প্রোফাইলে যান'
+                    confirmButtonText: 'ডোনার প্রোফাইলে যান'
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        window.location.href = "{{ route('profile') }}";
+                        window.location.href = "{{ route('blood.donor.profile') }}";
                     }
                 });
             } else {

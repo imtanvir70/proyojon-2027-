@@ -15,13 +15,13 @@
         <span class="nav-label lang" data-en="Home" data-bn="হোম">হোম</span>
     </a>
 
-    <!-- 2. [জরুরি সন্ধান] -->
-    <a href="{{ url('/missing') }}" class="nav-item {{ request()->is('missing*') ? 'active' : '' }}" aria-label="Missing Trace">
+    <!-- 2. [রক্তদান] -->
+    <button type="button" class="nav-item {{ request()->is('blood*') ? 'active' : '' }}" data-dock-prefix="/blood" data-bs-toggle="offcanvas" data-bs-target="#bloodDockMenu" aria-label="Blood">
         <div class="nav-icon-wrap">
-            <i class="fa-duotone fa-solid fa-bullhorn"></i>
+            <i class="fa-duotone fa-solid fa-droplet"></i>
         </div>
-        <span class="nav-label lang" data-en="Missing" data-bn="সন্ধান">সন্ধান</span>
-    </a>
+        <span class="nav-label lang" data-en="Blood" data-bn="রক্তদান">রক্তদান</span>
+    </button>
 
     <!-- 3. [সেবা] -->
     <button type="button" class="nav-item {{ request()->is('services*') ? 'active' : '' }}" data-bs-toggle="offcanvas" data-bs-target="#moreServicesMenu" aria-label="Services">
@@ -31,13 +31,13 @@
         <span class="nav-label lang" data-en="Services" data-bn="সেবা">সেবা</span>
     </button>
 
-    <!-- 4. [রক্তদান] -->
-    <button type="button" class="nav-item {{ request()->is('blood*') ? 'active' : '' }}" data-dock-prefix="/blood" data-bs-toggle="offcanvas" data-bs-target="#bloodDockMenu" aria-label="Blood">
+    <!-- 4. [জরুরি সন্ধান] -->
+    <a href="{{ url('/missing') }}" class="nav-item {{ request()->is('missing*') ? 'active' : '' }}" aria-label="Missing Trace">
         <div class="nav-icon-wrap">
-            <i class="fa-duotone fa-solid fa-droplet"></i>
+            <i class="fa-duotone fa-solid fa-bullhorn"></i>
         </div>
-        <span class="nav-label lang" data-en="Blood" data-bn="রক্তদান">রক্তদান</span>
-    </button>
+        <span class="nav-label lang" data-en="Missing" data-bn="সন্ধান">সন্ধান</span>
+    </a>
 
     <!-- 5. [প্রোফাইল] -->
     <a href="{{ url('/profile') }}" class="nav-item {{ (request()->is('profile*') || request()->is('login*')) ? 'active' : '' }}" aria-label="Profile">
@@ -156,7 +156,7 @@
     <div class="offcanvas-header pt-1 px-4 pb-3 border-0 d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-2">
             <h5 class="offcanvas-title fw-bold mb-0 lang" id="bloodDockMenuLabel" data-en="Blood Bank" data-bn="ব্লাড ব্যাংক">ব্লাড ব্যাংক</h5>
-            <span class="badge rounded-pill bg-danger-subtle text-danger fw-bold px-2 py-1" style="font-size: 0.72rem;">৪টি অপশন</span>
+            <span class="badge rounded-pill bg-danger-subtle text-danger fw-bold px-2 py-1" style="font-size: 0.72rem;">৫টি অপশন</span>
         </div>
         <button type="button" class="btn-close-sheet" data-bs-dismiss="offcanvas" aria-label="Close">
             <i class="fa-solid fa-xmark"></i>
@@ -164,6 +164,20 @@
     </div>
     <div class="offcanvas-body px-4 pt-0 pb-3">
         <div class="row g-3">
+            <div class="col-12">
+                <a href="{{ route('blood.donor.profile') }}" class="service-sheet-card flex-row justify-content-between text-start px-3 py-2 {{ request()->is('blood/donor-profile*') ? 'active' : '' }}" style="min-height: 64px; background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(239, 68, 68, 0.03)); border: 1px solid rgba(220, 38, 38, 0.22);">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="service-icon-box bg-blood mb-0">
+                            <i class="fa-solid fa-hand-holding-droplet"></i>
+                        </div>
+                        <div>
+                            <span class="service-card-title d-block fw-bold lang" data-en="I am a Donor" data-bn="আমি ডোনার">আমি ডোনার</span>
+                            <small class="text-sub lang" style="font-size: 0.74rem;" data-en="Blood group, last donation & health info" data-bn="ব্লাড গ্রুপ, শেষ রক্তদান ও স্বাস্থ্য তথ্য">ব্লাড গ্রুপ, শেষ রক্তদান ও স্বাস্থ্য তথ্য</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-danger opacity-75"></i>
+                </a>
+            </div>
             <div class="col-6">
                 <a href="{{ url('/blood') }}" class="service-sheet-card {{ request()->is('blood') ? 'active' : '' }}">
                     <div class="service-icon-box bg-blood">

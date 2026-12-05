@@ -78,7 +78,7 @@
             <span class="fw-bold text-main" style="font-size: 0.88rem;">ফ্যামিলি সার্কেল (০/৬)</span>
         </div>
         <div class="d-flex align-items-center">
-            <a href="{{ url('/profile') }}" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center justify-content-center gap-1" style="font-size: 0.74rem; min-height: 34px;">
+            <a href="{{ route('family.members') }}" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center justify-content-center gap-1" style="font-size: 0.74rem; min-height: 34px;">
                 <i class="fa-solid fa-user-plus" style="font-size: 0.68rem;"></i> <span>ইনভাইট +</span>
             </a>
         </div>
@@ -179,47 +179,53 @@
             ];
         @endphp
 
-        <div class="d-flex flex-column gap-2" id="mobileNearbyCardsContainer">
-            @foreach(['ambulance', 'hospital', 'police'] as $stype)
-                @php
-                    $sItem = $defaultNearest[$stype] ?? null;
-                    $cfg = $serviceIconMap[$stype];
-                @endphp
-                <div class="nearby-touch-card" id="mobile-card-{{ $stype }}">
-                    <div class="app-card p-3 nearby-card d-flex flex-column justify-content-between" style="border-radius: 18px;">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                                <div class="d-flex align-items-center gap-2" style="min-width: 0;">
-                                    <div class="nearby-service-icon bg-{{ $cfg['color'] }} bg-opacity-10 text-{{ $cfg['color'] }}" style="width: 36px; height: 36px; font-size: 1rem; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                                        <i class="fa-solid {{ $cfg['icon'] }}"></i>
+        <div class="splide mobile-app-splide" id="mobileNearbySplide">
+            <div class="splide__track">
+                <ul class="splide__list" id="mobileNearbyCardsContainer">
+                    @foreach(['ambulance', 'hospital', 'police'] as $stype)
+                        @php
+                            $sItem = $defaultNearest[$stype] ?? null;
+                            $cfg = $serviceIconMap[$stype];
+                        @endphp
+                        <li class="splide__slide">
+                            <div class="nearby-touch-card h-100" id="mobile-card-{{ $stype }}">
+                                <div class="app-card p-3 nearby-card h-100 d-flex flex-column justify-content-between" style="border-radius: 18px;">
+                                    <div>
+                                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                            <div class="d-flex align-items-center gap-2" style="min-width: 0;">
+                                                <div class="nearby-service-icon bg-{{ $cfg['color'] }} bg-opacity-10 text-{{ $cfg['color'] }}" style="width: 36px; height: 36px; font-size: 1rem; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                                    <i class="fa-solid {{ $cfg['icon'] }}"></i>
+                                                </div>
+                                                <span class="badge bg-light text-dark small fw-bold lang text-truncate" data-en="{{ $cfg['en'] }}" data-bn="{{ $cfg['name'] }}">{{ $cfg['name'] }}</span>
+                                            </div>
+                                            <span class="nearby-dist-chip dist-chip-val flex-shrink-0" id="mobile-dist-{{ $stype }}">
+                                                <i class="fa-solid fa-route"></i> {{ $sItem->distance_km ?? '0.5' }} কিমি
+                                            </span>
+                                        </div>
+
+                                        <div class="mb-2" style="min-width: 0;">
+                                            <h6 class="fw-bold text-main mb-1 service-name-val" id="mobile-name-{{ $stype }}" 
+                                                data-name-bn="{{ $sItem->name_bn ?? $cfg['name'] }}" 
+                                                data-name-en="{{ $sItem->name_en ?? $cfg['en'] }}" 
+                                                title="{{ $sItem->name_bn ?? $sItem->name_en ?? $cfg['name'] }}" style="font-size: 0.9rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ $sItem->name_bn ?? $sItem->name_en ?? $cfg['name'] }}</h6>
+                                            <small class="text-sub text-truncate d-block service-addr-val" id="mobile-addr-{{ $stype }}" style="font-size: 0.74rem;" title="{{ $sItem->address ?? 'ঢাকা, বাংলাদেশ' }}"><i class="fa-solid fa-location-dot text-danger me-1"></i> {{ $sItem->address ?? 'ঢাকা, বাংলাদেশ' }}</small>
+                                        </div>
                                     </div>
-                                    <span class="badge bg-light text-dark small fw-bold lang text-truncate" data-en="{{ $cfg['en'] }}" data-bn="{{ $cfg['name'] }}">{{ $cfg['name'] }}</span>
+
+                                    <div class="d-flex gap-2 pt-2 border-top mt-auto align-items-center">
+                                        <a href="tel:{{ $sItem->phone ?? '999' }}" class="btn mobile-nearby-call-btn btn-sm rounded-pill flex-grow-1 fw-bold d-inline-flex align-items-center justify-content-center gap-1 service-phone-val" id="mobile-phone-{{ $stype }}" style="min-height: 42px; font-size: 0.82rem; padding: 6px 12px; white-space: nowrap;">
+                                            <i class="fa-solid fa-phone"></i> <span class="lang" data-en="Call Now" data-bn="কল করুন">কল করুন</span>
+                                        </a>
+                                        <a href="{{ $cfg['url'] }}" class="btn btn-outline-secondary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px; min-width: 42px; min-height: 42px;" title="সকল তালিকা দেখুন" data-en-title="View Full Directory" data-bn-title="সকল তালিকা দেখুন">
+                                            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.85rem;"></i>
+                                        </a>
+                                    </div>
                                 </div>
-                                <span class="nearby-dist-chip dist-chip-val flex-shrink-0" id="mobile-dist-{{ $stype }}">
-                                    <i class="fa-solid fa-route"></i> {{ $sItem->distance_km ?? '0.5' }} কিমি
-                                </span>
                             </div>
-
-                            <div class="mb-2" style="min-width: 0;">
-                                <h6 class="fw-bold text-main mb-1 service-name-val" id="mobile-name-{{ $stype }}" 
-                                    data-name-bn="{{ $sItem->name_bn ?? $cfg['name'] }}" 
-                                    data-name-en="{{ $sItem->name_en ?? $cfg['en'] }}" 
-                                    title="{{ $sItem->name_bn ?? $sItem->name_en ?? $cfg['name'] }}" style="font-size: 0.9rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ $sItem->name_bn ?? $sItem->name_en ?? $cfg['name'] }}</h6>
-                                <small class="text-sub text-truncate d-block service-addr-val" id="mobile-addr-{{ $stype }}" style="font-size: 0.74rem;" title="{{ $sItem->address ?? 'ঢাকা, বাংলাদেশ' }}"><i class="fa-solid fa-location-dot text-danger me-1"></i> {{ $sItem->address ?? 'ঢাকা, বাংলাদেশ' }}</small>
-                            </div>
-                        </div>
-
-                        <div class="d-flex gap-2 pt-2 border-top mt-auto align-items-center">
-                            <a href="tel:{{ $sItem->phone ?? '999' }}" class="btn mobile-nearby-call-btn btn-sm rounded-pill flex-grow-1 fw-bold d-inline-flex align-items-center justify-content-center gap-1.5 service-phone-val" id="mobile-phone-{{ $stype }}" style="min-height: 42px; font-size: 0.82rem; padding: 6px 12px; white-space: nowrap;">
-                                <i class="fa-solid fa-phone"></i> <span class="lang" data-en="Call Now" data-bn="কল করুন">কল করুন</span>
-                            </a>
-                            <a href="{{ $cfg['url'] }}" class="btn btn-outline-secondary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px; min-width: 42px; min-height: 42px;" title="সকল তালিকা দেখুন" data-en-title="View Full Directory" data-bn-title="সকল তালিকা দেখুন">
-                                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.85rem;"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
     </div>
 
@@ -373,7 +379,7 @@
             <div>
                 <h5 class="section-title text-main lang mb-0" data-en="Live Traffic Updates" data-bn="লাইভ ট্রাফিক আপডেট">লাইভ ট্রাফিক আপডেট</h5>
             </div>
-            <a href="{{ route('traffic.index') }}" class="text-decoration-none small text-warning fw-bold lang" data-en="View All →" data-bn="সব দেখুন →">সব দেখুন →</a>
+            <a href="{{ route('traffic.index') }}" class="text-decoration-none small fw-bold lang" style="color: #d97706;" data-en="View All →" data-bn="সব দেখুন →">সব দেখুন →</a>
         </div>
 
         @if($trafficAlerts->count() > 0)
@@ -433,12 +439,17 @@
                 </div>
             </div>
         @else
-            <div class="app-card p-3 d-flex align-items-center justify-content-between my-2" style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2);">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="fa-solid fa-circle-check text-success"></i>
-                    <small class="fw-bold text-main lang" data-en="Roads are clear: No major traffic jams reported" data-bn="সড়ক স্বাভাবিক: বর্তমানে কোনো বড় জ্যাম নেই">সড়ক স্বাভাবিক: বর্তমানে কোনো বড় জ্যাম নেই</small>
+            <div class="app-card p-3 d-flex align-items-center justify-content-between gap-3 my-2" style="background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px;">
+                <div class="d-flex align-items-center gap-3 min-w-0">
+                    <span class="d-inline-flex align-items-center justify-content-center flex-shrink-0 rounded-3" style="width: 38px; height: 38px; background: rgba(16, 185, 129, 0.14); color: #10b981;">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <div class="fw-bold text-main lang" style="font-size: 0.85rem; line-height: 1.3;" data-en="Roads are clear" data-bn="সড়ক স্বাভাবিক">সড়ক স্বাভাবিক</div>
+                        <small class="text-sub d-block lang" style="font-size: 0.74rem; line-height: 1.35;" data-en="No major traffic jams reported" data-bn="বর্তমানে কোনো বড় জ্যাম নেই">বর্তমানে কোনো বড় জ্যাম নেই</small>
+                    </div>
                 </div>
-                <a href="{{ route('traffic.index') }}" class="small text-decoration-none fw-bold text-success lang" data-en="Check" data-bn="দেখুন">দেখুন</a>
+                <a href="{{ route('traffic.index') }}" class="btn btn-sm rounded-pill px-3 py-1 fw-bold text-nowrap flex-shrink-0 lang" style="background: rgba(16, 185, 129, 0.14); color: #059669; font-size: 0.76rem; border: 1px solid rgba(16, 185, 129, 0.25);" data-en="Check" data-bn="দেখুন">দেখুন</a>
             </div>
         @endif
     </div>
@@ -499,7 +510,7 @@
                                         <div class="mb-2">
                                             @if($mAlert->photo_path)
                                                 <a href="{{ route('missing.show', $mAlert->id) }}" class="d-block mb-2">
-                                                    <img src="{{ asset($mAlert->photo_path) }}" class="w-100 rounded-3 object-fit-cover shadow-sm" style="height: 112px;" alt="{{ $mAlert->title }}" loading="lazy">
+                                                    <img src="{{ asset($mAlert->photo_path) }}" class="w-100 rounded-3 object-fit-cover shadow-sm" style="height: 170px; object-position: {{ $isPerson ? 'center 20%' : 'center' }};" alt="{{ $mAlert->title }}" loading="lazy">
                                                 </a>
                                                 <h6 class="fw-bold mb-1 text-main text-truncate" style="font-size: 0.9rem;">
                                                     <a href="{{ route('missing.show', $mAlert->id) }}" class="text-decoration-none text-reset">
@@ -717,7 +728,7 @@
                         <div class="d-flex align-items-center gap-3 mb-3">
                             <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data={{ urlencode('https://play.google.com/store/apps/details?id=proyojon.solveitbd.com') }}" alt="QR Code" class="img-fluid rounded-3 border bg-white p-1 flex-shrink-0" style="width: 76px; height: 76px;" loading="lazy" decoding="async">
                             <div>
-                                <h6 class="fw-bold text-main mb-1" style="font-size: 0.95rem;">প্রোয়োজন অ্যান্ড্রয়েড অ্যাপ</h6>
+                                <h6 class="fw-bold text-main mb-1" style="font-size: 0.95rem;">প্রয়োজন অ্যান্ড্রয়েড অ্যাপ</h6>
                                 <p class="text-sub mb-0" style="font-size: 0.78rem; line-height: 1.45;">লাইভ অ্যালার্ম ও তাৎক্ষণিক জিপিএস ট্র্যাকিংয়ের জন্য আবশ্যক।</p>
                             </div>
                         </div>

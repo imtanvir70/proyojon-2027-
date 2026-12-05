@@ -61,6 +61,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/missing/{id}/sighting', [MissingAlertController::class, 'storeSighting'])->name('missing.sighting');
     Route::post('/missing/{id}/resolve', [MissingAlertController::class, 'resolve'])->name('missing.resolve');
 
+    Route::get('/blood/donor-profile', [BloodController::class, 'donorProfile'])->name('blood.donor.profile');
+    Route::post('/blood/donor-profile', [BloodController::class, 'saveDonorProfile'])->name('blood.donor.profile.save');
+    Route::delete('/blood/donor-profile', [BloodController::class, 'deleteDonorProfile'])->name('blood.donor.profile.delete');
     Route::get('/blood/request/create', [BloodController::class, 'createRequest'])->name('blood.request.create');
     Route::post('/blood/request', [BloodController::class, 'storeRequest'])->name('blood.request.store');
     Route::post('/blood/request/store', [BloodController::class, 'storeRequest']);
@@ -68,6 +71,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
+    Route::post('/profile/donor-availability', [ProfileController::class, 'toggleDonorAvailability'])->name('profile.donor.toggle');
     Route::delete('/profile/delete', [ProfileController::class, 'destroy'])->name('profile.delete');
     Route::post('/fcm-token', [ProfileController::class, 'updateFcmToken'])->name('fcm.token.update');
 
