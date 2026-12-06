@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use App\Models\MissingAlert;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class SitemapController extends Controller
 {
@@ -32,7 +32,8 @@ class SitemapController extends Controller
                 ['loc' => $baseUrl . '/privacy-policy', 'changefreq' => 'monthly', 'priority' => '0.5', 'lastmod' => $nowIso],
             ];
 
-            $missingAlerts = MissingAlert::active()
+            $missingAlerts = DB::table('missing_alerts')
+                ->where('status', 'active')
                 ->select('id', 'updated_at', 'created_at')
                 ->orderByDesc('id')
                 ->limit(500)

@@ -57,7 +57,7 @@ class AuthController extends Controller
 
             if ($user && Hash::check($request->password, $user->password)) {
                 session(['user_id' => $user->id]);
-                Auth::loginUsingId($user->id);
+                Auth::loginUsingId($user->id, true);
                 return response()->json([
                     'status' => 'success',
                     'redirect' => $this->resolveRedirectUrl($request),
@@ -110,7 +110,7 @@ class AuthController extends Controller
             ]);
 
             session(['user_id' => $userId]);
-            Auth::loginUsingId($userId);
+            Auth::loginUsingId($userId, true);
 
             return response()->json([
                 'status' => 'success',
@@ -173,7 +173,7 @@ class AuthController extends Controller
             }
 
             session(['user_id' => $userId]);
-            Auth::loginUsingId($userId);
+            Auth::loginUsingId($userId, true);
 
             return response()->json([
                 'status' => 'success',

@@ -4,9 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\MissingAlert;
-use App\Models\MissingAlertSighting;
-use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -22,7 +20,7 @@ class MissingAlertController extends Controller
         $category = $request->query('category');
         $search = $request->query('search');
 
-        $query = MissingAlert::active()->with(['user', 'sightings']);
+        $query = DB::table('missing_alerts')->where('status', 'active');
 
         if ($category && in_array($category, ['vehicle', 'person', 'pet', 'valuable'])) {
             $query->where('category', $category);
@@ -38,13 +36,30 @@ class MissingAlertController extends Controller
         }
 
         $alerts = $query->orderBy('created_at', 'desc')->paginate(12)->withQueryString();
+        $alertIds = $alerts->getCollection()->pluck('id')->all();
+        $sightingsByAlert = !empty($alertIds)
+            ? DB::table('missing_alert_sightings')->whereIn('missing_alert_id', $alertIds)->get()->groupBy('missing_alert_id')
+            : collect();
+
+        $alerts->getCollection()->transform(function ($row) use ($sightingsByAlert) {
+            $row->created_at = $row->created_at ? Carbon::parse($row->created_at) : Carbon::now();
+            $row->sightings = $sightingsByAlert->get($row->id, collect());
+            return $row;
+        });
+
+        $rawCounts = DB::table('missing_alerts')
+            ->where('status', 'active')
+            ->select('category', DB::raw('count(*) as total'))
+            ->groupBy('category')
+            ->pluck('total', 'category')
+            ->toArray();
 
         $categoryCounts = [
-            'all' => MissingAlert::active()->count(),
-            'person' => MissingAlert::active()->where('category', 'person')->count(),
-            'vehicle' => MissingAlert::active()->where('category', 'vehicle')->count(),
-            'pet' => MissingAlert::active()->where('category', 'pet')->count(),
-            'valuable' => MissingAlert::active()->where('category', 'valuable')->count(),
+            'all' => array_sum($rawCounts),
+            'person' => $rawCounts['person'] ?? 0,
+            'vehicle' => $rawCounts['vehicle'] ?? 0,
+            'pet' => $rawCounts['pet'] ?? 0,
+            'valuable' => $rawCounts['valuable'] ?? 0,
         ];
 
         return view('frontend.missing.index', compact('alerts', 'categoryCounts', 'category', 'search'));
@@ -53,12 +68,25 @@ class MissingAlertController extends Controller
     public function show($id)
     {
         Carbon::setLocale('bn');
-        $alert = MissingAlert::with(['user', 'sightings' => function($q) {
-            $q->orderBy('created_at', 'desc');
-        }])->findOrFail($id);
+        $alert = DB::table('missing_alerts')->where('id', $id)->first();
+        abort_if(!$alert, 404);
+        $alert->created_at = $alert->created_at ? Carbon::parse($alert->created_at) : Carbon::now();
 
-        $recentSightings = $alert->sightings;
-        $relatedAlerts = MissingAlert::active()->where('id', '!=', $id)->where('category', $alert->category)->take(4)->get();
+        $recentSightings = DB::table('missing_alert_sightings')
+            ->where('missing_alert_id', $id)
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($s) {
+                $s->created_at = $s->created_at ? Carbon::parse($s->created_at) : Carbon::now();
+                return $s;
+            });
+
+        $relatedAlerts = DB::table('missing_alerts')
+            ->where('status', 'active')
+            ->where('id', '!=', $id)
+            ->where('category', $alert->category)
+            ->take(4)
+            ->get();
 
         return view('frontend.missing.show', compact('alert', 'recentSightings', 'relatedAlerts'));
     }
@@ -77,7 +105,7 @@ class MissingAlertController extends Controller
     {
         $userId = auth()->id() ?? session('user_id');
         if (!$userId) {
-            $firstUser = User::first();
+            $firstUser = DB::table('users')->select('id')->first();
             $userId = $firstUser ? $firstUser->id : 1;
         }
 
@@ -115,7 +143,8 @@ class MissingAlertController extends Controller
             $photoPath = 'uploads/missing/' . $filename;
         }
 
-        $alert = MissingAlert::create([
+        $now = Carbon::now();
+        $alertId = DB::table('missing_alerts')->insertGetId([
             'user_id' => $userId,
             'category' => $request->category,
             'title' => $request->title,
@@ -127,22 +156,25 @@ class MissingAlertController extends Controller
             'contact_phone' => $request->contact_phone,
             'reward' => $request->reward,
             'status' => 'active',
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
                 'status' => 'success',
                 'message' => 'Missing alert registered successfully!',
-                'redirect' => route('missing.show', $alert->id),
+                'redirect' => route('missing.show', $alertId),
             ]);
         }
 
-        return redirect()->route('missing.show', $alert->id)->with('success', 'জরুরি সন্ধান অ্যালার্ট সফলভাবে প্রকাশিত হয়েছে!');
+        return redirect()->route('missing.show', $alertId)->with('success', 'জরুরি সন্ধান অ্যালার্ট সফলভাবে প্রকাশিত হয়েছে!');
     }
 
     public function storeSighting(Request $request, $id)
     {
-        $alert = MissingAlert::findOrFail($id);
+        $alert = DB::table('missing_alerts')->where('id', $id)->first();
+        abort_if(!$alert, 404);
 
         $validator = Validator::make($request->all(), [
             'location_name' => 'required|string|max:255',
@@ -159,14 +191,18 @@ class MissingAlertController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $sighting = MissingAlertSighting::create([
+        $now = Carbon::now();
+        $sightingId = DB::table('missing_alert_sightings')->insertGetId([
             'missing_alert_id' => $alert->id,
             'reporter_phone' => $request->reporter_phone,
             'location_name' => $request->location_name,
             'lat' => $request->lat,
             'lng' => $request->lng,
             'note' => $request->note,
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
+        $sighting = DB::table('missing_alert_sightings')->where('id', $sightingId)->first();
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
@@ -181,8 +217,12 @@ class MissingAlertController extends Controller
 
     public function resolve($id)
     {
-        $alert = MissingAlert::findOrFail($id);
-        $alert->update(['status' => 'resolved']);
+        $exists = DB::table('missing_alerts')->where('id', $id)->exists();
+        abort_if(!$exists, 404);
+        DB::table('missing_alerts')->where('id', $id)->update([
+            'status' => 'resolved',
+            'updated_at' => Carbon::now(),
+        ]);
 
         if (request()->wantsJson() || request()->ajax()) {
             return response()->json([

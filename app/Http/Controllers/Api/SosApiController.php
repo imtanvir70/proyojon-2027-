@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\FamilyConnection;
-use App\Models\SosAlert;
-use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Kreait\Laravel\Firebase\Facades\Firebase;
 use Kreait\Firebase\Messaging\CloudMessage;
@@ -29,28 +28,33 @@ class SosApiController extends Controller
             return response()->json(['success' => false, 'message' => 'Unauthorized'], 401);
         }
 
-        $alert = SosAlert::create([
+        $now = Carbon::now();
+        $alertId = DB::table('sos_alerts')->insertGetId([
             'user_id' => $user->id,
             'latitude' => $validated['latitude'],
             'longitude' => $validated['longitude'],
             'battery_level' => $validated['battery_level'] ?? null,
             'status' => 'active',
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
 
-        $connectedUserIds = FamilyConnection::where('status', 'accepted')
+        $connectedUserIds = DB::table('family_connections')
+            ->where('status', 'accepted')
             ->where(function ($q) use ($user) {
                 $q->where('requester_id', $user->id)
                   ->orWhere('receiver_id', $user->id);
             })
             ->get()
             ->map(function ($conn) use ($user) {
-                return $conn->requester_id === $user->id ? $conn->receiver_id : $conn->requester_id;
+                return (int)$conn->requester_id === (int)$user->id ? $conn->receiver_id : $conn->requester_id;
             })
             ->filter()
             ->unique()
             ->values();
 
-        $fcmTokens = User::whereIn('id', $connectedUserIds)
+        $fcmTokens = DB::table('users')
+            ->whereIn('id', $connectedUserIds)
             ->whereNotNull('fcm_token')
             ->pluck('fcm_token')
             ->toArray();
@@ -68,9 +72,9 @@ class SosApiController extends Controller
                         'title' => '🚨 জরুরি SOS অ্যালার্ট!',
                         'message' => $user->name . ' বিপদে পড়েছেন! লাইভ লোকেশন দেখতে ট্যাপ করুন।',
                         'url' => url('/profile'),
-                        'sos_id' => (string) $alert->id,
-                        'latitude' => (string) $alert->latitude,
-                        'longitude' => (string) $alert->longitude,
+                        'sos_id' => (string) $alertId,
+                        'latitude' => (string) $validated['latitude'],
+                        'longitude' => (string) $validated['longitude'],
                     ])
                     ->withAndroidConfig(AndroidConfig::fromArray([
                         'priority' => 'high',
@@ -85,7 +89,7 @@ class SosApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'sos_id' => $alert->id,
+            'sos_id' => $alertId,
             'status' => 'active',
             'notified_members_count' => count($connectedUserIds),
             'fcm_dispatched_count' => $dispatchedCount,
@@ -93,10 +97,10 @@ class SosApiController extends Controller
                 'type' => 'EMERGENCY_FAMILY_SOS',
                 'priority' => 'high',
                 'sender_name' => $user->name,
-                'latitude' => $alert->latitude,
-                'longitude' => $alert->longitude,
-                'battery_level' => $alert->battery_level,
-                'timestamp' => $alert->created_at->toIso8601String(),
+                'latitude' => (float) $validated['latitude'],
+                'longitude' => (float) $validated['longitude'],
+                'battery_level' => $validated['battery_level'] ?? null,
+                'timestamp' => $now->toIso8601String(),
             ],
             'message' => 'SOS alert active and family notified.',
         ]);
@@ -111,7 +115,8 @@ class SosApiController extends Controller
         ]);
 
         $user = Auth::user();
-        $alert = SosAlert::where('id', $id)
+        $alert = DB::table('sos_alerts')
+            ->where('id', $id)
             ->where('user_id', $user->id)
             ->where('status', 'active')
             ->first();
@@ -120,25 +125,28 @@ class SosApiController extends Controller
             return response()->json(['success' => false, 'message' => 'Active SOS alert not found'], 404);
         }
 
-        $alert->update([
+        $battery = $validated['battery_level'] ?? $alert->battery_level;
+        DB::table('sos_alerts')->where('id', $id)->update([
             'latitude' => $validated['latitude'],
             'longitude' => $validated['longitude'],
-            'battery_level' => $validated['battery_level'] ?? $alert->battery_level,
+            'battery_level' => $battery,
+            'updated_at' => Carbon::now(),
         ]);
 
         return response()->json([
             'success' => true,
             'sos_id' => $alert->id,
-            'latitude' => $alert->latitude,
-            'longitude' => $alert->longitude,
-            'battery_level' => $alert->battery_level,
+            'latitude' => (float) $validated['latitude'],
+            'longitude' => (float) $validated['longitude'],
+            'battery_level' => $battery,
         ]);
     }
 
     public function resolve(Request $request, int $id)
     {
         $user = Auth::user();
-        $alert = SosAlert::where('id', $id)
+        $alert = DB::table('sos_alerts')
+            ->where('id', $id)
             ->where('user_id', $user->id)
             ->where('status', 'active')
             ->first();
@@ -147,9 +155,11 @@ class SosApiController extends Controller
             return response()->json(['success' => false, 'message' => 'Active SOS alert not found'], 404);
         }
 
-        $alert->update([
+        $now = Carbon::now();
+        DB::table('sos_alerts')->where('id', $id)->update([
             'status' => 'resolved',
-            'resolved_at' => now(),
+            'resolved_at' => $now,
+            'updated_at' => $now,
         ]);
 
         return response()->json([

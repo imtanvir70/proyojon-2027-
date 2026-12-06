@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\ServiceCategory;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
 class ServiceCategoryController extends Controller
@@ -12,7 +12,7 @@ class ServiceCategoryController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = ServiceCategory::orderBy('sort_order', 'asc')->orderBy('id', 'asc');
+            $data = DB::table('service_categories')->orderBy('sort_order', 'asc')->orderBy('id', 'asc');
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('icon_preview', function ($row) {
@@ -44,7 +44,7 @@ class ServiceCategoryController extends Controller
             'name_en' => 'required|string|max:100',
         ]);
 
-        ServiceCategory::create([
+        DB::table('service_categories')->insert([
             'slug' => strtolower(trim(str_replace(' ', '_', $request->slug))),
             'name_bn' => $request->name_bn,
             'name_en' => $request->name_en,
@@ -57,6 +57,8 @@ class ServiceCategoryController extends Controller
             'sort_order' => (int)$request->sort_order,
             'is_active' => $request->has('is_active') ? 1 : 0,
             'show_in_nearby' => $request->has('show_in_nearby') ? 1 : 0,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         return response()->json(['message' => 'Service Category Added Successfully!']);
@@ -64,13 +66,15 @@ class ServiceCategoryController extends Controller
 
     public function edit($id)
     {
-        $data = ServiceCategory::findOrFail($id);
+        $data = DB::table('service_categories')->where('id', $id)->first();
+        abort_if(!$data, 404);
         return response()->json($data);
     }
 
     public function update(Request $request, $id)
     {
-        $category = ServiceCategory::findOrFail($id);
+        $category = DB::table('service_categories')->where('id', $id)->first();
+        abort_if(!$category, 404);
 
         $request->validate([
             'slug' => 'required|string|max:50|unique:service_categories,slug,'.$id,
@@ -78,7 +82,7 @@ class ServiceCategoryController extends Controller
             'name_en' => 'required|string|max:100',
         ]);
 
-        $category->update([
+        DB::table('service_categories')->where('id', $id)->update([
             'slug' => strtolower(trim(str_replace(' ', '_', $request->slug))),
             'name_bn' => $request->name_bn,
             'name_en' => $request->name_en,
@@ -91,6 +95,7 @@ class ServiceCategoryController extends Controller
             'sort_order' => (int)$request->sort_order,
             'is_active' => $request->is_active ? 1 : 0,
             'show_in_nearby' => $request->show_in_nearby ? 1 : 0,
+            'updated_at' => now(),
         ]);
 
         return response()->json(['message' => 'Service Category Updated Successfully!']);
@@ -98,20 +103,24 @@ class ServiceCategoryController extends Controller
 
     public function toggleStatus($id)
     {
-        $category = ServiceCategory::findOrFail($id);
-        $category->is_active = !$category->is_active;
-        $category->save();
+        $category = DB::table('service_categories')->where('id', $id)->first();
+        abort_if(!$category, 404);
+        $newStatus = $category->is_active ? 0 : 1;
+        DB::table('service_categories')->where('id', $id)->update([
+            'is_active' => $newStatus,
+            'updated_at' => now(),
+        ]);
 
         return response()->json([
             'message' => 'Status Updated Successfully!',
-            'is_active' => $category->is_active
+            'is_active' => (bool)$newStatus
         ]);
     }
 
     public function destroy($id)
     {
-        $category = ServiceCategory::findOrFail($id);
-        $category->delete();
+        $deleted = DB::table('service_categories')->where('id', $id)->delete();
+        abort_if(!$deleted, 404);
 
         return response()->json(['message' => 'Service Category Deleted Successfully!']);
     }

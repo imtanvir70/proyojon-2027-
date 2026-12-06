@@ -4,14 +4,9 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
-use App\Models\EmergencyService;
-use App\Models\TrafficAlert;
-use App\Models\MissingAlert;
-use App\Models\BloodRequest;
-use App\Models\BloodDonor;
-use App\Models\ServiceCategory;
-use App\Models\Hotline;
+use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
@@ -53,8 +48,8 @@ class HomeController extends Controller
         }
 
         // 2. Query Dynamic Service Categories & Hotlines from Database
-        $serviceCategories = ServiceCategory::active()->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get();
-        $hotlines = Hotline::active()->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get();
+        $serviceCategories = DB::table('service_categories')->where('is_active', 1)->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get();
+        $hotlines = DB::table('hotlines')->where('is_active', 1)->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get();
 
         // Build dynamic serviceIconMap from service_categories table
         $serviceIconMap = [];
@@ -80,7 +75,8 @@ class HomeController extends Controller
             $nearbyTypes = ['ambulance', 'fire_service', 'hospital', 'pharmacy', 'police'];
         }
 
-        $emergencyServices = EmergencyService::selectRaw("*, {$haversine} AS distance", [(float)$userLat, (float)$userLng, (float)$userLat])
+        $emergencyServices = DB::table('emergency_services')
+            ->selectRaw("*, {$haversine} AS distance", [(float)$userLat, (float)$userLng, (float)$userLat])
             ->where('is_active', 1)
             ->whereIn('type', $nearbyTypes)
             ->orderBy('distance', 'asc')
@@ -91,7 +87,8 @@ class HomeController extends Controller
         $defaultNearest = [];
 
         foreach ($nearbyTypes as $type) {
-            $nearest = EmergencyService::selectRaw("*, {$haversine} AS distance", [(float)$userLat, (float)$userLng, (float)$userLat])
+            $nearest = DB::table('emergency_services')
+                ->selectRaw("*, {$haversine} AS distance", [(float)$userLat, (float)$userLng, (float)$userLat])
                 ->where('is_active', 1)
                 ->where('type', $type)
                 ->orderBy('distance', 'asc')
@@ -106,25 +103,59 @@ class HomeController extends Controller
         }
 
         // 5. Live Community Feeds: Traffic Alerts & Missing Alerts
-        $trafficAlerts = TrafficAlert::active()->with('user')->orderBy('upvotes', 'desc')->orderBy('created_at', 'desc')->take(6)->get();
-        $missingAlerts = MissingAlert::active()->with(['user', 'sightings'])->orderBy('created_at', 'desc')->take(6)->get();
+        $now = Carbon::now();
+        $trafficAlerts = DB::table('traffic_alerts')
+            ->where('status', 'active')
+            ->where('expires_at', '>', $now)
+            ->orderBy('upvotes', 'desc')
+            ->orderBy('created_at', 'desc')
+            ->take(6)
+            ->get()
+            ->map(function ($row) {
+                $row->created_at = $row->created_at ? Carbon::parse($row->created_at) : Carbon::now();
+                return $row;
+            });
+
+        $missingAlerts = DB::table('missing_alerts')
+            ->where('status', 'active')
+            ->orderBy('created_at', 'desc')
+            ->take(6)
+            ->get();
+
+        $missingAlertIds = $missingAlerts->pluck('id')->all();
+        $sightingsByAlert = !empty($missingAlertIds)
+            ? DB::table('missing_alert_sightings')->whereIn('missing_alert_id', $missingAlertIds)->get()->groupBy('missing_alert_id')
+            : collect();
+
+        $missingAlerts = $missingAlerts->map(function ($row) use ($sightingsByAlert) {
+            $row->created_at = $row->created_at ? Carbon::parse($row->created_at) : Carbon::now();
+            $row->sightings = $sightingsByAlert->get($row->id, collect());
+            return $row;
+        });
 
         // 6. Blood Network: Urgent Blood Requests & Recent Donors
-        $bloodRequests = BloodRequest::active()->orderBy('id', 'desc')->take(6)->get();
-        $recentDonors = BloodDonor::active()->orderBy('id', 'desc')->take(6)->get();
+        $bloodRequests = DB::table('blood_requests')->where('is_active', 1)->orderBy('id', 'desc')->take(6)->get();
+        $recentDonors = DB::table('blood_donors')->where('is_active', 1)->orderBy('id', 'desc')->take(6)->get();
 
         // 7. Platform Overview Counts
+        $serviceTypeCounts = DB::table('emergency_services')
+            ->where('is_active', 1)
+            ->select('type', DB::raw('count(*) as total'))
+            ->groupBy('type')
+            ->pluck('total', 'type')
+            ->toArray();
+
         $counts = [
-            'police' => EmergencyService::active()->where('type', 'police')->count(),
-            'ambulance' => EmergencyService::active()->where('type', 'ambulance')->count(),
-            'fire_service' => EmergencyService::active()->where('type', 'fire_service')->count(),
-            'hospital' => EmergencyService::active()->where('type', 'hospital')->count(),
-            'pharmacy' => EmergencyService::active()->where('type', 'pharmacy')->count(),
-            'donors' => BloodDonor::active()->count(),
-            'requests' => BloodRequest::active()->count(),
-            'traffic' => TrafficAlert::active()->count(),
-            'missing' => MissingAlert::active()->count(),
-            'total_services' => EmergencyService::active()->count(),
+            'police' => $serviceTypeCounts['police'] ?? 0,
+            'ambulance' => $serviceTypeCounts['ambulance'] ?? 0,
+            'fire_service' => $serviceTypeCounts['fire_service'] ?? 0,
+            'hospital' => $serviceTypeCounts['hospital'] ?? 0,
+            'pharmacy' => $serviceTypeCounts['pharmacy'] ?? 0,
+            'donors' => DB::table('blood_donors')->where('is_active', 1)->count(),
+            'requests' => DB::table('blood_requests')->where('is_active', 1)->count(),
+            'traffic' => DB::table('traffic_alerts')->where('status', 'active')->where('expires_at', '>', $now)->count(),
+            'missing' => DB::table('missing_alerts')->where('status', 'active')->count(),
+            'total_services' => array_sum($serviceTypeCounts),
         ];
 
         $popularDistricts = $this->popularDistricts;
@@ -164,7 +195,8 @@ class HomeController extends Controller
             $result = [];
 
             foreach ($types as $type) {
-                $item = EmergencyService::selectRaw("id, type, name_bn, name_en, address, phone, lat, lng, {$haversine} AS distance", [$userLat, $userLng, $userLat])
+                $item = DB::table('emergency_services')
+                    ->selectRaw("id, type, name_bn, name_en, address, phone, lat, lng, {$haversine} AS distance", [$userLat, $userLng, $userLat])
                     ->where('is_active', 1)
                     ->where('type', $type)
                     ->whereNotNull('lat')
@@ -211,7 +243,8 @@ class HomeController extends Controller
                 'missing' => 0,
             ];
 
-            $services = EmergencyService::active()
+            $services = DB::table('emergency_services')
+                ->where('is_active', 1)
                 ->whereNotNull('lat')
                 ->whereNotNull('lng')
                 ->get(['type', 'name_bn', 'name_en', 'address', 'phone', 'lat', 'lng']);
@@ -230,7 +263,9 @@ class HomeController extends Controller
                 }
             }
 
-            $traffics = TrafficAlert::active()
+            $traffics = DB::table('traffic_alerts')
+                ->where('status', 'active')
+                ->where('expires_at', '>', Carbon::now())
                 ->whereNotNull('lat')
                 ->whereNotNull('lng')
                 ->get(['road_name', 'city', 'lat', 'lng']);
@@ -247,7 +282,8 @@ class HomeController extends Controller
                 $counts['traffic']++;
             }
 
-            $missings = MissingAlert::active()
+            $missings = DB::table('missing_alerts')
+                ->where('status', 'active')
                 ->whereNotNull('lat')
                 ->whereNotNull('lng')
                 ->get(['title', 'last_seen_location', 'contact_phone', 'lat', 'lng']);

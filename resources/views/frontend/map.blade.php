@@ -3,6 +3,89 @@
 
 @section('css')
 <style>
+    .live-map-shell {
+        width: 100%;
+    }
+    @media (min-width: 992px) {
+        .live-map-shell {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 16px;
+            height: calc(100dvh - 104px);
+            min-height: 560px;
+        }
+        .map-desktop-sidebar {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 22px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: 100%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+        }
+        [data-theme="dark"] .map-desktop-sidebar {
+            background: #151922;
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+        .map-desktop-header,
+        .map-desktop-search,
+        .map-desktop-filters {
+            flex-shrink: 0;
+        }
+        .map-desktop-filters {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+        .map-desktop-filters .map-layer-pill {
+            width: 100%;
+            justify-content: flex-start;
+            height: 32px;
+            padding: 0 10px;
+            font-size: 0.74rem;
+            box-shadow: none;
+        }
+        .map-desktop-results {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 2px;
+        }
+        .map-desktop-result-item {
+            background: #f8fafc;
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            border-radius: 14px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: border-color 0.16s ease, background-color 0.16s ease;
+        }
+        .map-desktop-result-item:hover {
+            border-color: rgba(220, 38, 38, 0.35);
+            background: #fff5f5;
+        }
+        [data-theme="dark"] .map-desktop-result-item {
+            background: #1d222e;
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+        [data-theme="dark"] .map-desktop-result-item:hover {
+            border-color: rgba(248, 113, 113, 0.4);
+            background: rgba(239, 68, 68, 0.12);
+        }
+        .live-map-viewport {
+            height: 100% !important;
+        }
+        .map-floating-top {
+            display: none !important;
+        }
+    }
+
     .live-map-viewport {
         position: relative;
         width: 100%;
@@ -224,38 +307,51 @@
     }
 
     @media (max-width: 991.98px) {
+        .inner-page-container:has(.live-map-shell) {
+            padding: 6px !important;
+            overflow: hidden !important;
+        }
+        .live-map-shell {
+            height: 100%;
+        }
         .live-map-viewport {
-            height: calc(100dvh - 134px);
-            min-height: 440px;
+            height: 100% !important;
+            min-height: 0 !important;
             border-radius: 20px;
         }
         .map-floating-top {
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            gap: 8px;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            gap: 6px;
         }
         .map-search-glass {
-            height: 40px;
+            height: 38px;
             padding: 0 12px;
             max-width: 100%;
         }
         .map-layer-pill {
-            height: 32px;
+            height: 30px;
             padding: 0 10px;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
         }
         .leaflet-top.leaflet-left {
             display: none !important;
         }
         .map-floating-controls {
             right: 10px;
-            bottom: 14px;
+            bottom: 12px;
+            gap: 6px;
+        }
+        .map-fab-ctrl {
+            width: 40px;
+            height: 40px;
+            font-size: 0.92rem;
         }
         .map-preview-card {
             left: 10px;
-            right: 64px;
-            bottom: 14px;
+            right: 58px;
+            bottom: 12px;
             width: auto;
             max-width: none;
             padding: 12px 14px;
@@ -266,7 +362,44 @@
 
 @section('content')
 <div class="site-main-container inner-page-container py-1 py-lg-3">
-    <div class="live-map-viewport">
+    <div class="live-map-shell">
+        <aside class="map-desktop-sidebar d-none d-lg-flex">
+            <div class="map-desktop-header d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary" style="width: 34px; height: 34px;">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </span>
+                    <div>
+                        <h6 class="fw-bold text-main mb-0">লাইভ ইমার্জেন্সি ম্যাপ</h6>
+                        <small class="text-sub" style="font-size: 0.72rem;">নিকটস্থ সেবা ও লাইভ সতর্কতা</small>
+                    </div>
+                </div>
+                <span class="map-count-pill" id="desktopMapVisibleCount">{{ $counts['all'] ?? 0 }}টি</span>
+            </div>
+
+            <div class="map-search-glass map-desktop-search" style="max-width: 100%; box-shadow: none;">
+                <i class="fa-solid fa-magnifying-glass text-muted flex-shrink-0"></i>
+                <input type="text" id="desktopMapSearchInput" placeholder="হাসপাতাল, থানা বা এলাকা খুঁজুন...">
+                <button type="button" id="clearDesktopMapSearch" class="btn btn-sm p-0 border-0 text-muted" style="display: none;">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <div class="map-desktop-filters">
+                <button type="button" class="map-layer-pill active" data-layer="all"><span>সব ({{ $counts['all'] ?? 0 }})</span></button>
+                <button type="button" class="map-layer-pill" data-layer="hospital"><i class="fa-solid fa-hospital text-info"></i><span>হাসপাতাল ({{ $counts['hospital'] ?? 0 }})</span></button>
+                <button type="button" class="map-layer-pill" data-layer="police"><i class="fa-solid fa-building-shield text-warning"></i><span>পুলিশ ({{ $counts['police'] ?? 0 }})</span></button>
+                <button type="button" class="map-layer-pill" data-layer="fire_service"><i class="fa-solid fa-fire-extinguisher text-danger"></i><span>ফায়ার ({{ $counts['fire_service'] ?? 0 }})</span></button>
+                <button type="button" class="map-layer-pill" data-layer="ambulance"><i class="fa-solid fa-truck-medical text-primary"></i><span>অ্যাম্বুলেন্স ({{ $counts['ambulance'] ?? 0 }})</span></button>
+                <button type="button" class="map-layer-pill" data-layer="pharmacy"><i class="fa-solid fa-prescription-bottle-medical text-success"></i><span>ফার্মেসি ({{ $counts['pharmacy'] ?? 0 }})</span></button>
+                <button type="button" class="map-layer-pill" data-layer="traffic"><i class="fa-solid fa-traffic-light text-warning"></i><span>ট্রাফিক ({{ $counts['traffic'] ?? 0 }})</span></button>
+                <button type="button" class="map-layer-pill" data-layer="missing"><i class="fa-solid fa-bullhorn text-danger"></i><span>সন্ধান ({{ $counts['missing'] ?? 0 }})</span></button>
+            </div>
+
+            <div class="map-desktop-results" id="desktopMapResultsList"></div>
+        </aside>
+
+        <div class="live-map-viewport">
         <div class="map-floating-top">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div class="map-search-glass">
@@ -317,6 +450,12 @@
         <div id="globalLiveLeafletMap"></div>
 
         <div class="map-floating-controls">
+            <button type="button" class="map-fab-ctrl d-none d-lg-inline-flex" onclick="if(window.__liveMapInst)window.__liveMapInst.zoomIn();" title="জুম ইন">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <button type="button" class="map-fab-ctrl d-none d-lg-inline-flex" onclick="if(window.__liveMapInst)window.__liveMapInst.zoomOut();" title="জুম আউট">
+                <i class="fa-solid fa-minus"></i>
+            </button>
             <button type="button" class="map-fab-ctrl is-gps" onclick="centerLiveMapOnUser()" title="আমার অবস্থান (GPS)">
                 <i class="fa-solid fa-location-crosshairs"></i>
             </button>
@@ -326,14 +465,14 @@
         </div>
 
         <div class="map-preview-card" id="liveMapPreviewCard">
-            <div class="d-flex align-items-start justify-content-between gap-2 mb-1.5">
-                <span class="badge rounded-pill px-2.5 py-1 fw-bold" id="previewCardTypeBadge" style="font-size: 0.68rem;"></span>
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                <span class="badge rounded-pill px-2 py-1 fw-bold" id="previewCardTypeBadge" style="font-size: 0.68rem;"></span>
                 <button type="button" class="btn btn-sm p-0 border-0 text-muted" onclick="closeMapPreviewCard()">
                     <i class="fa-solid fa-xmark fs-6"></i>
                 </button>
             </div>
             <h6 class="fw-bold text-main mb-1" id="previewCardTitle" style="font-size: 0.95rem; line-height: 1.35;"></h6>
-            <p class="small text-sub mb-2.5 text-truncate" id="previewCardSubtitle" style="font-size: 0.76rem;"></p>
+            <p class="small text-sub mb-3 text-truncate" id="previewCardSubtitle" style="font-size: 0.76rem;"></p>
             <div class="d-flex align-items-center gap-2">
                 <a href="#" id="previewCardCallBtn" class="btn btn-danger btn-sm rounded-pill px-3 fw-bold flex-grow-1 d-inline-flex align-items-center justify-content-center gap-1" style="height: 36px;">
                     <i class="fa-solid fa-phone"></i>
@@ -418,7 +557,41 @@
             });
 
             const countEl = document.getElementById('liveMapVisibleCount');
+            const desktopCountEl = document.getElementById('desktopMapVisibleCount');
             if (countEl) countEl.textContent = list.length + 'টি';
+            if (desktopCountEl) desktopCountEl.textContent = list.length + 'টি';
+
+            const desktopListEl = document.getElementById('desktopMapResultsList');
+            if (desktopListEl) {
+                if (list.length === 0) {
+                    desktopListEl.innerHTML = '<div class="text-center text-sub small py-4">কোনো ফলাফল পাওয়া যায়নি</div>';
+                } else {
+                    desktopListEl.innerHTML = '';
+                    list.slice(0, 40).forEach((item) => {
+                        const m = metaMap[item.type] || { label: 'সেবা', color: '#ef4444', icon: 'fa-location-dot' };
+                        const row = document.createElement('div');
+                        row.className = 'map-desktop-result-item';
+                        row.innerHTML = `
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                <span class="badge rounded-pill px-2 py-1 fw-bold" style="background:${m.color}1a;color:${m.color};font-size:0.66rem;">
+                                    <i class="fa-solid ${m.icon} me-1"></i>${m.label}
+                                </span>
+                            </div>
+                            <div class="fw-bold text-main text-truncate" style="font-size:0.84rem;">${item.title || ''}</div>
+                            <div class="text-sub text-truncate" style="font-size:0.72rem;">${item.subtitle || ''}</div>
+                        `;
+                        row.onclick = () => {
+                            const lat = parseFloat(item.lat);
+                            const lng = parseFloat(item.lng);
+                            if (!isNaN(lat) && !isNaN(lng)) {
+                                mapInst.setView([lat, lng], 15, { animate: true });
+                                openMapPreviewCard(item);
+                            }
+                        };
+                        desktopListEl.appendChild(row);
+                    });
+                }
+            }
 
             const bounds = [];
             list.forEach((item) => {
@@ -468,6 +641,14 @@
                 window.__liveMapUserMarker = L.marker([lat, lng], { icon: uIcon }).addTo(mapInst);
                 mapInst.setView([lat, lng], 14);
             };
+            if (typeof window.getSmartLocation === 'function') {
+                window.getSmartLocation(true).then((coords) => {
+                    if (coords && typeof coords.lat === 'number' && typeof coords.lng === 'number') {
+                        applyPin(coords.lat, coords.lng);
+                    }
+                });
+                return;
+            }
             if (!navigator.geolocation) return;
             navigator.geolocation.getCurrentPosition(
                 (pos) => applyPin(pos.coords.latitude, pos.coords.longitude),
@@ -482,8 +663,8 @@
                 },
                 {
                     enableHighAccuracy: true,
-                    timeout: 10000,
-                    maximumAge: 0
+                    timeout: 8000,
+                    maximumAge: 30000
                 }
             );
         };
@@ -511,7 +692,7 @@
 
             window.__destroyLiveMap();
 
-            const mapInst = L.map(mapEl, { zoomControl: true }).setView([23.8103, 90.4125], 12);
+            const mapInst = L.map(mapEl, { zoomControl: false }).setView([23.8103, 90.4125], 12);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapInst);
             window.__liveMapInst = mapInst;
             window.__liveMapMarkersLayer = L.layerGroup().addTo(mapInst);
@@ -520,7 +701,7 @@
             document.querySelectorAll('.map-layer-pill').forEach((btn) => {
                 btn.onclick = () => {
                     activeLayer = btn.getAttribute('data-layer');
-                    document.querySelectorAll('.map-layer-pill').forEach((b) => b.classList.toggle('active', b === btn));
+                    document.querySelectorAll('.map-layer-pill').forEach((b) => b.classList.toggle('active', b.getAttribute('data-layer') === activeLayer));
                     window.closeMapPreviewCard();
                     renderMarkers(true);
                 };
@@ -528,21 +709,22 @@
 
             const searchInput = document.getElementById('liveMapSearchInput');
             const clearBtn = document.getElementById('clearLiveMapSearch');
-            if (searchInput) {
-                searchInput.oninput = () => {
-                    activeSearch = searchInput.value.trim().toLowerCase();
-                    if (clearBtn) clearBtn.style.display = activeSearch.length > 0 ? 'inline-block' : 'none';
-                    renderMarkers(true);
-                };
+            const desktopSearchInput = document.getElementById('desktopMapSearchInput');
+            const clearDesktopBtn = document.getElementById('clearDesktopMapSearch');
+
+            function syncSearchInputs(val, shouldFit) {
+                activeSearch = val.trim().toLowerCase();
+                if (searchInput && searchInput.value !== val) searchInput.value = val;
+                if (desktopSearchInput && desktopSearchInput.value !== val) desktopSearchInput.value = val;
+                if (clearBtn) clearBtn.style.display = activeSearch.length > 0 ? 'inline-block' : 'none';
+                if (clearDesktopBtn) clearDesktopBtn.style.display = activeSearch.length > 0 ? 'inline-block' : 'none';
+                renderMarkers(shouldFit);
             }
-            if (clearBtn) {
-                clearBtn.onclick = () => {
-                    if (searchInput) searchInput.value = '';
-                    activeSearch = '';
-                    clearBtn.style.display = 'none';
-                    renderMarkers(false);
-                };
-            }
+
+            if (searchInput) searchInput.oninput = () => syncSearchInputs(searchInput.value, true);
+            if (desktopSearchInput) desktopSearchInput.oninput = () => syncSearchInputs(desktopSearchInput.value, true);
+            if (clearBtn) clearBtn.onclick = () => syncSearchInputs('', false);
+            if (clearDesktopBtn) clearDesktopBtn.onclick = () => syncSearchInputs('', false);
 
             renderMarkers(false);
             setTimeout(() => { if (window.__liveMapInst) window.__liveMapInst.invalidateSize(); }, 200);

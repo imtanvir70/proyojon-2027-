@@ -165,17 +165,17 @@
     <div class="offcanvas-body px-4 pt-0 pb-3">
         <div class="row g-3">
             <div class="col-12">
-                <a href="{{ route('blood.donor.profile') }}" class="service-sheet-card flex-row justify-content-between text-start px-3 py-2 {{ request()->is('blood/donor-profile*') ? 'active' : '' }}" style="min-height: 64px; background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(239, 68, 68, 0.03)); border: 1px solid rgba(220, 38, 38, 0.22);">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="service-icon-box bg-blood mb-0">
+                <a href="{{ route('blood.donor.profile') }}" class="service-sheet-card flex-row justify-content-between px-3 py-2 {{ request()->is('blood/donor-profile*') ? 'active' : '' }}" style="min-height: 64px; text-align: left !important; background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(239, 68, 68, 0.03)); border: 1px solid rgba(220, 38, 38, 0.22);">
+                    <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+                        <div class="service-icon-box bg-blood mb-0 flex-shrink-0">
                             <i class="fa-solid fa-hand-holding-droplet"></i>
                         </div>
-                        <div>
-                            <span class="service-card-title d-block fw-bold lang" data-en="I am a Donor" data-bn="আমি ডোনার">আমি ডোনার</span>
-                            <small class="text-sub lang" style="font-size: 0.74rem;" data-en="Blood group, last donation & health info" data-bn="ব্লাড গ্রুপ, শেষ রক্তদান ও স্বাস্থ্য তথ্য">ব্লাড গ্রুপ, শেষ রক্তদান ও স্বাস্থ্য তথ্য</small>
+                        <div class="min-w-0 flex-grow-1" style="text-align: left !important;">
+                            <span class="service-card-title d-block fw-bold lang" style="text-align: left !important;" data-en="I am a Donor" data-bn="আমি ডোনার">আমি ডোনার</span>
+                            <small class="text-sub d-block text-truncate lang" style="font-size: 0.74rem; text-align: left !important;" data-en="Blood group, last donation & health info" data-bn="ব্লাড গ্রুপ, শেষ রক্তদান ও স্বাস্থ্য তথ্য">ব্লাড গ্রুপ, শেষ রক্তদান ও স্বাস্থ্য তথ্য</small>
                         </div>
                     </div>
-                    <i class="fa-solid fa-chevron-right text-danger opacity-75"></i>
+                    <i class="fa-solid fa-chevron-right text-danger opacity-75 flex-shrink-0 ms-2"></i>
                 </a>
             </div>
             <div class="col-6">

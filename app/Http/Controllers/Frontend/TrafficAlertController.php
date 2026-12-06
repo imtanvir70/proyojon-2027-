@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\TrafficAlert;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class TrafficAlertController extends Controller
@@ -15,7 +15,12 @@ class TrafficAlertController extends Controller
         $category = $request->query('category');
         $search = $request->query('search');
 
-        $query = TrafficAlert::active()->with('user');
+        $now = Carbon::now();
+        $baseActive = fn () => DB::table('traffic_alerts')
+            ->where('status', 'active')
+            ->where('expires_at', '>', $now);
+
+        $query = $baseActive();
 
         if ($category && in_array($category, ['heavy_traffic', 'accident', 'road_blocked', 'waterlogging', 'vip_movement'])) {
             $query->where('category', $category);
@@ -30,14 +35,24 @@ class TrafficAlertController extends Controller
         }
 
         $alerts = $query->orderBy('upvotes', 'desc')->orderBy('created_at', 'desc')->paginate(12)->withQueryString();
+        $alerts->getCollection()->transform(function ($row) {
+            $row->created_at = $row->created_at ? Carbon::parse($row->created_at) : Carbon::now();
+            return $row;
+        });
+
+        $rawCounts = $baseActive()
+            ->select('category', DB::raw('count(*) as total'))
+            ->groupBy('category')
+            ->pluck('total', 'category')
+            ->toArray();
 
         $categoryCounts = [
-            'all' => TrafficAlert::active()->count(),
-            'heavy_traffic' => TrafficAlert::active()->where('category', 'heavy_traffic')->count(),
-            'accident' => TrafficAlert::active()->where('category', 'accident')->count(),
-            'road_blocked' => TrafficAlert::active()->where('category', 'road_blocked')->count(),
-            'waterlogging' => TrafficAlert::active()->where('category', 'waterlogging')->count(),
-            'vip_movement' => TrafficAlert::active()->where('category', 'vip_movement')->count(),
+            'all' => array_sum($rawCounts),
+            'heavy_traffic' => $rawCounts['heavy_traffic'] ?? 0,
+            'accident' => $rawCounts['accident'] ?? 0,
+            'road_blocked' => $rawCounts['road_blocked'] ?? 0,
+            'waterlogging' => $rawCounts['waterlogging'] ?? 0,
+            'vip_movement' => $rawCounts['vip_movement'] ?? 0,
         ];
 
         return view('frontend.traffic.index', compact('alerts', 'categoryCounts', 'category', 'search'));
@@ -70,7 +85,8 @@ class TrafficAlertController extends Controller
         $hours = (int) ($request->input('expires_in_hours', 3));
         if ($hours < 1 || $hours > 24) $hours = 3;
 
-        $alert = TrafficAlert::create([
+        $now = Carbon::now();
+        $alertId = DB::table('traffic_alerts')->insertGetId([
             'user_id' => auth()->id() ?? session('user_id'),
             'category' => $request->category,
             'road_name' => $request->road_name,
@@ -80,8 +96,11 @@ class TrafficAlertController extends Controller
             'lng' => $request->lng,
             'upvotes' => 1,
             'status' => 'active',
-            'expires_at' => Carbon::now()->addHours($hours),
+            'expires_at' => $now->copy()->addHours($hours),
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
+        $alert = DB::table('traffic_alerts')->where('id', $alertId)->first();
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
@@ -97,19 +116,28 @@ class TrafficAlertController extends Controller
 
     public function upvote($id)
     {
-        $alert = TrafficAlert::active()->findOrFail($id);
-        $alert->increment('upvotes');
+        $alert = DB::table('traffic_alerts')
+            ->where('id', $id)
+            ->where('status', 'active')
+            ->where('expires_at', '>', Carbon::now())
+            ->first();
+        abort_if(!$alert, 404);
+
+        DB::table('traffic_alerts')->where('id', $id)->increment('upvotes');
 
         return response()->json([
             'status' => 'success',
-            'upvotes' => $alert->upvotes,
+            'upvotes' => $alert->upvotes + 1,
         ]);
     }
 
     public function clear($id)
     {
-        $alert = TrafficAlert::findOrFail($id);
-        $alert->update(['status' => 'cleared']);
+        $updated = DB::table('traffic_alerts')->where('id', $id)->update([
+            'status' => 'cleared',
+            'updated_at' => Carbon::now(),
+        ]);
+        abort_if(!$updated && !DB::table('traffic_alerts')->where('id', $id)->exists(), 404);
 
         if (request()->wantsJson() || request()->ajax()) {
             return response()->json([

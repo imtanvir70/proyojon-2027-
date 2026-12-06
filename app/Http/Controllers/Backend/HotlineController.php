@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Hotline;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
 class HotlineController extends Controller
@@ -12,7 +12,7 @@ class HotlineController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = Hotline::orderBy('sort_order', 'asc')->orderBy('id', 'asc');
+            $data = DB::table('hotlines')->orderBy('sort_order', 'asc')->orderBy('id', 'asc');
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('number_badge', function ($row) {
@@ -44,7 +44,7 @@ class HotlineController extends Controller
             'name_en' => 'required|string|max:100',
         ]);
 
-        Hotline::create([
+        DB::table('hotlines')->insert([
             'number' => trim($request->number),
             'number_bn' => $request->number_bn ?: $request->number,
             'name_bn' => $request->name_bn,
@@ -56,6 +56,8 @@ class HotlineController extends Controller
             'tint_class' => $request->tint_class ?? 'tint-blue',
             'sort_order' => (int)$request->sort_order,
             'is_active' => $request->has('is_active') ? 1 : 0,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         return response()->json(['message' => 'Hotline Added Successfully!']);
@@ -63,13 +65,15 @@ class HotlineController extends Controller
 
     public function edit($id)
     {
-        $data = Hotline::findOrFail($id);
+        $data = DB::table('hotlines')->where('id', $id)->first();
+        abort_if(!$data, 404);
         return response()->json($data);
     }
 
     public function update(Request $request, $id)
     {
-        $hotline = Hotline::findOrFail($id);
+        $hotline = DB::table('hotlines')->where('id', $id)->first();
+        abort_if(!$hotline, 404);
 
         $request->validate([
             'number' => 'required|string|max:30',
@@ -77,7 +81,7 @@ class HotlineController extends Controller
             'name_en' => 'required|string|max:100',
         ]);
 
-        $hotline->update([
+        DB::table('hotlines')->where('id', $id)->update([
             'number' => trim($request->number),
             'number_bn' => $request->number_bn ?: $request->number,
             'name_bn' => $request->name_bn,
@@ -89,6 +93,7 @@ class HotlineController extends Controller
             'tint_class' => $request->tint_class ?? 'tint-blue',
             'sort_order' => (int)$request->sort_order,
             'is_active' => $request->is_active ? 1 : 0,
+            'updated_at' => now(),
         ]);
 
         return response()->json(['message' => 'Hotline Updated Successfully!']);
@@ -96,20 +101,24 @@ class HotlineController extends Controller
 
     public function toggleStatus($id)
     {
-        $hotline = Hotline::findOrFail($id);
-        $hotline->is_active = !$hotline->is_active;
-        $hotline->save();
+        $hotline = DB::table('hotlines')->where('id', $id)->first();
+        abort_if(!$hotline, 404);
+        $newStatus = $hotline->is_active ? 0 : 1;
+        DB::table('hotlines')->where('id', $id)->update([
+            'is_active' => $newStatus,
+            'updated_at' => now(),
+        ]);
 
         return response()->json([
             'message' => 'Hotline Status Updated Successfully!',
-            'is_active' => $hotline->is_active
+            'is_active' => (bool)$newStatus
         ]);
     }
 
     public function destroy($id)
     {
-        $hotline = Hotline::findOrFail($id);
-        $hotline->delete();
+        $deleted = DB::table('hotlines')->where('id', $id)->delete();
+        abort_if(!$deleted, 404);
 
         return response()->json(['message' => 'Hotline Deleted Successfully!']);
     }
